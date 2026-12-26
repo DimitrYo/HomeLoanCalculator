@@ -81,10 +81,60 @@ def test_extra_payments_shorten_the_loan():
     assert faster.total_interest < regular.total_interest
 
 
+@pytest.mark.parametrize("years", [41, 50, 100])
+def test_rounding_never_leaves_a_huge_last_payment(years):
+    # Rounded to cents, this payment only just covers the interest.
+    rows = Loan(D(100000), D(30), years * 12).schedule
+    assert rows[-1].payment <= rows[0].payment * D("1.1")
+
+
+@pytest.mark.parametrize("principal", [D(100), D(20000), D(400000)])
+@pytest.mark.parametrize("rate", [D(0), D("3.37"), D("7.2"), D(18), D(103)])
+def test_last_payment_is_close_to_the_others(principal, rate):
+    for months in (1, 12, 180, 360, 600):
+        rows = Loan(principal, rate, months).schedule
+        assert rows[-1].payment <= rows[0].payment * D("1.1")
+
+
+def test_borrowing_stays_within_the_payment():
+    # The formula alone gives 99,999.99, which 2,500 a month never repays.
+    principal = annuity_principal(D(2500), D(30), 1200)
+    loan = Loan(principal, D(30), 1200, payment=D(2500))
+    assert D(99999) < principal < D("99999.99")
+    assert loan.schedule[-1].payment <= D(2750)
+
+
+def test_exact_half_cents_of_interest_round_up():
+    # 165,000 at 4.75% is exactly 653.125 in the first month.
+    assert Loan(D(165000), D("4.75"), 360).schedule[0].interest == D("653.13")
+
+
+def test_negligible_interest():
+    assert annuity_payment(D(1200), D("1e-80"), 12) == D(100)
+
+
 @pytest.mark.parametrize(
-    "arguments",
-    [(D(0), D(5), 12), (D(100), D(-1), 12), (D(100), D(5), 0), (D(100), D(5), 1201)],
+    ("changes", "message"),
+    [
+        ({"principal": D(0)}, "at least 0.01"),
+        ({"principal": D("100.005")}, "whole cents"),
+        ({"principal": D("NaN")}, "finite"),
+        ({"annual_rate": D(-1)}, "negative"),
+        ({"months": 0}, "between 1 and 1200"),
+        ({"months": 1201}, "between 1 and 1200"),
+        ({"extra": D(-1)}, "negative"),
+        ({"type": "other"}, "type must be"),
+        ({"payment": D(0)}, "never repays"),
+        ({"payment": D(-5)}, "never repays"),
+        ({"payment": D(10)}, "never repays"),
+        ({"type": "diff", "payment": D(100)}, "falling payments"),
+    ],
 )
-def test_invalid_loans(arguments):
-    with pytest.raises(LoanError):
-        Loan(*arguments)
+def test_invalid_loans(changes, message):
+    with pytest.raises(LoanError, match=message):
+        Loan(**({"principal": D(1000), "annual_rate": D(12), "months": 12} | changes))
+
+
+def test_floats_are_refused():
+    with pytest.raises(TypeError, match="Decimal"):
+        Loan(1000.0, D(5), 12)

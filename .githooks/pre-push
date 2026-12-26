@@ -2,9 +2,13 @@
 # Local checks. Runs before every push once enabled with:
 #   git config core.hooksPath .githooks
 # Run by hand with: sh .githooks/pre-push
-set -e
-uv run --locked ruff check
-uv run --locked ruff format --check
-for python in 3.11 3.15; do
-    uv run --locked --isolated --python "$python" pytest -q
-done
+uv run --locked ruff check || exit 1
+uv run --locked ruff format --check || exit 1
+
+# The oldest and newest supported Python, at the same time.
+uv run --locked --isolated --python 3.11 pytest -q -p no:cacheprovider &
+oldest=$!
+uv run --locked --isolated --python 3.15 pytest -q -p no:cacheprovider &
+newest=$!
+wait $oldest; oldest_result=$?
+wait $newest && [ $oldest_result -eq 0 ]

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "home-loan-calculator"
 version = "2.1.0"
-description = "Home loan calculator for the command line and browser: payments, terms, extra payments and full amortization schedules."
+description = "Easy home loan calculator that runs on your own computer: monthly payment, total interest and what paying extra saves."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

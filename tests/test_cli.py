@@ -1,6 +1,7 @@
 import csv
 import io
 import json
+import shlex
 
 import pytest
 
@@ -25,6 +26,13 @@ def run_json(capsys, command):
         ("--type=annuity --principal=500000 --payment=23000 --interest=7.8", "term_months", 24),
         ("--type=diff --principal=500000 --periods=8 --interest=7.8", "first_payment", 65750),
         ("--type=diff --principal=1000000 --periods=10 --interest=103", "first_payment", 185833.33),
+        # Numbers as people write them.
+        (
+            "--home-price=400.000 --down-payment=80,000 --years=30 --interest=6,5",
+            "principal",
+            320000,
+        ),
+        ("--principal=200000 --years=22.67 --interest=3.37%", "term_months", 272),
         # --type may now be left out.
         ("--principal=1000000 --periods=60 --interest=10", "first_payment", 21247.04),
         ("--principal=1000 --years=1.5 --interest=5", "term_months", 18),
@@ -40,26 +48,27 @@ def test_calculations(capsys, command, field, expected):
     ("command", "message"),
     [
         # Invalid commands from the original test.bat.
-        ("--type=diff --principal=1000000 --interest=10 --payment=100000", "--type diff"),
+        ("--type=diff --principal=1000000 --interest=10 --payment=100000", "falling payments"),
         ("--type=annuity --principal=100000 --payment=10400 --periods=8", "--interest"),
         ("--type=diff --principal=30000 --periods=-14 --interest=10", "between 1 and 1200"),
         ("--principal=1000 --interest=5", "exactly two"),
         ("--principal=1000 --interest=5 --periods=12 --payment=90", "exactly two"),
         ("--principal=1000 --interest=10 --payment=5", "never repays"),
         ("--principal=1000 --interest=nan --periods=12", "not a number"),
-        ("--principal=1,000 --interest=5 --periods=12", "not a number"),
+        ("--principal=400000 --interest='6 5' --periods=12", "not a number"),
+        ("--principal=1,00,0 --interest=5 --periods=12", "not an amount"),
         ("--principal=0 --interest=5 --periods=12", "at least 0.01"),
-        ("--principal=1e999999 --interest=5 --periods=12", "too large"),
-        ("--principal=1000 --interest=5 --years=0.3", "whole number of months"),
+        ("--principal=1000000000000 --interest=5 --periods=12", "too large"),
+        ("--principal=1000 --interest=5 --years=0.3", "whole months"),
         ("--principal=1000 --home-price=2000 --interest=5 --years=1", "not allowed with"),
-        ("--principal=1000 --down-payment=5% --interest=5 --years=1", "needs --home-price"),
-        ("--principal=1000 --mortgage-insurance=1 --interest=5 --years=1", "needs --home-price"),
+        ("--principal=1000 --down-payment=5% --interest=5 --years=1", "needs a home price"),
+        ("--principal=1000 --mortgage-insurance=1 --interest=5 --years=1", "needs a home price"),
         ("--home-price=1000 --down-payment=100% --interest=5 --years=1", "smaller than"),
     ],
 )
 def test_bad_input_is_explained(capsys, command, message):
     with pytest.raises(SystemExit) as exit_info:
-        main(command.split())
+        main(shlex.split(command))
     assert exit_info.value.code == 2
     assert message in capsys.readouterr().err
 
@@ -96,3 +105,25 @@ def test_text_output(capsys):
     assert "Monthly payment" in out
     assert "Interest saved" in out
     assert "balance" in out
+
+
+def test_published_cfpb_sample_loan(capsys):
+    """Sample Loan Estimate, files.consumerfinance.gov/f/201207_cfpb_loan-estimate.pdf"""
+    result = run_json(
+        capsys,
+        "--home-price 180000 --down-payment 18000 --interest 3.875 --years 30 "
+        "--property-tax 1263.60 --insurance 1209.96 --mortgage-insurance 0.6074 --schedule",
+    )
+    assert result["first_payment"] == 761.78
+    assert result["monthly_property_tax"] == 105.30
+    assert result["monthly_insurance"] == 100.83
+    assert result["monthly_mortgage_insurance"] == 82
+    assert round(result["first_month_total"]) == 1050
+    assert round(sum(row["principal"] for row in result["schedule"][:60])) == 15773
+
+
+def test_early_payoff_is_reported(capsys):
+    result = run_json(capsys, "--principal 100 --interest 5 --years 30")
+    assert result["repaid_in_months"] < result["term_months"] == 360
+    main(["--principal", "100", "--interest", "5", "--years", "30"])
+    assert "Repaid in" in capsys.readouterr().out

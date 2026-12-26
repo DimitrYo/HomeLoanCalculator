@@ -1,233 +1,295 @@
 # HomeLoanCalculator
 
-A calculator for mortgages and other fixed-rate loans, for the command line and the browser. It works out the monthly
-payment, the loan you can afford or the time to repay, and prints the full payment schedule.
+An easy home loan calculator that runs on your own computer: see your monthly payment, total
+interest and what paying extra saves.
 
-- Annuity loans (equal payments) and differentiated loans (equal principal parts, falling payments)
-- Home price and down payment, property tax, home insurance and mortgage insurance (PMI)
-- Extra monthly payments, with the time and interest they save
-- A local web page with a balance chart, plus text, JSON and CSV output
-- Amounts rounded to cents every month, with a last payment that clears the loan exactly
-- Any currency, no dependencies, and everything runs on your own computer
+![The calculator page in a browser: loan details, the monthly payment, a balance chart and the payment schedule](docs/web.png)
 
-## Install
+## Start in three steps
 
-You need Python 3.11 or newer. With [uv](https://docs.astral.sh/uv/):
+You do not need Python or Git.
+
+**Windows**
+
+1. Open **PowerShell** from the Start menu.
+2. Paste this line and press Enter. It installs [uv](https://docs.astral.sh/uv/), the free tool that
+   runs the calculator. When it finishes, open a new PowerShell window.
+
+   ```sh
+   winget install --id=astral-sh.uv -e
+   ```
+
+3. Start the calculator:
+
+   ```sh
+   uvx --from https://github.com/DimitrYo/HomeLoanCalculator/archive/refs/heads/main.zip homeloan-web
+   ```
+
+**macOS and Linux**
+
+1. Open **Terminal**.
+2. Install uv, then open a new Terminal window:
+
+   ```sh
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   ```
+
+3. Start the calculator with the same `uvx` line as above.
+
+Your browser opens the calculator, usually at <http://127.0.0.1:4663/>. The first start takes
+longer, because uv downloads what it needs.
+
+Keep the PowerShell or Terminal window open while you use the page. To stop, press Ctrl+C there. To
+start again, run the same line again. The Up arrow key brings it back.
+
+## Using the page
+
+Choose a question, then fill in the fields. The answer changes as you type.
+
+- **Monthly payment.** What a home costs each month.
+- **How much can I borrow?** The loan that fits a payment you can afford.
+- **How long will it take?** When the loan is paid off at the payment you choose.
+
+You can also:
+
+- **Pay extra.** Enter an extra monthly payment to see the interest and time it saves.
+- **Add taxes and insurance.** Enter yearly amounts to see the total for the first month.
+- **Compare two offers.** Open the page in two tabs. Each tab's title shows its answer.
+- **Keep the schedule.** Download every payment as a CSV file for Excel, or print the page.
+- **Save your numbers.** Bookmark the page. The bookmark works while the calculator is running.
+
+Write amounts the way you are used to: `400000`, `400,000`, `400.000` and `400 000` are the same.
+So are the rates `6.5` and `6,5`.
+
+**Your numbers are not sent anywhere.** Only your own computer can open the page. Your browser keeps
+the numbers in the page address, so they can appear in its history, bookmarks and synced tabs.
+
+## Real examples
+
+The page has links to the same three loans. To run the commands below, first
+[install `homeloan`](#command-line).
+
+### Check us against an official form
+
+The US consumer finance regulator (CFPB) publishes a
+[sample Loan Estimate](https://files.consumerfinance.gov/f/201207_cfpb_loan-estimate.pdf), dated
+July 2012. All inputs come from it. We only turned its monthly tax and insurance into yearly amounts,
+and its mortgage insurance of 82 a month into 0.6074% of the loan per year.
 
 ```sh
-uv tool install git+https://github.com/DimitrYo/HomeLoanCalculator
+homeloan --home-price 180000 --down-payment 18000 --interest 3.875 --years 30 --property-tax 1263.60 --insurance 1209.96 --mortgage-insurance 0.6074
 ```
 
-or with pip:
+```text
+Home price                          180,000.00
+Down payment                         18,000.00
+Loan amount                         162,000.00
+Interest rate                           3.875%
+Term                                  30 years
+Monthly payment                         761.78
+Last payment                            764.68
+Total interest                      112,243.70
+Total paid on the loan              274,243.70
+Property tax / month                    105.30
+Insurance / month                       100.83
+Mortgage insurance / month               82.00
+Mortgage insurance ends after 5 years 8 months
+Total for first month                 1,049.91
+```
+
+The form shows the same 761.78 for principal and interest, and a rounded total of 1,050. It charges
+mortgage insurance through year 7. We stop when the loan falls to 80% of the price.
+
+### The median US home, November 2026
+
+The [National Association of Realtors](https://www.nar.realtor/newsroom/existing-home-sales-decreased-6-2-percent-in-november)
+reports a median price of 409,400 dollars for existing homes and an average 30-year rate of 7.20%. The
+20% down payment, the 30-year term and the extra 200 a month are our assumptions.
 
 ```sh
-pip install git+https://github.com/DimitrYo/HomeLoanCalculator
+homeloan --home-price 409400 --down-payment 20% --interest 7.2 --years 30 --extra 200
 ```
 
-Then run `homeloan-web` for the web page or `homeloan --help` for the command line.
-`python -m home_loan_calculator` works like `homeloan`.
-
-## Web page
-
-```sh
-homeloan-web
-```
-
-This opens the calculator in your browser and updates the results as you type. It accepts
-connections from your own computer only and stops when you press Ctrl+C.
-
-![The web page: loan details on the left, the monthly payment, balance chart and payment schedule on the right](docs/web.png)
-
-The address bar holds your numbers, so you can reload or save them as a bookmark. The port changes
-on every start; use `homeloan-web --port 8123` to keep bookmarks working. `--no-browser` only
-prints the address.
-
-## Command-line examples
-
-The rates and costs below are only illustrations. Use the ones from your own offer.
-
-### What will this home cost per month?
-
-```console
-$ homeloan --home-price 400000 --down-payment 10% --interest 6.5 --years 30 --property-tax 4800 --insurance 1800 --mortgage-insurance 0.5
-Home price                           400,000.00
-Down payment                          40,000.00
-Loan amount                          360,000.00
-Interest rate                              6.5%
+```text
+Home price                           409,400.00
+Down payment                          81,880.00
+Loan amount                          327,520.00
+Interest rate                              7.2%
 Term                                   30 years
-Monthly payment                        2,275.44
-Last payment                           2,281.04
-Total interest                       459,164.00
-Total paid                           819,164.00
-Property tax / month                     400.00
-Insurance / month                        150.00
-Mortgage insurance / month               150.00
-Mortgage insurance ends after 7 years 11 months
-Total for first month                  2,975.44
+Monthly payment with extra             2,423.17
+Last payment                           1,151.37
+Total interest                       347,272.63
+Total paid on the loan               674,792.63
+Extra per month                          200.00
+Repaid in                     23 years 3 months
+Time saved                     6 years 9 months
+Interest saved                       125,544.75
 ```
 
-### How much does paying extra save?
+Without the extra 200, the payment is 2,223.17 and the loan takes the full 30 years.
 
-```console
-$ homeloan --principal 320000 --interest 6.5 --years 30 --extra 300
-Loan amount                          320,000.00
-Interest rate                              6.5%
-Term                                   30 years
-Monthly payment with extra             2,322.62
-Last payment                           2,072.87
-Total interest                       269,695.73
-Total paid                           589,695.73
-Extra per month                          300.00
-Repaid in                     21 years 2 months
-Time saved                    8 years 10 months
-Interest saved                       138,444.91
-```
+### An average loan in France, October 2026
 
-### How much can I borrow?
-
-Leave out the loan amount and give the payment you can afford:
-
-```console
-$ homeloan --payment 2000 --interest 6.5 --years 30
-Loan amount                   316,421.63
-Interest rate                       6.5%
-Term                            30 years
-Monthly payment                 2,000.00
-Last payment                    2,000.25
-Total interest                403,578.62
-Total paid                    720,000.25
-```
-
-### How long will it take?
-
-Leave out the term:
-
-```console
-$ homeloan --principal 320000 --interest 6.5 --payment 2500
-Loan amount                          320,000.00
-Interest rate                              6.5%
-Term                          18 years 3 months
-Monthly payment                        2,500.00
-Last payment                           2,012.79
-Total interest                       227,012.79
-Total paid                           547,012.79
-```
-
-### Differentiated payments and the schedule
-
-```console
-$ homeloan --type diff --principal 500000 --interest 7.8 --periods 8 --schedule
-Loan amount                   500,000.00
-Interest rate                       7.8%
-Term                            8 months
-First payment                  65,750.00
-Last payment                   62,906.25
-Total interest                 14,625.00
-Total paid                    514,625.00
-
-month         payment       principal        interest           extra         balance
-    1       65,750.00       62,500.00        3,250.00            0.00      437,500.00
-    2       65,343.75       62,500.00        2,843.75            0.00      375,000.00
-    3       64,937.50       62,500.00        2,437.50            0.00      312,500.00
-    4       64,531.25       62,500.00        2,031.25            0.00      250,000.00
-    5       64,125.00       62,500.00        1,625.00            0.00      187,500.00
-    6       63,718.75       62,500.00        1,218.75            0.00      125,000.00
-    7       63,312.50       62,500.00          812.50            0.00       62,500.00
-    8       62,906.25       62,500.00          406.25            0.00            0.00
-```
-
-### Use the numbers elsewhere
+The [Banque de France](https://www.banque-france.fr/fr/publications-et-statistiques/statistiques/panorama-des-prets-lhabitat-des-menages-octobre-2026)
+reports an average rate of 3.37%, an average term of 22 years 8 months (272 months) and an average
+loan a little under 200,000 euros. We assume exactly 200,000 and equal payments.
 
 ```sh
-homeloan --principal 320000 --interest 6.5 --years 30 --format csv > schedule.csv
-homeloan --principal 320000 --interest 6.5 --years 30 --format json --schedule
+homeloan --principal 200000 --interest 3.37 --periods 272
 ```
 
-In both formats, `payment`, `first_payment` and `last_payment` include any `--extra`.
+```text
+Loan amount                          200,000.00
+Interest rate                             3.37%
+Term                          22 years 8 months
+Monthly payment                        1,052.52
+Last payment                           1,053.00
+Total interest                        86,285.92
+Total paid on the loan               286,285.92
+```
 
-## Command-line options
+Loans from Ukraine's [єОселя](https://eoselia.diia.gov.ua/) programme do not fit yet: their rate rises
+from year 11 (3% to 6%, or 7% to 10%), and this calculator uses one rate for the whole loan.
 
-For an annuity loan, give `--interest` and exactly two of loan amount, term and payment. For a
-differentiated loan, give the interest, loan amount and term.
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| `uvx` is not recognized or not found | Open a new PowerShell or Terminal window and try again. |
+| `winget` is not recognized | Use another way to [install uv](https://docs.astral.sh/uv/getting-started/installation/). |
+| No browser opens | Copy the address from the PowerShell or Terminal window into your browser. |
+| The page says the calculator is not running | Start it again the way you did before, then reload the page. |
+| "Port 4663 is in use" | Use the new address printed below that message. |
+| The start fails without internet | Type `uvx --offline` instead of `uvx`. This works after the first start. |
+| An amount is not accepted | Use digits only, such as `400000`. `400k` does not work. |
+| Excel puts the CSV in one column | Import it with **Data > From Text/CSV** and choose the comma as delimiter. |
+
+You normally get the newest version at each start. To force it, type `uvx --refresh` instead of `uvx`.
+
+## What the numbers include
+
+The result is an estimate, not financial advice.
+
+- One interest rate for the whole loan, with interest charged monthly. Lenders that count days or
+  round differently show slightly different numbers.
+- Payments are in whole cents, so the last one can differ a little.
+- Property tax and insurance stay the same every year. They count in the monthly total, but not in
+  "Total paid on the loan".
+- Mortgage insurance is charged while you owe more than 80% of the original price. Your lender's
+  rules may differ.
+- Not included: fees, closing costs, penalties for early repayment and tax deductions.
+
+## Command line
+
+Install the commands `homeloan` and `homeloan-web` permanently:
+
+```sh
+uv tool install https://github.com/DimitrYo/HomeLoanCalculator/archive/refs/heads/main.zip
+```
+
+If they are not found afterwards, run `uv tool update-shell` and open a new window. To update them, run
+`uv tool upgrade home-loan-calculator`.
+
+Give the interest rate and any two of loan amount, term and payment. `homeloan` works out the third:
+
+```sh
+homeloan --home-price 400000 --down-payment 20% --interest 6.5 --years 30
+homeloan --payment 2000 --interest 6.5 --years 30
+homeloan --principal 320000 --interest 6.5 --payment 2500
+```
+
+<details>
+<summary>All options</summary>
 
 | Option | Meaning |
 | --- | --- |
-| `--interest PERCENT` | Nominal yearly rate, such as `6.5`. Required; may be `0`. |
-| `--type annuity\|diff` | Payment type. Default: `annuity`. |
+| `--interest PERCENT` | Yearly rate, such as `6.5`. Required; may be `0`. |
 | `--principal AMOUNT` | Loan amount. |
 | `--home-price AMOUNT` | Price of the home, instead of `--principal`. |
 | `--down-payment AMOUNT\|PERCENT%` | Subtracted from the home price: `80000` or `20%`. |
-| `--periods MONTHS` / `--years YEARS` | Term, up to 100 years. |
-| `--payment AMOUNT` | Monthly payment. Annuity only. |
-| `--extra AMOUNT` | Extra paid towards the principal every month. |
-| `--property-tax AMOUNT` | Property tax per year. |
-| `--insurance AMOUNT` | Home insurance per year. |
-| `--mortgage-insurance PERCENT` | Yearly premium as a percentage of the original loan. Needs `--home-price`. |
-| `--schedule` | Also print every payment (text and JSON). |
+| `--years YEARS` / `--periods MONTHS` | Term, up to 100 years. |
+| `--payment AMOUNT` | Monthly payment, before any extra. |
+| `--extra AMOUNT` | Extra paid towards the loan every month. |
+| `--type annuity\|diff` | Equal payments (default) or falling payments. `diff` needs the loan amount and the term. |
+| `--property-tax AMOUNT`, `--insurance AMOUNT` | Property tax and home insurance per year. |
+| `--mortgage-insurance PERCENT` | Yearly cost as a percentage of the original loan. Needs `--home-price`. |
+| `--schedule` | Also show every payment (text and JSON). |
 | `--format text\|json\|csv` | Output format. `csv` is always the schedule. |
 
-Write amounts as `1234.56`, without thousands separators. Invalid input prints an explanation and
-exits with code 2.
+- In an amount, a dot or comma before exactly three digits separates thousands: `1.234` is 1,234. In a
+  rate or a term it is always a decimal point.
+- Quote amounts with spaces: `"400 000"`. In a `.bat` file, write `20%%` instead of `20%`.
+- Invalid input prints the reason and exits with code 2.
+- `homeloan-web` has `--port PORT` to choose the port and `--no-browser` to only print the address.
+- To get a CSV file, use the link on the page. In Windows PowerShell 5.1, `--format csv > file.csv`
+  makes a file that Excel shows in one column.
 
-## How it works
+</details>
 
-With loan amount $P$, monthly rate $i$ (yearly rate ÷ 12 ÷ 100) and $n$ months:
+<details>
+<summary>JSON and Python</summary>
 
-- Annuity payment: $A = P \cdot \dfrac{i(1+i)^n}{(1+i)^n - 1}$, or $P / n$ at 0% interest
-- Differentiated payment in month $m$: $D_m = \dfrac{P}{n} + i \left(P - \dfrac{P(m-1)}{n}\right)$
+```sh
+homeloan --principal 200000 --interest 3.37 --periods 272 --format json
+```
 
-Payments and monthly interest are rounded to the nearest cent, and the last payment absorbs the
-difference. That is why it can differ slightly from the others.
+The output starts like this:
 
-Limits to keep in mind:
+```json
+{
+  "type": "annuity",
+  "principal": 200000.0,
+  "annual_interest_percent": 3.37,
+  "term_months": 272,
+  "repaid_in_months": 272,
+  "first_payment": 1052.52,
+  "last_payment": 1053.0,
+  "total_interest": 86285.92,
+```
 
-- The rate is fixed for the whole term, and interest is charged monthly. Lenders that count days
-  or round differently will show slightly different numbers.
-- Property tax and insurance stay constant. They are not part of "Total paid", which covers the
-  loan only.
-- Mortgage insurance is charged while the balance is above 80% of the original home price. Your
-  lender's rules may differ.
-- Fees, closing costs, prepayment penalties and tax deductions are not included.
+`first_payment` and `last_payment` include any extra payment. `total_paid` covers the loan only.
+`--schedule` adds every payment.
 
-This is an estimate, not financial advice.
-
-## Use from Python
+For the Python API you need Python 3.11 or newer. Run `uv add` or `pip install` with the zip address
+above. Amounts must be `Decimal` values in whole cents:
 
 ```python
 from decimal import Decimal
 
 from home_loan_calculator import Loan
 
-loan = Loan(Decimal(320000), Decimal("6.5"), months=360, extra=Decimal(300))
-print(loan.total_interest, len(loan.schedule))
+loan = Loan(Decimal(200000), Decimal("3.37"), months=272, extra=Decimal(100))
+print(loan.schedule[0].payment, loan.total_interest, len(loan.schedule))
 ```
 
-## Upgrading from version 1
+</details>
 
-Version 1 was the single script `creditcalc.py` in the repository then called LoanCalculator.
+<details>
+<summary>Formulas</summary>
 
-- Run `homeloan` instead of `python creditcalc.py`. The options `--type`, `--principal`,
-  `--periods`, `--interest` and `--payment` keep their names, and `--type` is now optional.
-- Amounts are exact to the cent. Version 1 rounded payments up to whole units and counted the last
-  payment in full, so it overstated the overpayment ("Total interest" now).
-- The output text is different. Scripts should read `--format json`.
-- Errors exit with code 2 instead of 0. Giving loan amount, term and payment together is an error;
-  version 1 ignored the payment.
+With loan amount $P$, monthly rate $i$ (yearly rate ÷ 12 ÷ 100) and $n$ months:
 
-## Development
+- Equal payments: $A = P \cdot \dfrac{i(1+i)^n}{(1+i)^n - 1}$, or $P / n$ at 0% interest
+- Falling payments, month $m$: $D_m = \dfrac{P}{n} + i \left(P - \dfrac{P(m-1)}{n}\right)$
+
+Payments and interest are rounded to cents, and the last payment clears the rest. If that would make
+the last payment more than 10% larger than the others, the regular payment is raised by a cent at a
+time until it is not.
+
+</details>
+
+<details>
+<summary>Development</summary>
 
 ```sh
-uv sync                     # create the environment
-sh .githooks/pre-push       # lint, check formatting and test on the oldest and newest Python
+uv sync                                  # create the environment
+sh .githooks/pre-push                    # run the checks
+git config core.hooksPath .githooks      # run them before every push
 ```
 
-To run those checks automatically before each push:
+On Windows, run these in Git Bash. All checks run on your computer; there is no hosted CI.
 
-```sh
-git config core.hooksPath .githooks
-```
-
-There is no hosted CI. On Windows, run the script from Git Bash.
+</details>
 
 ## License
 
