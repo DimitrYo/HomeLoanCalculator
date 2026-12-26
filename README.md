@@ -188,7 +188,8 @@ uv tool install https://github.com/DimitrYo/HomeLoanCalculator/archive/refs/head
 ```
 
 If they are not found afterwards, run `uv tool update-shell` and open a new window. To update them, run
-`uv tool upgrade home-loan-calculator`.
+`uv tool upgrade home-loan-calculator`. The
+[changelog](CHANGELOG.md) lists what changed.
 
 Give the interest rate and any two of loan amount, term and payment. `homeloan` works out the third:
 

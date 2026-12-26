@@ -1,0 +1,22 @@
+# Changelog
+
+## 2.1.0 (2026-12-26)
+
+- New: `homeloan-web`, a page that runs on your own computer.
+- Numbers are read the way people write them: `400,000`, `400.000`, `400 000`, `6,5` and `6.5%`.
+  **`400.000` now means 400,000 (it was 400), and `1.234` means 1,234.** Unclear numbers such as
+  `400 00` are refused.
+- Fixed: long loans at high rates could end in a huge last payment, and interest of exactly half a
+  cent could be rounded down.
+- "Total paid" is now "Total paid on the loan". Scripts should read `--format json`.
+- Python: `Loan` rejects floats, parts of a cent and impossible payments.
+
+## 2.0.0 (2026-12-26)
+
+The project was renamed from LoanCalculator, and `creditcalc.py` became the command `homeloan`.
+
+- `--type`, `--principal`, `--periods`, `--interest` and `--payment` keep their names. `--type` is
+  now optional.
+- Amounts are exact to the cent. The old script rounded payments up and overstated the overpayment,
+  which is now called "Total interest".
+- Errors exit with code 2 instead of 0. Giving loan amount, term and payment together is an error.
