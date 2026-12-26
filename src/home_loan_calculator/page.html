@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home loan calculator</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light dark;
+  --plane: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --field: #8a8a8a; --error: #b3261e;
+  --plan: #257de0; --regular: #f47230;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --field: #757575; --error: #ff9a92;
+    --plan: #338ced; --regular: #e76624;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--plane); color: var(--ink);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 1.5rem; margin: 0 0 20px; }
+h2 { font-size: 1rem; margin: 32px 0 8px; }
+.columns { display: grid; gap: 32px; }
+.columns > * { min-width: 0; }
+@media (min-width: 820px) { .columns { grid-template-columns: 300px 1fr; gap: 48px; } }
+fieldset { border: 0; margin: 0 0 20px; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 6px; font-weight: 600; }
+.choice { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--plan); }
+.field { display: block; margin-bottom: 14px; }
+.field span { display: block; margin-bottom: 4px; }
+.field input, select { width: 100%; min-height: 42px; padding: 8px 10px; font: inherit;
+  color: inherit; background: var(--surface); border: 1px solid var(--field); border-radius: 6px; }
+.field input[aria-invalid="true"] { border-color: var(--error); }
+:focus-visible { outline: 2px solid var(--plan); outline-offset: 2px; }
+summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+.note { color: var(--ink-2); font-size: .875rem; margin: 0; }
+#error { color: var(--error); margin: 0 0 16px; }
+#error:empty { display: none; }
+#results.stale { opacity: .45; }
+#hero-value { font-size: clamp(2rem, 7vw, 3rem); font-weight: 650; line-height: 1.15; }
+dl { margin: 20px 0 0; }
+dl div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0;
+  border-bottom: 1px solid var(--grid); }
+dt { color: var(--ink-2); }
+dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 4px;
+  color: var(--ink-2); font-size: .875rem; }
+.key { display: inline-block; width: 16px; height: 2px; margin-right: 6px; vertical-align: middle; }
+#chart { position: relative; height: 260px; }
+#chart svg { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+#chart text { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+#tip { position: absolute; top: 8px; padding: 8px 10px; pointer-events: none; white-space: nowrap;
+  background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; font-size: .8125rem; }
+#tip b { margin-right: 6px; }
+.table { max-height: 420px; overflow: auto; border-block: 1px solid var(--axis); }
+table { width: 100%; border-collapse: collapse; font-size: .875rem;
+  font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 8px; text-align: right; white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--plane); }
+td { border-top: 1px solid var(--grid); }
+a { color: inherit; text-underline-offset: 3px; }
+.download { display: inline-block; margin-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Home loan calculator</h1>
+<div class="columns">
+<form id="form" autocomplete="off" novalidate>
+  <fieldset>
+    <legend>What do you want to know?</legend>
+    <label class="choice"><input type="radio" name="mode" value="payment" checked> Monthly payment</label>
+    <label class="choice"><input type="radio" name="mode" value="principal"> How much I can borrow</label>
+    <label class="choice"><input type="radio" name="mode" value="term"> How long it will take</label>
+  </fieldset>
+  <label class="field" data-modes="payment term"><span>Home price</span>
+    <input name="home-price" inputmode="decimal" value="400000" required></label>
+  <label class="field" data-modes="payment term"><span>Down payment (amount or %)</span>
+    <input name="down-payment" value="20%"></label>
+  <label class="field" data-modes="principal term"><span>Monthly payment</span>
+    <input name="payment" inputmode="decimal" value="2500" required></label>
+  <label class="field"><span>Interest rate (% per year)</span>
+    <input name="interest" inputmode="decimal" value="6.5" required></label>
+  <label class="field" data-modes="payment principal"><span>Term (years)</span>
+    <input name="years" inputmode="decimal" value="30" required></label>
+  <label class="field"><span>Extra payment per month</span>
+    <input name="extra" inputmode="decimal"></label>
+  <label class="field" data-modes="payment"><span>Payment type</span>
+    <select name="type">
+      <option value="annuity">Equal payments (annuity)</option>
+      <option value="diff">Falling payments (differentiated)</option>
+    </select></label>
+  <details>
+    <summary>Taxes and insurance</summary>
+    <label class="field"><span>Property tax per year</span>
+      <input name="property-tax" inputmode="decimal"></label>
+    <label class="field"><span>Home insurance per year</span>
+      <input name="insurance" inputmode="decimal"></label>
+    <label class="field" data-modes="payment term"><span>Mortgage insurance (% of loan per year)</span>
+      <input name="mortgage-insurance" inputmode="decimal"></label>
+    <p class="note" data-modes="payment term">Mortgage insurance is charged while you owe more than 80% of the home price.</p>
+  </details>
+</form>
+
+<div>
+  <p id="error" role="alert"></p>
+  <section id="results" aria-label="Results" hidden>
+    <div aria-live="polite">
+      <div id="hero-label"></div>
+      <div id="hero-value"></div>
+    </div>
+    <dl id="rows"></dl>
+
+    <h2>Remaining balance</h2>
+    <div class="legend" id="legend">
+      <span><i class="key" style="background: var(--plan)"></i>With extra payments</span>
+      <span><i class="key" style="background: var(--regular)"></i>Without</span>
+    </div>
+    <div id="chart"></div>
+
+    <h2 id="schedule-title">Payment schedule</h2>
+    <div class="table" tabindex="0" role="region" aria-labelledby="schedule-title">
+      <table>
+        <thead><tr><th scope="col">Month</th><th scope="col">Payment</th><th scope="col">Principal</th>
+          <th scope="col">Interest</th><th scope="col">Extra</th><th scope="col">Balance</th></tr></thead>
+        <tbody id="schedule"></tbody>
+      </table>
+    </div>
+    <a class="download" id="csv" download="schedule.csv">Download schedule (CSV)</a>
+  </section>
+  <p class="note" style="margin-top: 24px">An estimate for a fixed rate, without fees or closing costs. Not financial advice.</p>
+</div>
+</div>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const form = $("form");
+const inputs = [...form.elements].filter(el => el.name && el.name !== "mode");
+const HERO = {
+  payment: ["Monthly payment with extra", "Monthly payment", "First payment with extra", "First payment"],
+  principal: ["Loan amount"],
+  term: ["Repaid in", "Term"],
+};
+const money = value => value.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+let latest = 0, timer, current;
+
+function el(tag, text, parent) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  parent?.append(node);
+  return node;
+}
+
+function svg(tag, attributes, parent, text = "") {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  node.textContent = text;
+  parent?.append(node);
+  return node;
+}
+
+const labelOf = input => input.closest("label").querySelector("span").textContent;
+
+function applyMode() {
+  const mode = form.elements.mode.value;
+  for (const node of form.querySelectorAll("[data-modes]"))
+    node.hidden = !node.dataset.modes.split(" ").includes(mode);
+}
+
+function fail(message, input) {
+  $("error").textContent = message;
+  input?.setAttribute("aria-invalid", "true");
+  $("results").classList.add("stale");
+}
+
+async function update() {
+  const request = ++latest;
+  const shown = inputs.filter(input => !input.closest("[data-modes][hidden]"));
+  const query = new URLSearchParams(shown.filter(i => i.value.trim()).map(i => [i.name, i.value.trim()]));
+  const mode = form.elements.mode.value;
+  history.replaceState(null, "", `?mode=${mode}&${query}`);
+  inputs.forEach(input => input.removeAttribute("aria-invalid"));
+
+  const missing = shown.find(input => input.required && !input.value.trim());
+  if (missing) return fail(`${labelOf(missing)}: enter a number.`, missing);
+
+  let response, data;
+  try {
+    response = await fetch(`/calculate?${query}`);
+    data = await response.json();
+  } catch {
+    if (request === latest) fail("The calculator is not running. Start homeloan-web again, then reload.");
+    return;
+  }
+  if (request !== latest) return;
+  if (!response.ok) {
+    const [, name, reason] = data.error.match(/^argument --([\w-]+)[^:]*: (.*)$/s) ?? [];
+    const input = name && form.elements[name];
+    const message = input ? `${labelOf(input)}: ${reason}` : data.error;
+    return fail(message[0].toUpperCase() + message.slice(1) + ".", input);
+  }
+  $("error").textContent = "";
+  $("results").classList.remove("stale");
+  $("results").hidden = false;
+  $("csv").href = `/schedule.csv?${query}`;
+  show(data, mode);
+}
+
+function show(data, mode) {
+  const rows = new Map(data.rows);
+  const hero = HERO[mode].find(label => rows.has(label));
+  $("hero-label").textContent = hero;
+  $("hero-value").textContent = rows.get(hero);
+  rows.delete(hero);
+  $("rows").replaceChildren(...[...rows].map(([label, value]) => {
+    const row = document.createElement("div");
+    el("dt", label, row);
+    el("dd", value, row);
+    return row;
+  }));
+  $("schedule").replaceChildren(...data.schedule.map(item => {
+    const row = document.createElement("tr");
+    el("td", item.month, row);
+    for (const name of ["payment", "principal", "interest", "extra", "balance"])
+      el("td", money(item[name]), row);
+    return row;
+  }));
+  const plan = [data.principal, ...data.schedule.map(item => item.balance)];
+  const regular = data.balances_without_extra && [data.principal, ...data.balances_without_extra];
+  $("legend").hidden = !regular;
+  current = {plan, regular};
+  drawChart();
+}
+
+function niceStep(range, count) {
+  const power = 10 ** Math.floor(Math.log10(range / count));
+  return power * [1, 2, 5, 10].find(n => n * power >= range / count);
+}
+
+function drawChart() {
+  if (!current) return;
+  const {plan, regular} = current;
+  const box = $("chart"), width = box.clientWidth, height = box.clientHeight;
+  const months = Math.max(plan.length, regular?.length ?? 0) - 1;
+  const top = plan[0], yStep = niceStep(top, 4), yMax = Math.ceil(top / yStep - 1e-9) * yStep;
+  const compact = new Intl.NumberFormat("en-US", {notation: "compact", maximumSignificantDigits: 3});
+  const left = 48, right = width - 12, upper = 10, lower = height - 40;
+  const x = month => left + (right - left) * month / months;
+  const y = value => lower - (lower - upper) * value / yMax;
+
+  const root = svg("svg", {tabindex: 0, role: "img",
+    "aria-label": "Remaining balance by month. The payment schedule table has the same numbers."});
+  for (let value = 0; value <= yMax + yStep / 2; value += yStep) {
+    svg("line", {x1: left, x2: right, y1: y(value), y2: y(value),
+      stroke: value ? "var(--grid)" : "var(--axis)"}, root);
+    svg("text", {x: left - 8, y: y(value) + 4, "text-anchor": "end"}, root, compact.format(value));
+  }
+  const byYear = months > 24, unit = byYear ? 12 : 1;
+  const xStep = Math.max(1, niceStep(months / unit, width < 480 ? 4 : 8));
+  for (let tick = 0; tick * unit <= months; tick += xStep)
+    svg("text", {x: x(tick * unit), y: lower + 18, "text-anchor": "middle"}, root, tick);
+  svg("text", {x: (left + right) / 2, y: height - 4, "text-anchor": "middle"}, root, byYear ? "Years" : "Months");
+
+  const series = [[regular, "var(--regular)", "without extra"],
+    [plan, "var(--plan)", regular ? "with extra" : "remaining"]].filter(([values]) => values);
+  for (const [values, color] of series)
+    svg("polyline", {points: values.map((value, month) => `${x(month)},${y(value)}`).join(" "),
+      fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round"}, root);
+
+  const cursor = svg("g", {visibility: "hidden"}, root);
+  const line = svg("line", {y1: upper, y2: lower, stroke: "var(--axis)"}, cursor);
+  const dots = series.map(([, color]) =>
+    svg("circle", {r: 4, fill: color, stroke: "var(--plane)", "stroke-width": 2}, cursor));
+  const tip = el("div", "");
+  tip.id = "tip";
+  tip.hidden = true;
+
+  let month = 0;
+  const point = to => {
+    month = Math.min(months, Math.max(0, to));
+    line.setAttribute("x1", x(month));
+    line.setAttribute("x2", x(month));
+    const years = Math.floor(month / 12), rest = month % 12;
+    tip.replaceChildren();
+    const elapsed = [[years, "year"], [rest, "month"]].filter(([count]) => count)
+      .map(([count, unit]) => `${count} ${unit}${count === 1 ? "" : "s"}`).join(" ");
+    el("div", elapsed ? `After ${elapsed}` : "At the start", tip);
+    series.forEach(([values, color, name], index) => {
+      const value = values[month] ?? 0;
+      dots[index].setAttribute("cx", x(month));
+      dots[index].setAttribute("cy", y(value));
+      const row = el("div", "", tip);
+      const key = el("i", "", row);
+      key.className = "key";
+      key.style.background = color;
+      el("b", money(value), row);
+      row.append(name);
+    });
+    cursor.setAttribute("visibility", "visible");
+    tip.hidden = false;
+    const flip = x(month) + 12 + tip.offsetWidth > width;
+    tip.style.left = `${Math.max(0, flip ? x(month) - 12 - tip.offsetWidth : x(month) + 12)}px`;
+  };
+  const clear = () => { cursor.setAttribute("visibility", "hidden"); tip.hidden = true; };
+  const track = event => point(Math.round(
+    (event.clientX - root.getBoundingClientRect().left - left) / (right - left) * months));
+  root.addEventListener("pointermove", track);
+  root.addEventListener("pointerdown", track);
+  root.addEventListener("pointerleave", clear);
+  root.addEventListener("focus", () => { if (root.matches(":focus-visible")) point(month); });
+  root.addEventListener("blur", clear);
+  root.addEventListener("keydown", event => {
+    const move = {ArrowRight: 1, ArrowLeft: -1, PageUp: 12, PageDown: -12}[event.key];
+    if (!move) return;
+    event.preventDefault();
+    point(month + move);
+  });
+  box.replaceChildren(root, tip);
+}
+
+// The address holds the inputs, so a reload or bookmark brings them back.
+const saved = new URLSearchParams(location.search);
+if (saved.size) {
+  for (const input of inputs)
+    if (saved.has(input.name)) input.value = saved.get(input.name);
+    else if (input.tagName === "INPUT" && !input.required) input.value = "";
+  const mode = form.querySelector(`[name=mode][value="${CSS.escape(saved.get("mode") ?? "")}"]`);
+  if (mode) mode.checked = true;
+  form.querySelector("details").open =
+    ["property-tax", "insurance", "mortgage-insurance"].some(name => saved.has(name));
+}
+applyMode();
+form.addEventListener("input", () => {
+  applyMode();
+  clearTimeout(timer);
+  timer = setTimeout(update, 200);
+});
+form.addEventListener("submit", event => { event.preventDefault(); update(); });
+new ResizeObserver(drawChart).observe($("chart"));
+update();
+</script>
+</body>
+</html>

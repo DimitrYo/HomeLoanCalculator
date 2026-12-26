@@ -1,14 +1,14 @@
 # HomeLoanCalculator
 
-A command-line calculator for mortgages and other fixed-rate loans. It works out the monthly
+A calculator for mortgages and other fixed-rate loans, for the command line and the browser. It works out the monthly
 payment, the loan you can afford or the time to repay, and prints the full payment schedule.
 
 - Annuity loans (equal payments) and differentiated loans (equal principal parts, falling payments)
 - Home price and down payment, property tax, home insurance and mortgage insurance (PMI)
 - Extra monthly payments, with the time and interest they save
-- Text, JSON and CSV output
+- A local web page with a balance chart, plus text, JSON and CSV output
 - Amounts rounded to cents every month, with a last payment that clears the loan exactly
-- No dependencies, no network access, any currency
+- Any currency, no dependencies, and everything runs on your own computer
 
 ## Install
 
@@ -24,9 +24,25 @@ or with pip:
 pip install git+https://github.com/DimitrYo/HomeLoanCalculator
 ```
 
-Then run `homeloan --help`. `python -m home_loan_calculator` works too.
+Then run `homeloan-web` for the web page or `homeloan --help` for the command line.
+`python -m home_loan_calculator` works like `homeloan`.
 
-## Examples
+## Web page
+
+```sh
+homeloan-web
+```
+
+This opens the calculator in your browser and updates the results as you type. It accepts
+connections from your own computer only and stops when you press Ctrl+C.
+
+![The web page: loan details on the left, the monthly payment, balance chart and payment schedule on the right](docs/web.png)
+
+The address bar holds your numbers, so you can reload or save them as a bookmark. The port changes
+on every start; use `homeloan-web --port 8123` to keep bookmarks working. `--no-browser` only
+prints the address.
+
+## Command-line examples
 
 The rates and costs below are only illustrations. Use the ones from your own offer.
 
@@ -129,7 +145,7 @@ homeloan --principal 320000 --interest 6.5 --years 30 --format json --schedule
 
 In both formats, `payment`, `first_payment` and `last_payment` include any `--extra`.
 
-## Options
+## Command-line options
 
 For an annuity loan, give `--interest` and exactly two of loan amount, term and payment. For a
 differentiated loan, give the interest, loan amount and term.

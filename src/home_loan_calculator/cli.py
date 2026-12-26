@@ -8,6 +8,7 @@ from collections.abc import Sequence
 from dataclasses import asdict, fields, replace
 from decimal import Decimal, InvalidOperation
 from importlib.metadata import version
+from typing import TextIO
 
 from .loan import (
     CENT,
@@ -85,8 +86,10 @@ def _down_payment(text: str) -> tuple[Decimal, bool]:
     return _money(text), False
 
 
-def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
+def build_parser(
+    parser_class: type[argparse.ArgumentParser] = argparse.ArgumentParser,
+) -> argparse.ArgumentParser:
+    parser = parser_class(
         prog="homeloan",
         description="Home loan calculator.",
         epilog=EPILOG,
@@ -248,7 +251,8 @@ def _term(months: int) -> str:
     return " ".join(parts) or "0 months"
 
 
-def render_summary(summary: dict) -> str:
+def summary_rows(summary: dict) -> list[tuple[str, str]]:
+    """Label and format the figures for people."""
     rows: list[tuple[str, object]] = []
     if "home_price" in summary:
         rows += [
@@ -289,10 +293,14 @@ def render_summary(summary: dict) -> str:
             ]
         rows.append(("Total for first month", summary["first_month_total"]))
 
-    cells = [
+    return [
         (label, f"{value:,.2f}" if isinstance(value, Decimal) else str(value))
         for label, value in rows
     ]
+
+
+def render_summary(summary: dict) -> str:
+    cells = summary_rows(summary)
     width = max(len(value) for _, value in cells)
     return "\n".join(f"{label:<30}{value:>{width}}" for label, value in cells)
 
@@ -306,6 +314,12 @@ def render_schedule(schedule: Sequence[Installment]) -> str:
     return "\n".join(lines)
 
 
+def write_csv(schedule: Sequence[Installment], file: TextIO) -> None:
+    writer = csv.writer(file, lineterminator="\n")
+    writer.writerow(field.name for field in fields(Installment))
+    writer.writerows(asdict(row).values() for row in schedule)
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -315,9 +329,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.error(str(error))
 
     if args.format == "csv":
-        writer = csv.writer(sys.stdout, lineterminator="\n")
-        writer.writerow(field.name for field in fields(Installment))
-        writer.writerows(asdict(row).values() for row in loan.schedule)
+        write_csv(loan.schedule, sys.stdout)
     elif args.format == "json":
         result = summarize(args, loan)
         if args.schedule:
