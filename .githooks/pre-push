@@ -1,0 +1,10 @@
+#!/bin/sh
+# Local checks. Runs before every push once enabled with:
+#   git config core.hooksPath .githooks
+# Run by hand with: sh .githooks/pre-push
+set -e
+uv run --locked ruff check
+uv run --locked ruff format --check
+for python in 3.11 3.15; do
+    uv run --locked --isolated --python "$python" pytest -q
+done
