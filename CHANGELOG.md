@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.0 (2026-12-27)
+
+- New: one-off, monthly and yearly fees, on the page and with `--fee`, `--fee-percent`,
+  `--fee-monthly` and `--fee-yearly`. The comparison says which offer costs least with fees.
+
 ## 2.2.0 (2026-12-27)
 
 - New: a rate that changes once during the loan, on the page and with `--rate-change-after` and

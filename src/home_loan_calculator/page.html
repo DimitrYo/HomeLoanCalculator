@@ -119,7 +119,7 @@ footer { margin-top: 32px; }
   <a class="tall" href="?home-price=180000&amp;down-payment=18000&amp;interest=3.875&amp;years=30&amp;property-tax=1263.60&amp;insurance=1209.96&amp;mortgage-insurance=0.6074">US sample loan (CFPB)</a>
   <a class="tall" href="?home-price=409400&amp;down-payment=20%25&amp;interest=7.2&amp;years=30">Median US home, November 2026</a>
   <a class="tall" href="?home-price=250000&amp;down-payment=20%25&amp;interest=3.37&amp;years=22.67">Average French loan, October 2026</a>
-  <a class="tall" href="?home-price=2294775&amp;down-payment=20%25&amp;interest=3&amp;years=20&amp;type=diff&amp;rate-change-after=10&amp;later-rate=6&amp;insurance=5737">Ukrainian єОселя loan, 3% then 6%</a>
+  <a class="tall" href="?home-price=2294775&amp;down-payment=20%25&amp;interest=3&amp;years=20&amp;type=diff&amp;rate-change-after=10&amp;later-rate=6&amp;insurance=5737&amp;fee=47948&amp;fee-percent=1">Ukrainian єОселя loan, 3% then 6%</a>
 </p>
 <div class="columns">
 <form id="form" autocomplete="off">
@@ -160,6 +160,18 @@ footer { margin-top: 32px; }
         <input name="rate-change-after" inputmode="decimal"></label></div>
       <div class="field"><label><span>New interest rate (% per year)</span>
         <input name="later-rate" inputmode="decimal"></label></div>
+    </details>
+    <details>
+      <summary>Fees</summary>
+      <div class="field"><label><span>One-off fees (amount)</span>
+        <input name="fee" inputmode="decimal"></label></div>
+      <div class="field"><label><span>One-off fee (% of the loan)</span>
+        <input name="fee-percent" inputmode="decimal"></label></div>
+      <div class="field"><label><span>Fee per month</span>
+        <input name="fee-monthly" inputmode="decimal"></label></div>
+      <div class="field"><label><span>Fee per year</span>
+        <input name="fee-yearly" inputmode="decimal"></label></div>
+      <p class="small">One-off fees are paid at the start, not added to the loan.</p>
     </details>
     <details>
       <summary>Taxes and insurance</summary>
@@ -204,7 +216,7 @@ footer { margin-top: 32px; }
 </div>
 </div>
 <footer class="small">
-  <p>An estimate, without fees or closing costs. Not financial advice.</p>
+  <p>An estimate, without closing costs or fees that you do not enter. Not financial advice.</p>
   <p class="screen">Your browser keeps the numbers in the page address, so they can appear in its history, bookmarks and synced tabs.</p>
 </footer>
 <p id="spoken" role="status"></p>
@@ -321,7 +333,8 @@ async function update() {
 
 function show(result, mode) {
   const first = result.schedule[0], loanPart = first.payment - first.extra;
-  const parts = [["loan", loanPart], ["extra", first.extra], ["taxes and insurance", result.monthly_home_costs]]
+  const parts = [["loan", loanPart], ["extra", first.extra], ["taxes and insurance", result.monthly_home_costs],
+    ["fees", result.monthly_fees]]
     .filter(([, value]) => value).map(([name, value]) => `${name} ${money(value)}`);
   const split = parts.length > 1 ? parts.join(" + ") : "";
   const falling = result.type === "diff";
@@ -349,6 +362,9 @@ function show(result, mode) {
     (falling || lastDiffers) && ["Last payment", money(result.last_payment)],
     ["Total interest", money(result.total_interest)],
     ["Total paid on the loan", money(result.total_paid)],
+    result.one_off_fees > 0 && ["One-off fees, paid at the start", money(result.one_off_fees)],
+    result.regular_fees > 0 && ["Regular fees in total", money(result.regular_fees)],
+    result.total_fees > 0 && ["Total cost with fees", money(result.total_cost)],
     result.mortgage_insurance_months > 0 &&
       ["Mortgage insurance ends after", duration(result.mortgage_insurance_months)],
   ].filter(Boolean).map(([label, value]) => {
@@ -378,6 +394,11 @@ function show(result, mode) {
     "mortgage-insurance": () => `${money(result.monthly_mortgage_insurance)} a month` +
       (result.mortgage_insurance_months || result.down_payment_percent < 20 ? "" : ", because you owe 80% of the price or less"),
   };
+  if (result.total_fees) Object.assign(readings, {
+    "fee": () => amount(result.fixed_fee),
+    "fee-percent": () => money(result.percent_fee),
+    "fee-yearly": () => `paid ${result.fee_years} time${result.fee_years === 1 ? "" : "s"}`,
+  });
   const typed = shownInputs().filter(input => input.value.trim());
   for (const input of typed) {
     const text = input.value.trim(), reading = readings[input.name]?.(text);
@@ -399,6 +420,8 @@ function show(result, mode) {
     months: result.repaid_in_months,
     first: result.first_month_total,
     interest: result.total_interest,
+    fees: result.total_fees ?? 0,
+    insured: result.mortgage_insurance_months > 0,
   };
   $("legend").hidden = !regular;
   $("loan").classList.remove("old");
@@ -415,9 +438,12 @@ function drawOffers() {
   $("keep").toggleAttribute("aria-disabled", Boolean(kept));
   $("compare").hidden = !offers.length;
   const items = kept ? offers : [...offers, {...offer, name: "This one"}];
+  const cost = item => item.interest + (item.fees ?? 0);
+  const withFees = items.some(item => item.fees);
   const head = document.createElement("thead"), body = document.createElement("tbody");
   const titles = el("tr", "", head);
-  for (const title of ["Offer", "Rate", "First month", "Total interest", "Paid off in", "Loan", ""])
+  for (const title of ["Offer", "Rate", "First month", ...(withFees ? ["Interest + fees"] : []),
+    "Total interest", ...(withFees ? ["Fees"] : []), "Paid off in", "Loan", ""])
     el("th", title, titles).scope = "col";
   for (const item of items) {
     const row = el("tr", "", body), name = el("td", "", row);
@@ -429,7 +455,8 @@ function drawOffers() {
       link.className = "tall";
       link.href = item.address;
     }
-    for (const text of [item.rate, money(item.first), money(item.interest), duration(item.months), amount(item.loan)])
+    for (const text of [item.rate, money(item.first), ...(withFees ? [money(cost(item))] : []),
+      money(item.interest), ...(withFees ? [money(item.fees ?? 0)] : []), duration(item.months), amount(item.loan)])
       el("td", text, row);
     const last = el("td", "", row);
     if (!offers.includes(item)) continue;
@@ -443,11 +470,18 @@ function drawOffers() {
   }
   $("offers").replaceChildren(head, body);
 
-  const [best, next] = [...items].sort((a, b) => a.interest - b.interest);
-  const comparable = next && items.every(item => item.loan === best.loan) && next.interest - best.interest >= .01;
-  $("offers-note").textContent = (comparable
-    ? `${best.name} has the lowest total interest, by ${money(next.interest - best.interest)}. ` : "") +
-    "Fees are not included. Offers stay here until you close this tab.";
+  const winner = (value, claim) => {
+    const [best, next] = [...items].sort((a, b) => value(a) - value(b));
+    return next && items.every(item => item.loan === best.loan) && value(next) - value(best) >= .01 &&
+      `${best.name} ${claim}, by ${money(value(next) - value(best))}.`;
+  };
+  $("offers-note").textContent = [
+    withFees && winner(cost, "costs least overall"),
+    winner(item => item.interest, "has the lowest total interest"),
+    withFees ? "Overall means interest plus the fees you entered." : "Fees are not included.",
+    withFees && items.some(item => item.insured) && "Mortgage insurance is not counted.",
+    "Offers stay here until you close this tab.",
+  ].filter(Boolean).join(" ");
 }
 
 function saveOffers(changed) {

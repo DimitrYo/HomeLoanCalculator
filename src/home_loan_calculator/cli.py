@@ -159,6 +159,28 @@ def build_parser(
         "while the balance is above 80%% of --home-price",
     )
 
+    fees = parser.add_argument_group("fees")
+    fees.add_argument(
+        "--fee", type=_money, default=ZERO, metavar="AMOUNT", help="one-off fees, paid at the start"
+    )
+    fees.add_argument(
+        "--fee-percent",
+        type=_number,
+        default=ZERO,
+        metavar="PERCENT",
+        help="one-off fee as a percentage of the loan; adds to --fee",
+    )
+    fees.add_argument(
+        "--fee-monthly", type=_money, default=ZERO, metavar="AMOUNT", help="fee every month"
+    )
+    fees.add_argument(
+        "--fee-yearly",
+        type=_money,
+        default=ZERO,
+        metavar="AMOUNT",
+        help="fee for every year the loan has started",
+    )
+
     output = parser.add_argument_group("output")
     output.add_argument("--schedule", action="store_true", help="also print every payment")
     output.add_argument(
@@ -193,6 +215,10 @@ def calculate(args: argparse.Namespace, *, include_schedule: bool = False) -> tu
         property_tax=args.property_tax,
         insurance=args.insurance,
         mortgage_insurance=args.mortgage_insurance,
+        fee=args.fee,
+        fee_percent=args.fee_percent,
+        fee_monthly=args.fee_monthly,
+        fee_yearly=args.fee_yearly,
         include_schedule=include_schedule,
     )
 
@@ -234,6 +260,12 @@ def render_summary(summary: dict) -> str:
         ("Total interest", summary["total_interest"]),
         ("Total paid on the loan", summary["total_paid"]),
     ]
+    if "total_fees" in summary:
+        if summary["one_off_fees"]:
+            rows.append(("One-off fees", summary["one_off_fees"]))
+        if summary["regular_fees"]:
+            rows.append(("Regular fees in total", summary["regular_fees"]))
+        rows.append(("Total cost with fees", summary["total_cost"]))
     if extra:
         rows.append(("Extra per month", extra))
     if extra or summary["repaid_in_months"] != summary["term_months"]:
@@ -253,6 +285,9 @@ def render_summary(summary: dict) -> str:
                 ("Mortgage insurance / month", summary["monthly_mortgage_insurance"]),
                 ("Mortgage insurance ends after", _term(summary["mortgage_insurance_months"])),
             ]
+    if summary.get("monthly_fees"):
+        rows.append(("Regular fees / month", summary["monthly_fees"]))
+    if summary["monthly_home_costs"] or summary.get("monthly_fees"):
         rows.append(("Total for first month", summary["first_month_total"]))
 
     cells = [

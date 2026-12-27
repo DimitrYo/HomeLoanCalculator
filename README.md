@@ -55,7 +55,9 @@ You can also:
 - **Pay extra.** Enter an extra monthly payment to see the interest and time it saves.
 - **Add taxes and insurance.** Enter yearly amounts to see the total for the first month.
 - **Compare offers.** Press **Keep this offer to compare**, then enter the next one. A table shows them
-  side by side until you close the tab. It leaves out fees, so ask each bank for those.
+  side by side until you close the tab, and says which costs least.
+- **Add fees.** Enter one-off fees (an amount, a percentage of the loan, or both) and fees per month or
+  year. A low rate with high fees can still be the worse offer.
 - **Change the rate later.** For a loan that is fixed for only some years, enter when the rate changes
   and the new rate. The page shows both payments.
 - **Keep the schedule.** Download every payment as a CSV file for Excel, or print the page.
@@ -158,7 +160,7 @@ The state programme [єОселя](https://eoselia.diia.gov.ua/) lends for up to
 flat for 2,294,775 hryvnias with 20% down at 3%. The 20-year term is our assumption.
 
 ```sh
-homeloan --home-price 2294775 --down-payment 20% --interest 3 --years 20 --type diff --rate-change-after 10 --later-rate 6
+homeloan --home-price 2294775 --down-payment 20% --interest 3 --years 20 --type diff --rate-change-after 10 --later-rate 6 --fee 47948 --fee-percent 1
 ```
 
 ```text
@@ -174,7 +176,12 @@ First payment after change       12,238.80
 Last payment                      7,687.50
 Total interest                  691,874.77
 Total paid on the loan        2,527,694.77
+One-off fees                     66,306.20
+Total cost with fees          2,594,000.97
 ```
+
+The one-off costs come from the same example: a bank fee of 1% of the loan, and 47,948 for the pension
+levy, the valuation and the notary.
 
 The site shows a monthly payment of 12,176. That matches the first of falling payments (`--type diff`)
 with interest for 30 of 365 days. We count a month as one twelfth of a year, which gives 63 more. The
@@ -208,7 +215,11 @@ The result is an estimate, not financial advice.
   "Total paid on the loan".
 - Mortgage insurance is charged while you owe more than 80% of the original price. Your lender's
   rules may differ.
-- Not included: fees, closing costs, penalties for early repayment and tax deductions.
+- Fees count only if you enter them. One-off fees are paid at the start and not added to the loan. A
+  yearly fee is paid for every year the loan has started. The monthly total includes a twelfth of it.
+- "Costs least overall" compares interest plus fees. It does not count mortgage insurance, or that
+  money paid today is worth more than money paid in 20 years.
+- Not included: closing costs, penalties for early repayment and tax deductions.
 
 ## Command line
 
@@ -246,6 +257,8 @@ homeloan --principal 320000 --interest 6.5 --payment 2500
 | `--type annuity\|diff` | Equal payments (default) or falling payments. `diff` needs the loan amount and the term. |
 | `--property-tax AMOUNT`, `--insurance AMOUNT` | Property tax and home insurance per year. |
 | `--mortgage-insurance PERCENT` | Yearly cost as a percentage of the original loan. Needs `--home-price`. |
+| `--fee AMOUNT`, `--fee-percent PERCENT` | One-off fees: an amount, a percentage of the loan, or both. |
+| `--fee-monthly AMOUNT`, `--fee-yearly AMOUNT` | Fees paid until the loan is repaid. |
 | `--schedule` | Also show every payment (text and JSON). |
 | `--format text\|json\|csv` | Output format. `csv` is always the schedule. |
 

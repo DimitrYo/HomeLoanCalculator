@@ -34,6 +34,10 @@ OPTIONS = {
     "property-tax",
     "insurance",
     "mortgage-insurance",
+    "fee",
+    "fee-percent",
+    "fee-monthly",
+    "fee-yearly",
 }
 CONTENT_SECURITY_POLICY = (
     "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; "

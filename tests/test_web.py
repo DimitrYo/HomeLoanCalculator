@@ -18,6 +18,7 @@ QUESTIONS = [
     "payment=2500&interest=6.5&years=30&insurance=1800",
     "home-price=400000&down-payment=10%25&interest=6.5&payment=2500&mortgage-insurance=0.5",
     "home-price=400000&interest=3&years=20&type=diff&rate-change-after=10&later-rate=6,5",
+    "home-price=400000&interest=3&years=20&fee=900&fee-percent=1&fee-monthly=5&fee-yearly=60",
 ]
 
 

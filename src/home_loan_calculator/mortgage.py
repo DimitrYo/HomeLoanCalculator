@@ -79,12 +79,17 @@ def summarize(
     property_tax: Decimal = ZERO,
     insurance: Decimal = ZERO,
     mortgage_insurance: Decimal = ZERO,
+    fee: Decimal = ZERO,
+    fee_percent: Decimal = ZERO,
+    fee_monthly: Decimal = ZERO,
+    fee_yearly: Decimal = ZERO,
     include_schedule: bool = False,
 ) -> dict:
     """Every figure the program reports. This is also the JSON output.
 
     `property_tax` and `insurance` are yearly amounts; `mortgage_insurance` is a yearly
-    percentage of the original loan.
+    percentage of the original loan. `fee` and `fee_percent` (of the original loan) are paid
+    once, at the start. `fee_yearly` is paid for every year the loan has started.
     """
     schedule = loan.schedule
     first = schedule[0]
@@ -100,6 +105,14 @@ def summarize(
         if insured_months:
             premium = to_cents(loan.principal * mortgage_insurance / 1200)
     home_costs = monthly_tax + monthly_insurance + premium
+
+    if fee_percent >= 100:
+        raise LoanError("the fee must be less than 100% of the loan", "fee_percent")
+    percent_fee = to_cents(loan.principal * fee_percent / 100)
+    years_started = -(-len(schedule) // 12)
+    regular_fees = fee_monthly * len(schedule) + fee_yearly * years_started
+    total_fees = fee + percent_fee + regular_fees
+    monthly_fees = fee_monthly + to_cents(fee_yearly / 12)
 
     summary = {
         "type": loan.type,
@@ -119,8 +132,20 @@ def summarize(
         "monthly_mortgage_insurance": premium,
         "mortgage_insurance_months": insured_months,
         "monthly_home_costs": home_costs,
-        "first_month_total": first.payment + home_costs,
+        "first_month_total": first.payment + home_costs + monthly_fees,
     }
+    if total_fees:
+        summary |= {
+            "fixed_fee": fee,
+            "percent_fee": percent_fee,
+            "one_off_fees": fee + percent_fee,
+            # Like the taxes, a twelfth of the yearly fee every month.
+            "monthly_fees": monthly_fees,
+            "fee_years": years_started,
+            "regular_fees": regular_fees,
+            "total_fees": total_fees,
+            "total_cost": loan.total_paid + total_fees,
+        }
     if loan.rate_change_after is not None:
         summary["rate_change_after_months"] = loan.rate_change_after
         summary["later_interest_percent"] = loan.later_rate

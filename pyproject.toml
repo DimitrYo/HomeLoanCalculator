@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "home-loan-calculator"
-version = "2.2.0"
+version = "2.3.0"
 description = "Easy home loan calculator that runs on your own computer: monthly payment, total interest and what paying extra saves."
 readme = "README.md"
 requires-python = ">=3.11"

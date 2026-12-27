@@ -67,6 +67,7 @@ def test_calculations(capsys, command, field, expected):
             "--principal=1000 --payment=50 --interest=5 --later-rate=6 --rate-change-after=1",
             "needs the term",
         ),
+        ("--principal=1000 --interest=5 --years=1 --fee-percent=100", "less than 100%"),
         ("--home-price=1000 --down-payment=100% --interest=5 --years=1", "smaller than"),
     ],
 )
@@ -141,6 +142,30 @@ def test_loan_repaid_before_the_rate_changes(capsys):
     assert run_json(capsys, f"{command} --later-rate 6")["payment_after_rate_change"] is None
     main([*command.split(), "--later-rate", "6"])
     assert "after change" not in capsys.readouterr().out
+
+
+def test_fees(capsys):
+    # 23 months: two yearly fees.
+    result = run_json(
+        capsys,
+        "--principal 23000 --interest 0 --periods 23 "
+        "--fee 500 --fee-percent 1,5 --fee-monthly 5 --fee-yearly 60",
+    )
+    assert result["percent_fee"] == 345
+    assert result["one_off_fees"] == 845
+    assert result["regular_fees"] == 23 * 5 + 2 * 60
+    assert result["total_cost"] == 23000 + 845 + 235
+    assert result["first_month_total"] == 1000 + 5 + 5
+
+
+def test_paying_early_stops_regular_fees(capsys):
+    command = "--principal 24000 --interest 0 --periods 24 --extra 1000 --fee-monthly 5"
+    assert run_json(capsys, f"{command} --fee-yearly 60")["total_fees"] == 12 * 5 + 60
+
+
+def test_no_fees_leave_the_output_alone(capsys):
+    result = run_json(capsys, "--principal 1000 --interest 5 --years 1 --fee 0 --fee-monthly 0")
+    assert not [name for name in result if "fee" in name or name == "total_cost"]
 
 
 def test_early_payoff_is_reported(capsys):
