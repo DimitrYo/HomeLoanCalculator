@@ -28,8 +28,13 @@ def resolve_loan(
     months: int | None = None,
     payment: Decimal | None = None,
     extra: Decimal = ZERO,
+    rate_change_after: int | None = None,
+    later_rate: Decimal | None = None,
 ) -> Loan:
-    """Work out the missing one of loan amount, term and payment."""
+    """Work out the missing one of loan amount, term and payment.
+
+    When the rate changes later, `payment` is the payment before the change.
+    """
     if home_price is not None:
         if principal is not None:
             raise LoanError("give a loan amount or a home price, not both", "home_price")
@@ -51,6 +56,11 @@ def resolve_loan(
         if principal < CENT:
             raise LoanError("this payment is too small to repay any loan", "payment")
     elif months is None:
+        if rate_change_after is not None or later_rate is not None:
+            raise LoanError(
+                "a rate change needs the term: the new payment depends on the months left",
+                "rate_change_after",
+            )
         try:
             months = annuity_term(principal, interest, payment)
         except LoanError as error:
@@ -59,7 +69,7 @@ def resolve_loan(
             hint = "this leaves out the extra payment, so add it to the monthly payment instead"
             raise LoanError(f"{error}; {hint}", error.field) from None
 
-    return Loan(principal, interest, months, type, payment, extra)
+    return Loan(principal, interest, months, type, payment, extra, rate_change_after, later_rate)
 
 
 def summarize(
@@ -111,6 +121,13 @@ def summarize(
         "monthly_home_costs": home_costs,
         "first_month_total": first.payment + home_costs,
     }
+    if loan.rate_change_after is not None:
+        summary["rate_change_after_months"] = loan.rate_change_after
+        summary["later_interest_percent"] = loan.later_rate
+        # None when extra payments repay the loan before the rate changes.
+        summary["payment_after_rate_change"] = next(
+            (row.payment for row in schedule[loan.rate_change_after :]), None
+        )
     if home_price is not None:
         down_payment = home_price - loan.principal
         summary["home_price"] = home_price

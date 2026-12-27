@@ -3,7 +3,7 @@
 An easy home loan calculator that runs on your own computer: see your monthly payment, total
 interest and what paying extra saves.
 
-![The calculator page in a browser: loan details, the monthly payment, a balance chart and the payment schedule](docs/web.png)
+![The calculator page in a browser: loan details, the monthly payment, a table comparing three offers and a balance chart](docs/web.png)
 
 ## Start in three steps
 
@@ -54,7 +54,10 @@ You can also:
 
 - **Pay extra.** Enter an extra monthly payment to see the interest and time it saves.
 - **Add taxes and insurance.** Enter yearly amounts to see the total for the first month.
-- **Compare two offers.** Open the page in two tabs. Each tab's title shows its answer.
+- **Compare offers.** Press **Keep this offer to compare**, then enter the next one. A table shows them
+  side by side until you close the tab. It leaves out fees, so ask each bank for those.
+- **Change the rate later.** For a loan that is fixed for only some years, enter when the rate changes
+  and the new rate. The page shows both payments.
 - **Keep the schedule.** Download every payment as a CSV file for Excel, or print the page.
 - **Save your numbers.** Bookmark the page. The bookmark works while the calculator is running.
 
@@ -66,7 +69,7 @@ the numbers in the page address, so they can appear in its history, bookmarks an
 
 ## Real examples
 
-The page has links to the same three loans. To run the commands below, first
+The page has links to the same loans. To run the commands below, first
 [install `homeloan`](#command-line).
 
 ### Check us against an official form
@@ -148,8 +151,34 @@ Total interest                        86,285.92
 Total paid on the loan               286,285.92
 ```
 
-Loans from Ukraine's [єОселя](https://eoselia.diia.gov.ua/) programme do not fit yet: their rate rises
-from year 11 (3% to 6%, or 7% to 10%), and this calculator uses one rate for the whole loan.
+### A loan with a rate change: єОселя in Ukraine
+
+The state programme [єОселя](https://eoselia.diia.gov.ua/) lends for up to 20 years at 3% for the first
+10 years and 6% after that (for other groups 7%, then 10%). Its site has an example: a doctor buys a
+flat for 2,294,775 hryvnias with 20% down at 3%. The 20-year term is our assumption.
+
+```sh
+homeloan --home-price 2294775 --down-payment 20% --interest 3 --years 20 --type diff --rate-change-after 10 --later-rate 6
+```
+
+```text
+Home price                    2,294,775.00
+Down payment                    458,955.00
+Loan amount                   1,835,820.00
+Interest rate                           3%
+Term                              20 years
+First payment                    12,238.80
+Rate changes after                10 years
+New interest rate                       6%
+First payment after change       12,238.80
+Last payment                      7,687.50
+Total interest                  691,874.77
+Total paid on the loan        2,527,694.77
+```
+
+The site shows a monthly payment of 12,176. That matches the first of falling payments (`--type diff`)
+with interest for 30 of 365 days. We count a month as one twelfth of a year, which gives 63 more. The
+site does not say which payment type it uses, so ask the bank.
 
 ## If something goes wrong
 
@@ -170,8 +199,10 @@ You normally get the newest version at each start. To force it, type `uvx --refr
 
 The result is an estimate, not financial advice.
 
-- One interest rate for the whole loan, with interest charged monthly. Lenders that count days or
-  round differently show slightly different numbers.
+- Interest is charged monthly. Lenders that count days or round differently show slightly different
+  numbers.
+- The rate stays the same unless you enter one change. After it, equal payments are worked out again
+  from what you still owe and the months left. For a rate that nobody knows yet, try a few.
 - Payments are in whole cents, so the last one can differ a little.
 - Property tax and insurance stay the same every year. They count in the monthly total, but not in
   "Total paid on the loan".
@@ -211,6 +242,7 @@ homeloan --principal 320000 --interest 6.5 --payment 2500
 | `--years YEARS` / `--periods MONTHS` | Term, up to 100 years. |
 | `--payment AMOUNT` | Monthly payment, before any extra. |
 | `--extra AMOUNT` | Extra paid towards the loan every month. |
+| `--rate-change-after YEARS`, `--later-rate PERCENT` | One rate change during the loan. Needs the term. `--payment` is then the payment before the change. |
 | `--type annuity\|diff` | Equal payments (default) or falling payments. `diff` needs the loan amount and the term. |
 | `--property-tax AMOUNT`, `--insurance AMOUNT` | Property tax and home insurance per year. |
 | `--mortgage-insurance PERCENT` | Yearly cost as a percentage of the original loan. Needs `--home-price`. |

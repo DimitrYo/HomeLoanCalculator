@@ -29,6 +29,8 @@ OPTIONS = {
     "years",
     "payment",
     "extra",
+    "rate-change-after",
+    "later-rate",
     "property-tax",
     "insurance",
     "mortgage-insurance",

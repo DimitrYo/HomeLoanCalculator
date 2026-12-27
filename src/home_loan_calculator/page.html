@@ -69,6 +69,15 @@ dl div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 
 dt { color: var(--ink-2); }
 dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 #saving { margin-top: 16px; }
+button { min-height: 40px; padding: 8px 14px; font: inherit; color: inherit; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--field); border-radius: 6px; }
+button[aria-disabled] { color: var(--ink-2); border-color: var(--grid); cursor: default; }
+#keep { margin-top: 16px; }
+#offers td:first-child, #offers th:first-child { text-align: left; }
+#offers td { padding-block: 0; height: 40px; }
+#offers button { min-width: 40px; padding: 0; border: 0; background: none; }
+#offers [aria-current] { font-weight: 600; }
+#offers-note { margin-top: 8px; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 4px; }
 .key { display: inline-block; width: 22px; margin-right: 6px; vertical-align: middle;
   border-top: 2px solid var(--plan); }
@@ -90,7 +99,7 @@ footer { margin-top: 32px; }
 #spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media screen { #inputs, .paper { display: none; } }
 @media print {
-  .examples, fieldset, #fields, .choice, #csv, .screen { display: none; }
+  .examples, fieldset, #fields, .choice, #csv, button, .screen { display: none; }
   main { padding: 0; }
   #loan.old { display: none; }
   #answer { position: static; margin: 16px 0 0; padding: 0; border: 0; }
@@ -110,6 +119,7 @@ footer { margin-top: 32px; }
   <a class="tall" href="?home-price=180000&amp;down-payment=18000&amp;interest=3.875&amp;years=30&amp;property-tax=1263.60&amp;insurance=1209.96&amp;mortgage-insurance=0.6074">US sample loan (CFPB)</a>
   <a class="tall" href="?home-price=409400&amp;down-payment=20%25&amp;interest=7.2&amp;years=30">Median US home, November 2026</a>
   <a class="tall" href="?home-price=250000&amp;down-payment=20%25&amp;interest=3.37&amp;years=22.67">Average French loan, October 2026</a>
+  <a class="tall" href="?home-price=2294775&amp;down-payment=20%25&amp;interest=3&amp;years=20&amp;type=diff&amp;rate-change-after=10&amp;later-rate=6&amp;insurance=5737">Ukrainian єОселя loan, 3% then 6%</a>
 </p>
 <div class="columns">
 <form id="form" autocomplete="off">
@@ -144,6 +154,13 @@ footer { margin-top: 32px; }
         <option value="annuity">Equal payments</option>
         <option value="diff">Falling payments</option>
       </select></label></div>
+    <details data-modes="payment principal">
+      <summary>Rate changes later</summary>
+      <div class="field"><label><span>Rate changes after (years)</span>
+        <input name="rate-change-after" inputmode="decimal"></label></div>
+      <div class="field"><label><span>New interest rate (% per year)</span>
+        <input name="later-rate" inputmode="decimal"></label></div>
+    </details>
     <details>
       <summary>Taxes and insurance</summary>
       <div class="field"><label><span>Property tax per year</span>
@@ -161,6 +178,15 @@ footer { margin-top: 32px; }
   <p class="small" id="inputs"></p>
   <dl id="rows"></dl>
   <p id="saving"></p>
+  <button type="button" id="keep"></button>
+
+  <section id="compare" aria-labelledby="compare-title" hidden>
+    <h2 id="compare-title">Compare offers</h2>
+    <div class="table" tabindex="0" role="region" aria-labelledby="compare-title">
+      <table id="offers"></table>
+    </div>
+    <p class="small" id="offers-note"></p>
+  </section>
 
   <h2>Remaining balance</h2>
   <div class="legend small" id="legend">
@@ -178,7 +204,7 @@ footer { margin-top: 32px; }
 </div>
 </div>
 <footer class="small">
-  <p>An estimate for a fixed rate, without fees or closing costs. Not financial advice.</p>
+  <p>An estimate, without fees or closing costs. Not financial advice.</p>
   <p class="screen">Your browser keeps the numbers in the page address, so they can appear in its history, bookmarks and synced tabs.</p>
 </footer>
 <p id="spoken" role="status"></p>
@@ -201,7 +227,9 @@ const duration = months => [[Math.floor(months / 12), "year"], [months % 12, "mo
 const labelOf = input => input.labels[0].querySelector("span").textContent;
 const noteOf = input => $(`${input.name}-note`);
 const shownInputs = () => inputs.filter(input => !input.closest("[data-modes][hidden]"));
-let latest = 0, timer, speech, current;
+let latest = 0, timer, speech, current, offer;
+let offers = [];
+try { offers = JSON.parse(sessionStorage.getItem("offers")) ?? []; } catch { /* Not remembered. */ }
 
 function el(tag, text, parent) {
   const node = document.createElement(tag);
@@ -229,7 +257,7 @@ function clear() {
   latest++;
   clearTimeout(timer);
   clearTimeout(speech);
-  current = undefined;
+  current = offer = undefined;
   for (const node of form.querySelectorAll("[data-modes]"))
     node.hidden = !node.dataset.modes.split(" ").includes(mode);
   for (const input of inputs) {
@@ -304,12 +332,16 @@ function show(result, mode) {
     principal: money(result.principal),
     term: duration(result.repaid_in_months),
   }[mode];
-  $("note").textContent = mode === "payment" ? sentence(split)
-    : `First month in total: ${money(result.first_month_total)}${split && ` (${split})`}`;
+  const later = result.schedule[result.rate_change_after_months];
+  $("note").textContent = [
+    mode === "payment" ? sentence(split)
+      : `First month in total: ${money(result.first_month_total)}${split && ` (${split})`}`,
+    later && `After ${duration(result.rate_change_after_months)}, the loan payment becomes ${money(later.payment - later.extra)}`,
+  ].filter(Boolean).join(". ");
   document.title = `${$("hero").textContent} – ${TITLE}`;
   announce(`${$("question").textContent}: ${$("hero").textContent}. ${$("note").textContent}`);
 
-  const lastDiffers = Math.abs(result.last_payment / result.first_payment - 1) > .01;
+  const lastDiffers = Math.abs(result.last_payment / (later ?? first).payment - 1) > .01;
   $("rows").replaceChildren(...[
     mode !== "principal" && ["Loan amount", money(result.principal)],
     mode !== "term" && result.repaid_in_months !== result.term_months &&
@@ -339,6 +371,8 @@ function show(result, mode) {
     "interest": () => `${result.annual_interest_percent}%`,
     "years": () => result.term_months % 12 && duration(result.term_months),
     "extra": () => amount(result.extra_payment),
+    "rate-change-after": () => result.rate_change_after_months % 12 && duration(result.rate_change_after_months),
+    "later-rate": () => `${result.later_interest_percent}%` + (later ? "" : ", but the loan is paid off before"),
     "property-tax": () => `${money(result.monthly_property_tax)} a month`,
     "insurance": () => `${money(result.monthly_insurance)} a month`,
     "mortgage-insurance": () => `${money(result.monthly_mortgage_insurance)} a month` +
@@ -358,10 +392,68 @@ function show(result, mode) {
     plan: [result.principal, ...result.schedule.map(item => item.balance)],
     regular: regular && [result.principal, ...regular],
   };
+  offer = {
+    address: location.search,
+    loan: result.principal,
+    rate: `${result.annual_interest_percent}%${later ? ` then ${result.later_interest_percent}%` : ""}`,
+    months: result.repaid_in_months,
+    first: result.first_month_total,
+    interest: result.total_interest,
+  };
   $("legend").hidden = !regular;
   $("loan").classList.remove("old");
+  drawOffers();
   drawChart();
   drawSchedule();
+}
+
+// Kept offers and the one on the screen, which is last unless it is already kept.
+function drawOffers() {
+  if (!offer) return;
+  const kept = offers.find(item => item.address === offer.address);
+  $("keep").textContent = kept ? `Kept as ${kept.name}` : "Keep this offer to compare";
+  $("keep").toggleAttribute("aria-disabled", Boolean(kept));
+  $("compare").hidden = !offers.length;
+  const items = kept ? offers : [...offers, {...offer, name: "This one"}];
+  const head = document.createElement("thead"), body = document.createElement("tbody");
+  const titles = el("tr", "", head);
+  for (const title of ["Offer", "Rate", "First month", "Total interest", "Paid off in", "Loan", ""])
+    el("th", title, titles).scope = "col";
+  for (const item of items) {
+    const row = el("tr", "", body), name = el("td", "", row);
+    if (item.address === offer.address) {
+      row.setAttribute("aria-current", "true");
+      name.textContent = item.name;
+    } else {
+      const link = el("a", item.name, name);
+      link.className = "tall";
+      link.href = item.address;
+    }
+    for (const text of [item.rate, money(item.first), money(item.interest), duration(item.months), amount(item.loan)])
+      el("td", text, row);
+    const last = el("td", "", row);
+    if (!offers.includes(item)) continue;
+    const remove = el("button", "×", last);
+    remove.type = "button";
+    remove.setAttribute("aria-label", `Remove ${item.name}`);
+    remove.addEventListener("click", () => {
+      saveOffers(offers.filter(other => other !== item));
+      $("keep").focus();
+    });
+  }
+  $("offers").replaceChildren(head, body);
+
+  const [best, next] = [...items].sort((a, b) => a.interest - b.interest);
+  const comparable = next && items.every(item => item.loan === best.loan) && next.interest - best.interest >= .01;
+  $("offers-note").textContent = (comparable
+    ? `${best.name} has the lowest total interest, by ${money(next.interest - best.interest)}. ` : "") +
+    "Fees are not included. Offers stay here until you close this tab.";
+}
+
+function saveOffers(changed) {
+  offers = changed;
+  try { sessionStorage.setItem("offers", JSON.stringify(offers)); } catch { /* Kept until a reload. */ }
+  drawOffers();
 }
 
 function drawSchedule(monthly = $("monthly").checked) {
@@ -488,15 +580,15 @@ if (address.size) {
     else if (input.tagName === "INPUT" && !input.required) input.value = "";
   const mode = form.querySelector(`[name=mode][value="${CSS.escape(address.get("mode") ?? "")}"]`);
   if (mode) mode.checked = true;
-  form.querySelector("details").open =
-    ["property-tax", "insurance", "mortgage-insurance"].some(name => address.has(name));
+  for (const section of form.querySelectorAll("details"))
+    section.open = inputs.some(input => section.contains(input) && input.value);
 }
 update();
 
-const example = form.elements.mode.value === "payment" && form.elements.type.value === "annuity" &&
+const example = form.elements.mode.value === "payment" &&
   [...document.querySelectorAll(".examples a")].find(link => {
     const values = new URLSearchParams(link.search);
-    return shownInputs().every(i => i.name === "type" || i.value === (values.get(i.name) ?? ""));
+    return shownInputs().every(i => i.value === (values.get(i.name) ?? (i.name === "type" ? "annuity" : "")));
   });
 if (example) example.setAttribute("aria-current", "true");
 
@@ -504,6 +596,12 @@ form.addEventListener("input", () => {
   if (example) example.removeAttribute("aria-current");
   clear();
   timer = setTimeout(update, 250);
+});
+$("keep").addEventListener("click", () => {
+  if (!offer || offers.some(item => item.address === offer.address)) return;
+  const number = Math.max(0, ...offers.map(item => item.number)) + 1;
+  saveOffers([...offers, {...offer, number, name: `Offer ${number}`}]);
+  $("spoken").textContent = `Kept as Offer ${number}. Change the numbers to compare another offer.`;
 });
 $("monthly").addEventListener("change", () => drawSchedule());
 addEventListener("beforeprint", () => drawSchedule(false));

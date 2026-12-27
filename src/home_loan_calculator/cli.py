@@ -22,6 +22,7 @@ examples:
   homeloan --principal 320000 --interest 6.5 --payment 2500
   homeloan --payment 2000 --interest 6.5 --years 30
   homeloan --principal 320000 --interest 6.5 --years 30 --extra 300 --schedule
+  homeloan --principal 320000 --interest 3 --years 20 --rate-change-after 10 --later-rate 6
 """
 
 
@@ -129,6 +130,19 @@ def build_parser(
         help="extra paid towards the principal every month",
     )
 
+    loan.add_argument(
+        "--rate-change-after",
+        type=_years,
+        metavar="YEARS",
+        help="years until the interest rate changes to --later-rate",
+    )
+    loan.add_argument(
+        "--later-rate",
+        type=_number,
+        metavar="PERCENT",
+        help="yearly interest rate after the change",
+    )
+
     costs = parser.add_argument_group("other home costs")
     costs.add_argument(
         "--property-tax", type=_money, default=ZERO, metavar="AMOUNT", help="property tax per year"
@@ -170,6 +184,8 @@ def calculate(args: argparse.Namespace, *, include_schedule: bool = False) -> tu
         months=args.periods,
         payment=args.payment,
         extra=args.extra,
+        rate_change_after=args.rate_change_after,
+        later_rate=args.later_rate,
     )
     return loan, summarize(
         loan,
@@ -205,6 +221,15 @@ def render_summary(summary: dict) -> str:
         ("Interest rate", f"{summary['annual_interest_percent']:f}%"),
         ("Term", _term(summary["term_months"])),
         (f"{first_label} with extra" if extra else first_label, summary["first_payment"]),
+    ]
+    if "rate_change_after_months" in summary:
+        rows += [
+            ("Rate changes after", _term(summary["rate_change_after_months"])),
+            ("New interest rate", f"{summary['later_interest_percent']:f}%"),
+        ]
+        if summary["payment_after_rate_change"] is not None:
+            rows.append(("First payment after change", summary["payment_after_rate_change"]))
+    rows += [
         ("Last payment", summary["last_payment"]),
         ("Total interest", summary["total_interest"]),
         ("Total paid on the loan", summary["total_paid"]),

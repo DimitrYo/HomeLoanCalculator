@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.0 (2026-12-27)
+
+- New: a rate that changes once during the loan, on the page and with `--rate-change-after` and
+  `--later-rate`.
+- New: keep offers on the page and compare them side by side.
+- New example: a єОселя loan from Ukraine.
+- A reload no longer opens "Taxes and insurance" when it is empty.
+
 ## 2.1.0 (2026-12-26)
 
 - New: `homeloan-web`, a page that runs on your own computer.

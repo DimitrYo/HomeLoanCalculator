@@ -17,6 +17,7 @@ QUESTIONS = [
     "home-price=400000&down-payment=20%25&interest=6.5&years=30&extra=300&property-tax=4800",
     "payment=2500&interest=6.5&years=30&insurance=1800",
     "home-price=400000&down-payment=10%25&interest=6.5&payment=2500&mortgage-insurance=0.5",
+    "home-price=400000&interest=3&years=20&type=diff&rate-change-after=10&later-rate=6,5",
 ]
 
 
@@ -69,7 +70,7 @@ def test_page_uses_only_known_names(address):
 
 def test_example_links_work(address):
     links = re.findall(r'href="\?([^"]+)"', PAGE)
-    assert len(links) == 3
+    assert len(links) == 4
     for link in links:
         assert json.loads(get(f"{address}/calculate?{link.replace('&amp;', '&')}")[1])["schedule"]
 
@@ -97,6 +98,13 @@ def get_error(url):
         ("home-price=1000&interest=10&payment=5", "payment", "never repays"),
         ("home-price=1000&interest=10&payment=5&extra=90", "payment", "leaves out the extra"),
         ("payment=1&mortgage-insurance=1&interest=5&years=1", "home-price", "needs a home price"),
+        ("home-price=1000&interest=5&years=9&later-rate=6", "rate-change-after", "also enter"),
+        ("home-price=1000&interest=5&years=9&rate-change-after=5", "later-rate", "also enter"),
+        (
+            "home-price=1000&interest=5&years=5&rate-change-after=5&later-rate=6",
+            "rate-change-after",
+            "before the loan ends",
+        ),
         ("interest=5", None, "exactly two"),
         ("help=1", "interest", "enter the interest rate"),
     ],

@@ -63,12 +63,18 @@ def _build_schedule(
     *,
     payment: Decimal | None = None,
     extra: Decimal = ZERO,
+    rate_change_after: int | None = None,
+    later_rate: Decimal = ZERO,
 ) -> tuple[Installment, ...]:
     """Equal payments of `payment`, or equal principal parts when it is None."""
     fixed_principal = max(to_cents(principal / months), CENT)
     balance = principal
     rows = []
     for month in range(1, months + 1):
+        if month - 1 == rate_change_after:
+            annual_rate = later_rate
+            if payment is not None:
+                payment = annuity_payment(balance, annual_rate, months - rate_change_after)
         interest = monthly_interest(balance, annual_rate)
         part = fixed_principal if payment is None else payment - interest
         # The last payment clears whatever rounding to cents left over.
@@ -139,6 +145,9 @@ class Loan:
     `payment` overrides the calculated annuity payment; if it is too low to repay the loan in
     `months`, the last payment clears the rest. `extra` is paid towards the principal every
     month, on top of the regular payment.
+
+    From the month after `rate_change_after` the rate is `later_rate`. Equal payments are then
+    worked out again from the balance and the months left.
     """
 
     principal: Decimal
@@ -147,17 +156,19 @@ class Loan:
     type: LoanType = "annuity"
     payment: Decimal | None = None
     extra: Decimal = ZERO
+    rate_change_after: int | None = None
+    later_rate: Decimal | None = None
 
     def __post_init__(self) -> None:
-        for name in ("principal", "annual_rate", "payment", "extra"):
+        for name in ("principal", "annual_rate", "payment", "extra", "later_rate"):
             value = getattr(self, name)
-            if name == "payment" and value is None:
+            if name in ("payment", "later_rate") and value is None:
                 continue
             if not isinstance(value, Decimal):
                 raise TypeError(f'{name} must be a Decimal, such as Decimal("1234.56")')
             if not value.is_finite():
                 raise LoanError(f"{name} must be a finite number", name)
-            if name != "annual_rate" and value != to_cents(value):
+            if name not in ("annual_rate", "later_rate") and value != to_cents(value):
                 raise LoanError(f"{name} must be in whole cents", name)
         if self.type not in ("annuity", "diff"):
             raise LoanError('the type must be "annuity" or "diff"', "type")
@@ -167,6 +178,15 @@ class Loan:
             raise LoanError(f"the term must be between 1 and {MAX_MONTHS} months", "months")
         if self.annual_rate < 0:
             raise LoanError("the interest rate cannot be negative", "annual_rate")
+        if self.later_rate is None and self.rate_change_after is not None:
+            raise LoanError("also enter the new interest rate", "later_rate")
+        if self.later_rate is not None:
+            if self.rate_change_after is None:
+                raise LoanError("also enter when the interest rate changes", "rate_change_after")
+            if self.later_rate < 0:
+                raise LoanError("the interest rate cannot be negative", "later_rate")
+            if not 1 <= self.rate_change_after < self.months:
+                raise LoanError("the rate must change before the loan ends", "rate_change_after")
         if self.extra < 0:
             raise LoanError("the extra payment cannot be negative", "extra")
         if self.payment is not None:
@@ -180,7 +200,13 @@ class Loan:
         if self.type == "annuity" and payment is None:
             payment = annuity_payment(self.principal, self.annual_rate, self.months)
         return _build_schedule(
-            self.principal, self.annual_rate, self.months, payment=payment, extra=self.extra
+            self.principal,
+            self.annual_rate,
+            self.months,
+            payment=payment,
+            extra=self.extra,
+            rate_change_after=self.rate_change_after,
+            later_rate=self.later_rate,
         )
 
     @property

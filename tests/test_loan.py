@@ -109,6 +109,36 @@ def test_exact_half_cents_of_interest_round_up():
     assert Loan(D(165000), D("4.75"), 360).schedule[0].interest == D("653.13")
 
 
+def test_rate_change_recalculates_equal_payments():
+    loan = Loan(D(320000), D(3), 240, rate_change_after=120, later_rate=D(6))
+    before, after = loan.schedule[:120], loan.schedule[120:]
+    assert before == Loan(D(320000), D(3), 240).schedule[:120]
+    assert after[0].payment == annuity_payment(before[-1].balance, D(6), 120)
+    assert len({row.payment for row in after[:-1]}) == 1
+    assert len(loan.schedule) == 240
+
+
+def test_rate_change_keeps_the_principal_part_of_falling_payments():
+    loan = Loan(D(240000), D(3), 240, "diff", rate_change_after=120, later_rate=D(6))
+    assert {row.principal for row in loan.schedule} == {D(1000)}
+    # Half the balance at twice the rate.
+    assert loan.schedule[120].interest == loan.schedule[0].interest == D(600)
+
+
+@pytest.mark.parametrize("kind", ["annuity", "diff"])
+@pytest.mark.parametrize("extra", [D(0), D(500), D(10**6)])
+@pytest.mark.parametrize("later_rate", [D(0), D(6), D(40)])
+@pytest.mark.parametrize("change", [1, 120, 239])
+def test_schedule_with_a_rate_change_adds_up(kind, extra, later_rate, change):
+    rows = Loan(
+        D(320000), D(3), 240, kind, extra=extra, rate_change_after=change, later_rate=later_rate
+    ).schedule
+    assert rows[-1].balance == 0
+    assert sum(row.principal + row.extra for row in rows) == 320000
+    if len(rows) > change:
+        assert rows[-1].payment <= rows[change].payment * D("1.1")
+
+
 def test_negligible_interest():
     assert annuity_payment(D(1200), D("1e-80"), 12) == D(100)
 
@@ -128,6 +158,11 @@ def test_negligible_interest():
         ({"payment": D(-5)}, "never repays"),
         ({"payment": D(10)}, "never repays"),
         ({"type": "diff", "payment": D(100)}, "falling payments"),
+        ({"later_rate": D(5)}, "when the interest rate changes"),
+        ({"rate_change_after": 5}, "new interest rate"),
+        ({"rate_change_after": 5, "later_rate": D(-1)}, "negative"),
+        ({"rate_change_after": 0, "later_rate": D(5)}, "before the loan ends"),
+        ({"rate_change_after": 12, "later_rate": D(5)}, "before the loan ends"),
     ],
 )
 def test_invalid_loans(changes, message):

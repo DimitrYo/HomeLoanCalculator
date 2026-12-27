@@ -63,6 +63,10 @@ def test_calculations(capsys, command, field, expected):
         ("--principal=1000 --home-price=2000 --interest=5 --years=1", "not allowed with"),
         ("--principal=1000 --down-payment=5% --interest=5 --years=1", "needs a home price"),
         ("--principal=1000 --mortgage-insurance=1 --interest=5 --years=1", "needs a home price"),
+        (
+            "--principal=1000 --payment=50 --interest=5 --later-rate=6 --rate-change-after=1",
+            "needs the term",
+        ),
         ("--home-price=1000 --down-payment=100% --interest=5 --years=1", "smaller than"),
     ],
 )
@@ -120,6 +124,23 @@ def test_published_cfpb_sample_loan(capsys):
     assert result["monthly_mortgage_insurance"] == 82
     assert round(result["first_month_total"]) == 1050
     assert round(sum(row["principal"] for row in result["schedule"][:60])) == 15773
+
+
+def test_rate_change(capsys):
+    command = "--principal 320000 --interest 3 --years 20 --rate-change-after 10 --later-rate 6"
+    result = run_json(capsys, command)
+    assert result["rate_change_after_months"] == 120
+    assert result["later_interest_percent"] == 6
+    # 320,000 at 3% for 20 years, then what is left at 6% for 10 years.
+    assert result["first_payment"] == 1774.71
+    assert result["payment_after_rate_change"] == 2040.47
+
+
+def test_loan_repaid_before_the_rate_changes(capsys):
+    command = "--principal 1000 --interest 3 --years 20 --extra 500 --rate-change-after 10"
+    assert run_json(capsys, f"{command} --later-rate 6")["payment_after_rate_change"] is None
+    main([*command.split(), "--later-rate", "6"])
+    assert "after change" not in capsys.readouterr().out
 
 
 def test_early_payoff_is_reported(capsys):
