@@ -1,0 +1,147 @@
+{
+ "code": "CY",
+ "name": "Cyprus",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "regulator",
+  "percent": 20,
+  "summary": {
+   "en": "At least 20% for your main permanent home, 30% for any other property; no easier rule for first-time buyers was found.",
+   "de": "Mindestens 20 % für den Hauptwohnsitz, 30 % für andere Immobilien; eine Erleichterung für Erstkäufer wurde nicht gefunden.",
+   "uk": "Щонайменше 20 % для основного житла, 30 % для іншої нерухомості; пільги для першої покупки не знайдено."
+  },
+  "source": "https://www.centralbank.cy/images/media/redirectfile/CBC_Annual_Report_English_2025_Final%20(006).pdf",
+  "source_name": "Central Bank of Cyprus, Annual Report 2025",
+  "official": true,
+  "quote": "80%, for a credit facility relating to the financing of the primary permanent residence of the borrower."
+ },
+ "max_term": {
+  "status": "practice",
+  "years": 35,
+  "summary": {
+   "en": "No legal maximum was found; Bank of Cyprus lends for up to 35 years, with the loan repaid by age 65.",
+   "de": "Eine gesetzliche Höchstlaufzeit wurde nicht gefunden; die Bank of Cyprus bietet bis zu 35 Jahre, mit Rückzahlung bis zum Alter von 65 Jahren.",
+   "uk": "Законодавчої межі строку не знайдено; Bank of Cyprus дає кредит на строк до 35 років із погашенням до 65-річного віку."
+  },
+  "source": "https://www.bankofcyprus.com/en-gb/Personal/loans/Housing/Your-first-home",
+  "source_name": "Bank of Cyprus (commercial bank)",
+  "official": false,
+  "quote": "up to 35 years"
+ },
+ "max_payment_share": {
+  "status": "regulator",
+  "of": "net",
+  "summary": {
+   "en": "All loan payments: at most 80% of what is left of your income after living costs, so there is no fixed share of net pay.",
+   "de": "Alle Raten: höchstens 80 % dessen, was nach den Lebenshaltungskosten vom Einkommen bleibt; kein fester Anteil am Nettolohn.",
+   "uk": "Усі платежі: не більше 80 % доходу, що лишається після витрат на прожиття, тож сталої частки від чистого доходу немає."
+  },
+  "source": "https://www.centralbank.cy/images/media/pdf/2023-CONSOL-CREDIT-GRANT-AND-REVIEW-PROCESS-DIRECTIVE-UP-TO-2023-EN0001.pdf",
+  "source_name": "Central Bank of Cyprus, Directive on credit granting",
+  "official": true,
+  "quote": "the total debt servicing amount should be limited to 80% of the Net Disposable Income"
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "No limit on total debt relative to income; the central bank limits loan-to-value and debt payments.",
+   "de": "Keine Grenze für die Gesamtschuld im Verhältnis zum Einkommen; die Zentralbank begrenzt Beleihung und Kreditraten.",
+   "uk": "Обмеження загального боргу відносно доходу немає; центробанк обмежує частку кредиту у вартості та платежі."
+  },
+  "source": "https://www.centralbank.cy/images/media/redirectfile/CBC_Annual_Report_English_2025_Final%20(006).pdf",
+  "source_name": "Central Bank of Cyprus, Annual Report 2025",
+  "official": true,
+  "quote": "The DSTI ratio shall not exceed"
+ },
+ "purchase_tax": {
+  "status": "law",
+  "brackets": [
+   {
+    "up_to": 85000,
+    "percent": 1.5
+   },
+   {
+    "up_to": 170000,
+    "percent": 2.5
+   },
+   {
+    "up_to": null,
+    "percent": 4
+   }
+  ],
+  "summary": {
+   "en": "Transfer fees after the 50% cut: 1.5% up to €85,000, 2.5% up to €170,000, 4% above; none if VAT was paid on the home.",
+   "de": "Übertragungsgebühr nach 50 % Nachlass: 1,5 % bis 85.000 €, 2,5 % bis 170.000 €, darüber 4 %; entfällt, wenn MwSt. gezahlt wurde.",
+   "uk": "Збір за передачу права власності зі знижкою 50 %: 1,5 % до 85 000 €, 2,5 % до 170 000 €, далі 4 %; не стягується, якщо сплачено ПДВ."
+  },
+  "source": "https://portal.dls.moi.gov.cy/wp-content/uploads/2022/07/Rights-and-Fees_EN.pdf",
+  "source_name": "Cyprus Department of Lands and Surveys, Rights and Fees",
+  "official": true,
+  "quote": "Reduction of property transfer fees of 50% for all cases"
+ },
+ "other_purchase_costs": {
+  "status": "unknown",
+  "summary": {
+   "en": "No percentage could be confirmed; expect legal fees and small fixed Land Registry charges on top of the transfer fees.",
+   "de": "Ein Prozentsatz ließ sich nicht bestätigen; rechnen Sie zusätzlich mit Anwaltskosten und kleinen festen Grundbuchgebühren.",
+   "uk": "Відсоток підтвердити не вдалося; окрім збору за передачу, врахуйте послуги юриста й невеликі фіксовані збори земельного реєстру."
+  },
+  "source": "https://portal.dls.moi.gov.cy/wp-content/uploads/2022/07/Rights-and-Fees_EN.pdf",
+  "source_name": "Cyprus Department of Lands and Surveys, Rights and Fees",
+  "official": true,
+  "quote": "For the deposition of a Contract of Sale"
+ },
+ "loan_tax": {
+  "status": "law",
+  "percent": 1.0,
+  "summary": {
+   "en": "Registering the mortgage at the Land Registry costs 1% of the mortgage amount; stamp duty was abolished in January 2026.",
+   "de": "Die Eintragung der Hypothek kostet 1 % des Hypothekenbetrags; die Stempelsteuer wurde im Januar 2026 abgeschafft.",
+   "uk": "Реєстрація іпотеки коштує 1 % її суми; гербовий збір скасовано в січні 2026 року."
+  },
+  "source": "https://portal.dls.moi.gov.cy/wp-content/uploads/2022/07/Rights-and-Fees_EN.pdf",
+  "source_name": "Cyprus Department of Lands and Surveys, Rights and Fees",
+  "official": true,
+  "quote": "On the amount advanced under the mortgage"
+ },
+ "early_repayment": {
+  "status": "law",
+  "summary": {
+   "en": "Variable rate: only an admin fee of up to €100. In a fixed-rate period the bank may also charge its actual loss, by a legal formula.",
+   "de": "Variabler Zins: nur Verwaltungskosten bis 100 €. In der Zinsbindung zusätzlich der tatsächliche Schaden nach gesetzlicher Formel.",
+   "uk": "Змінна ставка: лише адміністративний збір до 100 €. За фіксованої банк може стягнути ще й фактичні втрати за формулою із закону."
+  },
+  "source": "https://www.centralbank.cy/images/media/pdf_el/2022-06-09-CONSOL-MORTGAGE-CREDIT-LAW--GR.pdf",
+  "source_name": "centralbank.cy",
+  "official": true,
+  "quote": "σε κάθε περίπτωση πρόωρης αποπληρωμής της σύμβασης πίστωσης, ο πιστωτής δύναται να αξιώνει διοικητικά έξοδα [...] το ποσό των εκατόν ευρώ (€100), όποιο από τα δύο είναι χαμηλότερο"
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "You get 15 working days to consider a binding offer, cannot accept in the first 5, and may withdraw within 5 after signing.",
+    "de": "15 Arbeitstage Bedenkzeit für ein bindendes Angebot, Annahme frühestens nach 5 Arbeitstagen; Widerruf bis 5 Arbeitstage nach Abschluss.",
+    "uk": "На розгляд пропозиції є 15 робочих днів, прийняти її можна після перших 5; відмовитися — 5 робочих днів після підписання."
+   },
+   "source": "https://www.centralbank.cy/images/media/pdf_el/2022-06-09-CONSOL-MORTGAGE-CREDIT-LAW--GR.pdf",
+   "source_name": "Cyprus Mortgage Credit Law 41(I)/2017 (Central Bank of Cyprus)",
+   "official": true,
+   "quote": "περίοδο μελέτης δεκαπέντε (15) εργάσιμων ημερών"
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "Stamp duty no longer applies to contracts such as sale and loan agreements since 1 January 2026.",
+    "de": "Seit dem 1. Januar 2026 fällt auf Verträge wie Kauf- und Kreditverträge keine Stempelsteuer mehr an.",
+    "uk": "З 1 січня 2026 року гербовий збір за договори, зокрема купівлі та кредиту, більше не стягується."
+   },
+   "source": "https://kpmg.com/us/en/taxnewsflash/news/2026/01/tnf-cyprus-repeal-of-stamp-duty-laws.html",
+   "source_name": "KPMG",
+   "official": false,
+   "quote": "the Stamp Duty Laws of 1963 to 2025 are repealed as of January 1, 2026"
+  }
+ ]
+}

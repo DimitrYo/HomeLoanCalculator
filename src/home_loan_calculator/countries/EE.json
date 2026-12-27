@@ -1,0 +1,131 @@
+{
+ "code": "EE",
+ "name": "Estonia",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "regulator",
+  "percent": 15,
+  "summary": {
+   "en": "At least 15%; 10% with a state (EIS/KredEx) guarantee. Banks may exceed the limits for up to 15% of new home loans.",
+   "de": "Mindestens 15 %, mit staatlicher Garantie (EIS/KredEx) 10 %. Für bis zu 15 % der neuen Wohnkredite sind Ausnahmen erlaubt.",
+   "uk": "Щонайменше 15 %, з державною гарантією (EIS/KredEx) – 10 %. Банки можуть відступити від лімітів щонайбільше для 15 % нових житлових кредитів."
+  },
+  "source": "https://www.riigiteataja.ee/en/eli/516102025002/consolide",
+  "source_name": "Eesti Pank decree No 17 (Riigi Teataja)",
+  "official": true,
+  "quote": "The loan-to-value ratio may be up to 85%."
+ },
+ "max_term": {
+  "status": "regulator",
+  "years": 30,
+  "summary": {
+   "en": "At most 30 years; banks may exceed the limits for up to 15% of new home loans per quarter.",
+   "de": "Höchstens 30 Jahre; Ausnahmen sind für bis zu 15 % der neuen Wohnkredite je Quartal erlaubt.",
+   "uk": "Не більше 30 років; винятки дозволені щонайбільше для 15 % нових житлових кредитів за квартал."
+  },
+  "source": "https://www.riigiteataja.ee/en/eli/516102025002/consolide",
+  "source_name": "Eesti Pank decree No 17 (Riigi Teataja)",
+  "official": true,
+  "quote": "The maximum contractual maturity of a housing loan contract may be 30 years"
+ },
+ "max_payment_share": {
+  "status": "regulator",
+  "percent": 50,
+  "of": "net",
+  "test": {
+   "min_rate": 6,
+   "not_fixed": true
+  },
+  "summary": {
+   "en": "All loan payments up to 50% of net income; variable-rate loans are tested at 6% or the contract rate if higher; 15% exceptions.",
+   "de": "Alle Kreditraten höchstens 50 % des Nettoeinkommens; variable Kredite werden mit mindestens 6 % Zins geprüft; Ausnahmen für bis zu 15 % der Kredite.",
+   "uk": "Усі кредитні платежі – до 50 % чистого доходу; змінну ставку перевіряють щонайменше за 6 %; для 15 % кредитів є винятки."
+  },
+  "source": "https://www.riigiteataja.ee/en/eli/516102025002/consolide",
+  "source_name": "Eesti Pank decree No 17 (Riigi Teataja)",
+  "official": true,
+  "quote": "The debt service-to-income ratio may be up to 50%."
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "Estonia has no limit on total debt relative to income; the ESRB overview lists only down payment, payment and term limits.",
+   "de": "Estland hat keine Grenze für die Gesamtschuld im Verhältnis zum Einkommen; es gelten nur Grenzen für Beleihung, Rate und Laufzeit.",
+   "uk": "В Естонії немає ліміту загального боргу щодо доходу; діють лише ліміти на внесок, платіж і строк."
+  },
+  "source": "https://www.esrb.europa.eu/national_policy/shared/pdf/esrb.measures_overview_macroprudential_measures.xlsx",
+  "source_name": "European Systemic Risk Board (ESRB), overview of national measures",
+  "official": true,
+  "quote": "All credit institutions operating in Estonia are subject to a DSTI limit of not more than 50% of borrower's net income for new housing loans."
+ },
+ "purchase_tax": {
+  "status": "none",
+  "brackets": [
+   {
+    "up_to": null,
+    "percent": 0
+   }
+  ],
+  "summary": {
+   "en": "Estonia has no property transfer tax; buyers pay only a land register state fee and notary fees.",
+   "de": "Estland erhebt keine Grunderwerbsteuer; es fallen nur die Grundbuchgebühr und Notarkosten an.",
+   "uk": "В Естонії немає податку на купівлю житла; сплачують лише держмито за внесення до земельної книги та плату нотаріусу."
+  },
+  "source": "https://taxsummaries.pwc.com/estonia/corporate/other-taxes",
+  "source_name": "PwC Tax Summaries",
+  "official": false,
+  "quote": "There are no transfer taxes in Estonia."
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "summary": {
+   "en": "Scale, not a percentage: land register fee e.g. €235 at a €200,000 price, plus notary fee; notary fees change on 1 January 2027.",
+   "de": "Staffel statt Prozentsatz: Grundbuch z. B. 235 € bei 200.000 € Kaufpreis, dazu Notar; Notargebühren ändern sich am 1.1.2027.",
+   "uk": "Шкала, а не відсоток: земельна книга, напр., 235 € за ціни 200 000 €, плюс нотаріус; нотаріальні тарифи зміняться 01.01.2027."
+  },
+  "source": "https://www.riigiteataja.ee/aktilisa/1171/2202/6020/RLS_lisa2.pdf",
+  "source_name": "State Fees Act, Annex 2 (Riigi Teataja)",
+  "official": true,
+  "quote": "204 520 235"
+ },
+ "loan_tax": {
+  "status": "law",
+  "summary": {
+   "en": "State fee for registering the mortgage, on a scale based on 2/3 of its amount: about €88 for a €230,000 mortgage made with the purchase.",
+   "de": "Staatsgebühr für die Hypothek nach Staffel auf 2/3 der Hypothekensumme: rund 88 € bei 230.000 €, wenn mit dem Kauf eingetragen.",
+   "uk": "Держмито за іпотеку за шкалою від 2/3 її суми: близько 88 € за іпотеку 230 000 €, якщо її реєструють разом із купівлею."
+  },
+  "source": "https://www.riigiteataja.ee/akt/117122026020",
+  "source_name": "State Fees Act (Riigi Teataja)",
+  "official": true,
+  "quote": "Hüpoteegi seadmisel on tehinguväärtuseks 2/3 hüpoteegisummast."
+ },
+ "early_repayment": {
+  "status": "law",
+  "summary": {
+   "en": "Fixed rate: 1% (0.5% in the last year), but the bank may claim more if its loss was higher. Variable rate: up to 3 months' interest.",
+   "de": "Festzins: 1 % (im letzten Jahr 0,5 %), bei höherem Schaden darf die Bank mehr verlangen. Variabel: bis zu drei Monatszinsen.",
+   "uk": "Фіксована ставка: 1 % (в останній рік 0,5 %), але за більших збитків банк може вимагати більше. Змінна: відсотки щонайбільше за 3 місяці."
+  },
+  "source": "https://www.riigiteataja.ee/akt/104122026017",
+  "source_name": "Law of Obligations Act § 411 (Riigi Teataja)",
+  "official": true,
+  "quote": "võib krediidiandja erinevalt käesoleva paragrahvi lõike 1 teises lauses sätestatust nõuda tarbijalt saamata jäänud intressi kolme järgneva kuu eest"
+ },
+ "other": [
+  {
+   "status": "practice",
+   "summary": {
+    "en": "EIS (KredEx) home loan guarantee for certain groups: 10% down payment, 5% for large families; one-off fee of 3% (2%) of the guarantee.",
+    "de": "EIS-(KredEx-)Garantie für bestimmte Gruppen: 10 % Eigenmittel, kinderreiche Familien 5 %; einmalige Gebühr von 3 % (2 %) der Garantiesumme.",
+    "uk": "Гарантія EIS (KredEx) для окремих груп: внесок 10 %, для багатодітних 5 %; разова плата 3 % (2 %) від суми гарантії."
+   },
+   "source": "https://eis.ee/teenused/eluasemelaenu-kaendus/",
+   "source_name": "Estonian Business and Innovation Agency (EIS)",
+   "official": true,
+   "quote": "Käendust kasutades on võimalik laenu saada 10% omafinantseeringuga. Lasterikka pere sihtrühma kuulumise korral on omafinantseering alates 5%"
+  }
+ ]
+}

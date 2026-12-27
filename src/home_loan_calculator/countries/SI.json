@@ -1,0 +1,143 @@
+{
+ "code": "SI",
+ "name": "Slovenia",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "recommendation",
+  "percent": 20,
+  "summary": {
+   "en": "Recommended, not binding: the loan should not exceed 80% of the value of a main home (70% for other homes).",
+   "de": "Empfehlung, nicht verbindlich: Der Kredit soll höchstens 80 % des Werts der Hauptwohnung betragen (70 % bei anderen Wohnungen).",
+   "uk": "Рекомендація, не обов’язкова: кредит до 80 % вартості основного житла (до 70 % для іншого житла)."
+  },
+  "source": "https://www.bsi.si/en/macroprudential-restrictions-on-household-lending-effective-from-july-1-2023",
+  "source_name": "Bank of Slovenia (Banka Slovenije)",
+  "official": true,
+  "quote": "For a credit agreement for a primary residence, it is recommended that the LTV ratio does not exceed 80%."
+ },
+ "max_term": {
+  "status": "none",
+  "summary": {
+   "en": "No legal limit on the term of a home loan; the seven-year limit applies only to consumer loans.",
+   "de": "Keine gesetzliche Höchstlaufzeit für Wohnkredite; die Grenze von sieben Jahren gilt nur für Konsumkredite.",
+   "uk": "Граничного строку житлового кредиту немає; обмеження в сім років стосується лише споживчих кредитів."
+  },
+  "source": "https://www.bsi.si/en/macroprudential-restrictions-on-household-lending-effective-from-july-1-2023",
+  "source_name": "Bank of Slovenia (Banka Slovenije)",
+  "official": true,
+  "quote": "The maturity of a credit agreement for residential real estate is not limited."
+ },
+ "max_payment_share": {
+  "status": "regulator",
+  "percent": 50,
+  "of": "net",
+  "summary": {
+   "en": "All debt payments together may take at most 50% of net income; banks may exceed this for up to 3% of home loans each quarter.",
+   "de": "Alle Kreditraten zusammen dürfen höchstens 50 % des Nettoeinkommens betragen; Ausnahmen sind bei 3 % der Wohnkredite je Quartal erlaubt.",
+   "uk": "Усі платежі за боргами разом не можуть перевищувати 50 % чистого доходу; виняток можливий для 3 % житлових кредитів за квартал."
+  },
+  "source": "https://www.bsi.si/en/macroprudential-restrictions-on-household-lending-effective-from-july-1-2023",
+  "source_name": "Bank of Slovenia (Banka Slovenije)",
+  "official": true,
+  "quote": "When a new credit agreement is concluded, the DSTI may not exceed 50%."
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "No limit on total debt relative to income; the central bank's binding rules do not include one.",
+   "de": "Keine Grenze für die Gesamtschuld im Verhältnis zum Einkommen; die verbindlichen Regeln der Zentralbank enthalten keine.",
+   "uk": "Обмеження загального боргу відносно доходу немає; обов’язкові правила центробанку його не містять."
+  },
+  "source": "https://www.bsi.si/en/macroprudential-restrictions-on-household-lending-effective-from-july-1-2023",
+  "source_name": "Bank of Slovenia (Banka Slovenije)",
+  "official": true,
+  "quote": "The regulation establishes three binding macroprudential measures:"
+ },
+ "purchase_tax": {
+  "status": "law",
+  "brackets": [
+   {
+    "up_to": null,
+    "percent": 0
+   }
+  ],
+  "summary": {
+   "en": "The 2% transfer tax is normally paid by the seller; the buyer pays it only if the contract says so, so 0% is used here.",
+   "de": "Die Grunderwerbsteuer von 2 % zahlt in der Regel der Verkäufer; der Käufer nur, wenn es im Vertrag steht. Hier wird 0 % angesetzt.",
+   "uk": "Податок 2 % зазвичай сплачує продавець, а покупець — лише якщо так вказано в договорі, тому тут узято 0 %."
+  },
+  "source": "https://www.fu.gov.si/zivljenjski_dogodki_prebivalci/nakup_in_prodaja_nepremicnine",
+  "source_name": "Financial Administration of Slovenia (FURS)",
+  "official": true,
+  "quote": "Plačnik davka na promet nepremičnin je praviloma prodajalec."
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "amount": 80,
+  "summary": {
+   "en": "Fixed amounts: a court fee to register ownership, €80 for homes worth €70,000–300,000, plus notary fees we could not confirm.",
+   "de": "Feste Beträge: Gerichtsgebühr für die Eintragung, 80 € bei 70.000–300.000 € Wert, dazu Notarkosten, deren Höhe nicht bestätigt ist.",
+   "uk": "Фіксовані суми: судовий збір за реєстрацію, 80 € для житла за 70 000–300 000 €, та послуги нотаріуса, суму яких не підтверджено."
+  },
+  "source": "https://svet24.si/dom/nepremicnine/nakup-stanovanja-dodatni-stroski-1919879",
+  "source_name": "Svet24 (news site, citing the Court Fees Act)",
+  "official": false,
+  "quote": "Zakon o sodnih taksah določa, da za nepremičnino v vrednostnem razredu od 70.000 do manj kot 300.000 evrov taksa za postopek o predlogu za vknjižbo lastninske pravice znaša 80 evrov.",
+  "price_from": 70000,
+  "price_below": 300000
+ },
+ "loan_tax": {
+  "status": "law",
+  "amount": 50,
+  "summary": {
+   "en": "No percentage tax on the loan was found; entering the mortgage in the land register costs a fixed €50 court fee.",
+   "de": "Eine prozentuale Steuer auf den Kredit wurde nicht gefunden; die Eintragung der Hypothek kostet pauschal 50 € Gerichtsgebühr.",
+   "uk": "Відсоткового податку на кредит не знайдено; за внесення іпотеки до земельної книги стягують фіксований збір 50 €."
+  },
+  "source": "https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2016-01-1267/zakona-o-spremembah-in-dopolnitvah-zakona-o-sodnih-taksah-zst-1c",
+  "source_name": "Court Fees Act amendment ZST-1C, Official Gazette of Slovenia",
+  "official": true,
+  "quote": "Postopek o predlogu za vknjižbo: 1. pridobitve ali prenosa hipoteke ali 2. pridobitve ali prenosa stavbne pravice 50 EUR"
+ },
+ "early_repayment": {
+  "status": "law",
+  "max_percent": 1.0,
+  "summary": {
+   "en": "In a fixed-rate period, at most 1% of the amount repaid early (0.5% in the last year), if over €10,000 in a year; otherwise nothing.",
+   "de": "In der Zinsbindung höchstens 1 % des Betrags (0,5 % im letzten Jahr), nur über 10.000 € in 12 Monaten; sonst nichts.",
+   "uk": "За фіксованої ставки — до 1 % достроково сплаченої суми (0,5 % в останній рік), якщо понад 10 000 € за рік; інакше безплатно."
+  },
+  "source": "https://tax-fin-lex.si/Dokument/Podrobnosti/1324f03c-a689-4e12-912a-bffb41f72f52",
+  "source_name": "Consumer Credit Act ZPotK-2, text at Tax-Fin-Lex",
+  "official": false,
+  "quote": "Nadomestilo ne sme presegati 1 % zneska predčasno odplačane glavnice, če potrošnik predčasno odplača kredit več kot eno leto pred končno dospelostjo kreditne pogodbe."
+ },
+ "other": [
+  {
+   "status": "regulator",
+   "summary": {
+    "en": "After all debt payments you must keep at least €745 a month (€840 from 1 January 2027), more if you have dependants.",
+    "de": "Nach allen Raten müssen mindestens 745 € im Monat bleiben (ab 1. Januar 2027: 840 €), mit Unterhaltspflichten mehr.",
+    "uk": "Після всіх платежів має лишатися щонайменше 745 € на місяць (з 1 січня 2027 р. — 840 €), а за наявності утриманців — більше."
+   },
+   "source": "https://www.bsi.si/en/macroprudential-restrictions-on-household-lending-effective-from-july-1-2023",
+   "source_name": "Bank of Slovenia (Banka Slovenije)",
+   "official": true,
+   "quote": "As of 1 January 2027, the minimum creditworthiness amount for consumers will increase from EUR 745 to EUR 840 per month."
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "A new consumer credit act applies from 30 April 2027; the 1% and 0.5% limits on early repayment charges stay the same.",
+    "de": "Ab 30. April 2027 gilt ein neues Verbraucherkreditgesetz; die Grenzen von 1 % und 0,5 % bei vorzeitiger Rückzahlung bleiben gleich.",
+    "uk": "З 30 квітня 2027 р. діятиме новий закон про споживчий кредит; межі 1 % і 0,5 % за дострокове погашення не зміняться."
+   },
+   "source": "https://pisrs.si/api/uradni-list/objava/u20261800.pdf",
+   "source_name": "Consumer Credit Act ZPotK-3, Official Gazette of Slovenia",
+   "official": true,
+   "quote": "Nadomestilo za predčasno odplačilo ne sme presegati 1 % zneska predčasno odplačane glavnice"
+  }
+ ]
+}

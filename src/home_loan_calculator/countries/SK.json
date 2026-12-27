@@ -1,0 +1,173 @@
+{
+ "code": "SK",
+ "name": "Slovakia",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "regulator",
+  "percent": 20,
+  "summary": {
+   "en": "Loans may cover 80% of the value; a fifth of new loans up to 90%. From 1 January 2027: 90% if all borrowers are 35 or younger and own no home.",
+   "de": "Kredite bis 80 % des Werts, ein Fünftel der Neukredite bis 90 %. Ab 1. Januar 2027: 90 %, wenn alle Kreditnehmer höchstens 35 sind und kein Wohneigentum haben.",
+   "uk": "Кредит до 80 % вартості, для п'ятої частини нових — до 90 %. З 1 січня 2027 року: 90 %, якщо всім позичальникам до 35 років включно і вони не мають житла."
+  },
+  "source": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification260601_Othermacroprudentialmeasures_SK~8b84af699c.en.pdf",
+  "source_name": "European Systemic Risk Board (ESRB), notification by Národná banka Slovenska",
+  "official": true,
+  "quote": "the LTV limit is set at 80%, while 20% of new housing loans may be granted above 80% up to 90%"
+ },
+ "max_term": {
+  "status": "regulator",
+  "years": 30,
+  "summary": {
+   "en": "Home loans may run for at most 30 years; 10% of new loans may run longer.",
+   "de": "Wohnkredite dürfen höchstens 30 Jahre laufen; 10 % der neuen Kredite dürfen länger laufen.",
+   "uk": "Житловий кредит може тривати щонайбільше 30 років; 10 % нових кредитів можуть бути довшими."
+  },
+  "source": "https://nbs.sk/dokument/24f81e42-8e1a-43fc-a6c7-92c0632f3d20/stiahnut/?force=true",
+  "source_name": "National Bank of Slovakia (NBS), Decree 10/2016, consolidated text",
+  "official": true,
+  "quote": "aby lehota splatnosti tohto úveru na bývanie nepresahovala 30 rokov"
+ },
+ "max_payment_share": {
+  "status": "regulator",
+  "percent": 60,
+  "of": "net",
+  "test": {
+   "add": 2,
+   "max_rate": 6,
+   "years": 30
+  },
+  "summary": {
+   "en": "All payments may take 60% of net income after deducting €295.22 for one adult (more with a family); 5% of new loans may go up to 70%.",
+   "de": "Alle Raten: höchstens 60 % des Nettoeinkommens nach Abzug von 295,22 € für einen Erwachsenen (mit Familie mehr); 5 % der Kredite bis 70 %.",
+   "uk": "Усі платежі: до 60 % чистого доходу після вирахування 295,22 € на одного дорослого (із сім'єю більше); 5 % кредитів до 70 %."
+  },
+  "source": "https://nbs.sk/financna-stabilita/otazky-a-odpovede-k-zavedeniu-rozdielnych-limitov-pre-ltv/",
+  "source_name": "National Bank of Slovakia (NBS)",
+  "official": true,
+  "quote": "limit DSTI 60 % je optimálne nastavený",
+  "income_deduct": 295.22
+ },
+ "max_debt_to_income": {
+  "status": "regulator",
+  "times": 8,
+  "of": "net",
+  "summary": {
+   "en": "Total debt may not exceed 8 times yearly net income, less if the loan runs past age 65; 5% of new loans may exceed the limit.",
+   "de": "Schulden höchstens 8 Netto-Jahreseinkommen, weniger bei Laufzeit über das 65. Lebensjahr hinaus; 5 % der neuen Kredite dürfen darüber liegen.",
+   "uk": "Борг до 8 річних чистих доходів, менше, якщо кредит триває після 65 років; 5 % нових кредитів можуть перевищити межу."
+  },
+  "source": "https://nbs.sk/dokument/24f81e42-8e1a-43fc-a6c7-92c0632f3d20/stiahnut/?force=true",
+  "source_name": "National Bank of Slovakia (NBS), Decree 10/2016, consolidated text",
+  "official": true,
+  "quote": "Limit na podiel výšky celkovej zadlženosti k príjmu nemôže prekročiť hodnotu 8."
+ },
+ "purchase_tax": {
+  "status": "none",
+  "brackets": [
+   {
+    "up_to": null,
+    "percent": 0
+   }
+  ],
+  "summary": {
+   "en": "There is no tax on buying a home; the property transfer tax has not applied since 2005.",
+   "de": "Beim Kauf einer Immobilie fällt keine Steuer an; die Grunderwerbsteuer gilt seit 2005 nicht mehr.",
+   "uk": "Податку на купівлю житла немає; податок на передачу нерухомості не діє з 2005 року."
+  },
+  "source": "https://static.slov-lex.sk/static/SK/ZZ/2003/554/20040101.print.html",
+  "source_name": "Slovak law portal Slov-Lex, Act 554/2003",
+  "official": true,
+  "quote": "Ustanovenia tohto zákona sa uplatnia, ak daňová povinnosť vznikne do konca roku 2004."
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "amount": 100,
+  "summary": {
+   "en": "The land registry charges a flat €100 to register the new owner, or €50 if filed online; legal fees are not included.",
+   "de": "Das Grundbuch verlangt pauschal 100 € für die Eintragung des neuen Eigentümers, online 50 €; Anwaltskosten kommen hinzu.",
+   "uk": "Кадастр бере фіксовано 100 € за реєстрацію нового власника або 50 € онлайн; послуги юриста сюди не входять."
+  },
+  "source": "https://static.slov-lex.sk/static/SK/ZZ/1995/145/20261201.print.html",
+  "source_name": "Slovak law portal Slov-Lex, Act 145/1995 on administrative fees",
+  "official": true,
+  "quote": "a) Návrh na začatie konania o povolení vkladu práva k nehnuteľnosti do katastra nehnuteľností\n.....\n100 eur"
+ },
+ "loan_tax": {
+  "status": "law",
+  "amount": 100,
+  "summary": {
+   "en": "The law sets a flat fee, not a percentage: registering the mortgage at the land registry costs €100, or €50 online.",
+   "de": "Es gilt eine feste Gebühr, kein Prozentsatz: Die Eintragung der Hypothek kostet 100 €, online 50 €.",
+   "uk": "Діє фіксований збір, а не відсоток: реєстрація іпотеки в кадастрі коштує 100 € або 50 € онлайн."
+  },
+  "source": "https://static.slov-lex.sk/static/SK/ZZ/1995/145/20261201.print.html",
+  "source_name": "Slovak law portal Slov-Lex, Act 145/1995 on administrative fees",
+  "official": true,
+  "quote": "a) Návrh na začatie konania o povolení vkladu práva k nehnuteľnosti do katastra nehnuteľností\n.....\n100 eur"
+ },
+ "early_repayment": {
+  "status": "law",
+  "max_percent": 1.0,
+  "summary": {
+   "en": "At most 1% of the amount repaid; up to 30% of the loan each year is free, and so is repaying when the fixed rate ends.",
+   "de": "Höchstens 1 % des getilgten Betrags; bis 30 % des Kredits pro Jahr und die Tilgung zum Ende der Zinsbindung sind kostenlos.",
+   "uk": "Щонайбільше 1 % погашеної суми; до 30 % кредиту на рік і погашення наприкінці фіксації ставки безкоштовні."
+  },
+  "source": "https://static.slov-lex.sk/static/SK/ZZ/2016/90/20261120.print.html",
+  "source_name": "Slovak law portal Slov-Lex, Act 90/2016 on housing loans",
+  "official": true,
+  "quote": "nesmú presiahnuť 1 % z predčasne splatenej sumy úveru na bývanie"
+ },
+ "other": [
+  {
+   "status": "regulator",
+   "summary": {
+    "en": "From 1 January 2027, buyers aged up to 35 who own no home may borrow up to 90% of the value of their first home.",
+    "de": "Ab 1. Januar 2027 können Käufer bis 35 Jahre ohne Wohneigentum einen Kredit bis 90 % des Werts der ersten Wohnung aufnehmen.",
+    "uk": "З 1 січня 2027 року покупці до 35 років включно без власного житла зможуть позичити до 90 % вартості першого житла."
+   },
+   "source": "https://nbs.sk/dokument/13564064-a078-4a9c-9f14-978bcbedd342/stiahnut?force=false",
+   "source_name": "National Bank of Slovakia (NBS), Decree 3/2026",
+   "official": true,
+   "quote": "90 % pre úvery na bývanie na nadobudnutie prvého bývania podľa odseku 4"
+  },
+  {
+   "status": "regulator",
+   "summary": {
+    "en": "If you are 41 or older and the loan runs past 65, the debt limit of 8 drops by 0.25 for each year of age over 40, to 3 at the lowest.",
+    "de": "Ab 41 Jahren und bei Laufzeit über das 65. Lebensjahr hinaus sinkt die Schuldengrenze von 8 um 0,25 je Lebensjahr über 40, aber nicht unter 3.",
+    "uk": "Якщо вам від 41 року і кредит триває після 65, межа боргу 8 зменшується на 0,25 за кожен рік понад 40, але не нижче 3."
+   },
+   "source": "https://nbs.sk/dokument/24f81e42-8e1a-43fc-a6c7-92c0632f3d20/stiahnut/?force=true",
+   "source_name": "National Bank of Slovakia (NBS), Decree 10/2016, consolidated text",
+   "official": true,
+   "quote": "znižuje z hodnoty 8 o 0,25-násobok rozdielu aktuálneho veku spotrebiteľa zaokrúhleného nadol na celé číslo a hodnoty 40"
+  },
+  {
+   "status": "regulator",
+   "summary": {
+    "en": "The 60% test uses a rate 2 points above yours (at most 6%) over 30 years; 1 point if fixed for over 10 years, none if fixed throughout.",
+    "de": "Der 60-%-Test rechnet mit 2 Punkten höherem Zins (bis 6 %) über 30 Jahre; 1 Punkt bei über 10 Jahren Zinsbindung, 0 bei Festzins für die ganze Laufzeit.",
+    "uk": "Межу 60 % рахують зі ставкою на 2 пункти вищою (до 6 %) на 30 років; на 1 пункт за фіксації понад 10 років, 0 за повної фіксації."
+   },
+   "source": "https://nbs.sk/dokument/24f81e42-8e1a-43fc-a6c7-92c0632f3d20/stiahnut/?force=true",
+   "source_name": "National Bank of Slovakia (NBS), Decree 10/2016, consolidated text",
+   "official": true,
+   "quote": "úrokovej sadzby najmenej o dva percentuálne body vyššej, ako je aktuálne poskytovaná úroková sadzba"
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "Subsistence minimum until 30 June 2027: €295.22 for one adult, €205.96 for a second adult and €134.80 for each child.",
+    "de": "Existenzminimum bis 30.6.2027: 295,22 € für einen Erwachsenen, 205,96 € für einen zweiten und 134,80 € je Kind.",
+    "uk": "Прожитковий мінімум до 30.06.2027: 295,22 € на дорослого, 205,96 € на другого дорослого та 134,80 € на кожну дитину."
+   },
+   "source": "https://static.slov-lex.sk/pdf/SK/ZZ/2026/155/ZZ_2026_155_20260701.pdf",
+   "source_name": "Slov-Lex",
+   "official": true,
+   "quote": "a) suma podľa § 2 písm. a) zákona je 295,22 eura, b) suma podľa § 2 písm. b) zákona je 205,96 eura, c) suma podľa § 2 písm. c) zákona je 134,80 eura."
+  }
+ ]
+}

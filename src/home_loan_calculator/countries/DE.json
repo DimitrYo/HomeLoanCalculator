@@ -1,0 +1,154 @@
+{
+ "code": "DE",
+ "name": "Germany",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "none",
+  "summary": {
+   "en": "No legal minimum down payment; the supervisor BaFin calls loans above 100% of the property value risky.",
+   "de": "Kein gesetzliches Mindesteigenkapital; die BaFin stuft Kredite über 100 % des Immobilienwerts als riskant ein.",
+   "uk": "Законодавчого мінімального першого внеску немає; наглядовий орган BaFin вважає ризиковими кредити понад 100 % вартості житла."
+  },
+  "source": "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Aufsichtsmitteilung/2026/aufsichtsmitteilung_12_2026_Deutscher_Wohnimmobilienmarkt.html",
+  "source_name": "German Federal Financial Supervisory Authority (BaFin)",
+  "official": true,
+  "quote": "Die Bafin weist darauf hin, dass Neukredite mit einer LTV > 100 Prozent als riskant anzusehen sind."
+ },
+ "max_term": {
+  "status": "none",
+  "summary": {
+   "en": "No maximum term is in force; BaFin will review in 2027 whether limits on home loans are needed.",
+   "de": "Es gilt keine Höchstlaufzeit; die BaFin prüft 2027, ob Vorgaben für Wohnkredite nötig sind.",
+   "uk": "Максимального строку немає; у 2027 році BaFin перевірить, чи потрібні обмеження для житлових кредитів."
+  },
+  "source": "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Aufsichtsmitteilung/2026/aufsichtsmitteilung_12_2026_Deutscher_Wohnimmobilienmarkt.html",
+  "source_name": "German Federal Financial Supervisory Authority (BaFin)",
+  "official": true,
+  "quote": "im Lauf des Jahres 2027 prüfen, ob makroprudenzielle Maßnahmen ergriffen werden müssen."
+ },
+ "max_payment_share": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "No legal limit on the share of income spent on loan payments; the bank assesses affordability itself.",
+   "de": "Keine gesetzliche Grenze für den Anteil der Kreditrate am Einkommen; die Bank prüft selbst, ob Sie sich den Kredit leisten können.",
+   "uk": "Законодавчої межі частки платежів у доході немає; банк сам оцінює, чи посильний кредит."
+  },
+  "source": "https://dserver.bundestag.de/btd/21/072/2107250.pdf",
+  "source_name": "German Financial Stability Committee (AFS), 13th report to the Bundestag",
+  "official": true,
+  "quote": "Auch der AFS sieht die Notwendigkeit, das makroprudenzielle Instrumentarium in Deutschland um eine Rechtsgrundlage für"
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "No limit on debt relative to income; German law has no basis for income-based caps so far.",
+   "de": "Keine Grenze für die Schulden im Verhältnis zum Einkommen; für solche Vorgaben fehlt bisher die Rechtsgrundlage.",
+   "uk": "Обмеження боргу відносно доходу немає; у німецькому праві поки бракує підстави для таких обмежень."
+  },
+  "source": "https://dserver.bundestag.de/btd/21/072/2107250.pdf",
+  "source_name": "German Financial Stability Committee (AFS), 13th report to the Bundestag",
+  "official": true,
+  "quote": "Auch der AFS sieht die Notwendigkeit, das makroprudenzielle Instrumentarium in Deutschland um eine Rechtsgrundlage für"
+ },
+ "purchase_tax": {
+  "status": "law",
+  "place": {
+   "en": "Berlin",
+   "de": "Berlin",
+   "uk": "Берлін"
+  },
+  "brackets": [
+   {
+    "up_to": null,
+    "percent": 6
+   }
+  ],
+  "summary": {
+   "en": "Property transfer tax (Grunderwerbsteuer): 6% in Berlin; between 3.5% and 6.5% depending on the federal state.",
+   "de": "Grunderwerbsteuer: 6 % in Berlin, je nach Bundesland zwischen 3,5 % und 6,5 %.",
+   "uk": "Податок на придбання нерухомості (Grunderwerbsteuer): 6 % у Берліні, від 3,5 % до 6,5 % залежно від федеральної землі."
+  },
+  "source": "https://www.berlin.de/sen/finanzen/steuern/informationen-fuer-steuerzahler-/faq-steuern/artikel.9062.php",
+  "source_name": "Berlin Senate Department for Finance",
+  "official": true,
+  "quote": "Der Steuersatz für die Grunderwerbsteuer für Rechtsvorgänge, die sich auf im Land Berlin belegene Grundstücke beziehen, beträgt 6 Prozent der Gegenleistung"
+ },
+ "other_purchase_costs": {
+  "status": "practice",
+  "percent": 2.0,
+  "summary": {
+   "en": "Notary and land register: about 1.5–2% of the price, including registration of the bank's land charge; fees are set by law.",
+   "de": "Notar und Grundbuch: etwa 1,5–2 % des Kaufpreises, einschließlich Eintragung der Grundschuld; die Gebühren sind gesetzlich festgelegt.",
+   "uk": "Нотаріус і земельний реєстр: близько 1,5–2 % ціни, включно з реєстрацією застави для банку; тарифи встановлено законом."
+  },
+  "source": "https://www.finanztip.de/baufinanzierung/notarkosten-haus/",
+  "source_name": "Finanztip (non-profit consumer advice)",
+  "official": false,
+  "quote": "Beim Kauf eines Hauses solltest Du für die Grundbuch- und Notarkosten etwa 1,5 bis zwei Prozent des Kaufpreises ansetzen."
+ },
+ "loan_tax": {
+  "status": "law",
+  "summary": {
+   "en": "No tax on the loan. Registering the land charge costs a scale fee, e.g. €635 for €300,000; it is already in the notary and register costs.",
+   "de": "Keine Steuer auf den Kredit. Die Eintragung der Grundschuld kostet nach Tabelle z. B. 635 € bei 300.000 €; in den Notar-/Grundbuchkosten enthalten.",
+   "uk": "Податку на кредит немає. Реєстрація застави — за шкалою, напр. 635 € за 300 000 €; уже враховано у витратах на нотаріуса й реєстр."
+  },
+  "source": "https://www.gesetze-im-internet.de/gnotkg/anlage_1.html",
+  "source_name": "Federal Ministry of Justice (GNotKG, Annex 1, no. 14121)",
+  "official": true,
+  "quote": "14121 Eintragung eines sonstigen Rechts"
+ },
+ "early_repayment": {
+  "status": "law",
+  "summary": {
+   "en": "Fixed rate: compensation for the bank's actual loss, no percentage cap; repayment needs a legitimate reason. Variable rate: no charge.",
+   "de": "Festzins: Rückzahlung nur bei berechtigtem Interesse, mit Vorfälligkeitsentschädigung für den Schaden der Bank, ohne Prozentgrenze. Variabler Zins: keine.",
+   "uk": "Фіксована ставка: лише з вагомої причини, з компенсацією фактичних збитків банку без межі у відсотках. Змінна ставка: без компенсації."
+  },
+  "source": "https://www.gesetze-im-internet.de/bgb/__502.html",
+  "source_name": "Federal Ministry of Justice (BGB § 502)",
+  "official": true,
+  "quote": "Der Darlehensgeber kann im Fall der vorzeitigen Rückzahlung eine angemessene Vorfälligkeitsentschädigung für den unmittelbar mit der vorzeitigen Rückzahlung zusammenhängenden Schaden verlangen, wenn der Darlehensnehmer zum Zeitpunkt der Rückzahlung Zinsen zu einem gebundenen Sollzinssatz schuldet."
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "Ten years after full payout you can end any fixed-rate loan with six months' notice; the bank cannot exclude this right.",
+    "de": "Zehn Jahre nach vollständiger Auszahlung können Sie jeden Festzinskredit mit sechs Monaten Frist kündigen; die Bank kann das nicht ausschließen.",
+    "uk": "Через десять років після отримання всієї суми договір із фіксованою ставкою можна розірвати, попередивши за шість місяців; банк не може цього виключити."
+   },
+   "source": "https://www.gesetze-im-internet.de/bgb/__489.html",
+   "source_name": "Federal Ministry of Justice (BGB § 489)",
+   "official": true,
+   "quote": "in jedem Fall nach Ablauf von zehn Jahren nach dem vollständigen Empfang unter Einhaltung einer Kündigungsfrist von sechs Monaten"
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "You can withdraw from the loan contract within 14 days without giving a reason; notarised loan contracts can be exempt.",
+    "de": "Sie können den Kreditvertrag binnen 14 Tagen ohne Begründung widerrufen; bei notariell beurkundeten Verträgen kann das entfallen.",
+    "uk": "Від кредитного договору можна відмовитися протягом 14 днів без пояснень; для нотаріально посвідчених договорів можливі винятки."
+   },
+   "source": "https://www.gesetze-im-internet.de/bgb/__355.html",
+   "source_name": "Federal Ministry of Justice (BGB §§ 355, 495)",
+   "official": true,
+   "quote": "Die Widerrufsfrist beträgt 14 Tage."
+  },
+  {
+   "status": "regulator",
+   "summary": {
+    "en": "In 2027 BaFin will examine banks where more than 10% of new home loans exceed 100% of the property value.",
+    "de": "Die BaFin prüft 2027 Banken, bei denen mehr als 10 % der neuen Wohnkredite über 100 % des Immobilienwerts liegen.",
+    "uk": "У 2027 році BaFin перевірятиме банки, у яких понад 10 % нових житлових кредитів перевищують 100 % вартості житла."
+   },
+   "source": "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Aufsichtsmitteilung/2026/aufsichtsmitteilung_12_2026_Deutscher_Wohnimmobilienmarkt.html",
+   "source_name": "German Federal Financial Supervisory Authority (BaFin)",
+   "official": true,
+   "quote": "Bei Instituten mit mehr als 10 Prozent Neukreditvergabe mit einer LTV > 100 Prozent wird die Bafin zusammen mit der Deutschen Bundesbank im kommenden Jahr vertiefte Abklärungen durchführen."
+  }
+ ]
+}

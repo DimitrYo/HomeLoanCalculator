@@ -1,0 +1,163 @@
+{
+ "code": "FR",
+ "name": "France",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "none",
+  "summary": {
+   "en": "No legal minimum. Banks often ask for 10 to 20% of the total cost, at least enough to cover the purchase costs.",
+   "de": "Kein gesetzliches Minimum. Banken verlangen oft 10 bis 20 % der Gesamtkosten, zumindest genug für die Kaufnebenkosten.",
+   "uk": "Мінімуму за законом немає. Банки часто просять 10–20 % загальної вартості, щонайменше стільки, щоб покрити витрати на купівлю."
+  },
+  "source": "https://www.lafinancepourtous.com/pratique/credit/credit-immobilier/pret-immo-l-essentiel-a-savoir/",
+  "source_name": "La finance pour tous (IEFP)",
+  "official": false,
+  "quote": "Pour consentir ce prêt, la banque pourra vous demander un apport personnel correspondant à 10 % voire 20 % du montant total de l’opération à financer."
+ },
+ "max_term": {
+  "status": "regulator",
+  "years": 25,
+  "summary": {
+   "en": "At most 25 years, or 27 if you move in later or renovate for at least 10% of the cost. Banks may exceed limits for 20% of new loans.",
+   "de": "Höchstens 25 Jahre, 27 bei späterem Einzug oder Umbau ab 10 % der Kosten. Banken dürfen bei 20 % der neuen Kredite abweichen.",
+   "uk": "Щонайбільше 25 років або 27, якщо заселяєтеся пізніше чи робите ремонт від 10 % вартості. Для 20 % нових кредитів банк може відступити від меж."
+  },
+  "source": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE18161.pdf",
+  "source_name": "French Ministry of the Economy, answer to the National Assembly (1 December 2026)",
+  "official": true,
+  "quote": "elle encadre les conditions d'octroi des nouveaux crédits en fixant un taux d'effort maximal des emprunteurs à 35 % et la maturité maximale du crédit à 25 ans."
+ },
+ "max_payment_share": {
+  "status": "regulator",
+  "percent": 35,
+  "of": "net",
+  "summary": {
+   "en": "All loan payments with insurance: at most 35% of income before income tax, after social contributions. Banks may exceed it for 20% of loans.",
+   "de": "Alle Kreditraten samt Versicherung: höchstens 35 % des Einkommens vor Steuer, nach Sozialabgaben. Ausnahmen für 20 % der Kredite.",
+   "uk": "Усі платежі за кредитами зі страхуванням — до 35 % доходу до податку, після соцвнесків. Для 20 % кредитів можливий виняток."
+  },
+  "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16123",
+  "source_name": "Service Public (French government)",
+  "official": true,
+  "quote": "Elle doit vérifier que votre taux d'endettement (part de l'ensemble de vos mensualités de crédits et assurances de crédit dans votre revenu mensuel) n'est pas supérieur à 35 %."
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "No limit on total debt compared with income; the binding limits are the 35% payment share and the term.",
+   "de": "Keine Grenze für die Gesamtschuld im Verhältnis zum Einkommen; verbindlich sind die 35-%-Grenze für die Raten und die Höchstlaufzeit.",
+   "uk": "Обмеження загального боргу відносно доходу немає; обов’язкові лише частка платежу 35 % і строк кредиту."
+  },
+  "source": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification231218_BBMs_FR~f242c0c240.en.pdf",
+  "source_name": "European Systemic Risk Board (notification by the French HCSF)",
+  "official": true,
+  "quote": "☐ Debt-to-income (DTI)"
+ },
+ "purchase_tax": {
+  "status": "law",
+  "place": {
+   "en": "Paris",
+   "de": "Paris",
+   "uk": "Париж"
+  },
+  "brackets": [
+   {
+    "up_to": null,
+    "percent": 6.32
+   }
+  ],
+  "first_buyer_brackets": [
+   {
+    "up_to": null,
+    "percent": 5.81
+   }
+  ],
+  "summary": {
+   "en": "Paris: about 6.32% of the price (5% department, 1.2% city, collection fee); 5.81% if you owned no main home in the last 2 years.",
+   "de": "Paris: rund 6,32 % des Preises (5 % Département, 1,2 % Gemeinde, Erhebungskosten); 5,81 %, wenn Sie in den letzten 2 Jahren keinen eigenen Hauptwohnsitz besaßen.",
+   "uk": "Париж: близько 6,32 % ціни (5 % департамент, 1,2 % місто, збір); 5,81 %, якщо останні 2 роки ви не мали власного основного житла."
+  },
+  "source": "https://web.archive.org/web/20261204062907/https://www.impots.gouv.fr/sites/default/files/media/1_metier/3_partenaire/notaires/dmto/dmto_2026-06.pdf",
+  "source_name": "French tax authority (DGFiP), rates by department from 1 June 2026, archived copy",
+  "official": true,
+  "quote": "75 Paris 5,00 % 4,50 %"
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "summary": {
+   "en": "Notary fee on a falling scale from 3.87% to 0.799% plus 20% VAT (about €2,394 on €200,000), plus land registry fee and expenses.",
+   "de": "Notargebühr gestaffelt von 3,87 % bis 0,799 % plus 20 % MwSt. (rund 2.394 € bei 200.000 €), dazu Grundbuchabgabe und Auslagen.",
+   "uk": "Плата нотаріусу за шкалою від 3,87 % до 0,799 % плюс 20 % ПДВ (близько 2394 € з 200 000 €), а також реєстраційний збір і витрати."
+  },
+  "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17701",
+  "source_name": "Service Public (French government)",
+  "official": true,
+  "quote": "Si vous achetez un appartement d'un montant de 200 000 €, les émoluments du notaire s'élèvent à 1995,25 € HT."
+ },
+ "loan_tax": {
+  "status": "law",
+  "percent": 0,
+  "summary": {
+   "en": "No tax when the loan is secured by the lender's special legal mortgage, usable for existing homes. Other mortgages are taxed.",
+   "de": "Keine Steuer bei der besonderen gesetzlichen Hypothek des Kreditgebers, möglich für Bestandsbauten. Andere Hypotheken werden besteuert.",
+   "uk": "Податку немає, якщо позику забезпечено спеціальною законною іпотекою кредитора (для наявного житла). Інші іпотеки оподатковуються."
+  },
+  "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F786",
+  "source_name": "Service Public (French government)",
+  "official": true,
+  "quote": "À la différence des autres hypothèques, l'inscription de l’hypothèque légale spéciale du prêteur de deniers au service de publicité foncière n’est pas soumise à la taxe sur la publicité foncière."
+ },
+ "early_repayment": {
+  "status": "law",
+  "max_percent": 3.0,
+  "summary": {
+   "en": "At most 6 months' interest on the amount repaid and never above 3% of the debt left. Nothing after e.g. a sale due to a job move.",
+   "de": "Höchstens 6 Monatszinsen auf den getilgten Betrag, nie über 3 % der Restschuld. Entfällt z. B. beim Verkauf wegen eines beruflichen Umzugs.",
+   "uk": "Не більше відсотків за 6 місяців на погашену суму й не понад 3 % залишку боргу. Не стягується, напр., у разі продажу через переїзд на нову роботу."
+  },
+  "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1669",
+  "source_name": "Service Public (French government)",
+  "official": true,
+  "quote": "Et 3 % du capital restant dû avant le remboursement anticipé."
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "Usury cap on the full yearly cost (APR) of fixed-rate loans of 20 years or more: 5.40% until 31 December 2026, 5.53% from 1 January 2027.",
+    "de": "Wuchergrenze für den effektiven Jahreszins bei Festzins ab 20 Jahren Laufzeit: 5,40 % bis 31. Dezember 2026, 5,53 % ab 1. Januar 2027.",
+    "uk": "Гранична реальна річна процентна ставка для кредитів із фіксованою ставкою від 20 років: 5,40 % до 31 грудня 2026, 5,53 % з 1 січня 2027 року."
+   },
+   "source": "https://www.jechange.fr/credit/news/taux-usure-1er-janvier-2027-credit-immobilier-5-53-pourcent-25-ans",
+   "source_name": "jechange.fr",
+   "official": false,
+   "quote": "Taux fixe, 20 ans et plus 5,40 % 5,53 % +0,13 point"
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "You must wait 10 calendar days after receiving the loan offer before you can accept it; this period cannot be shortened.",
+    "de": "Nach Erhalt des Kreditangebots müssen Sie 10 Kalendertage warten, bevor Sie annehmen dürfen; die Frist ist nicht verkürzbar.",
+    "uk": "Прийняти кредитну пропозицію можна лише через 10 календарних днів після її отримання; скоротити цей строк не можна."
+   },
+   "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16123",
+   "source_name": "Service Public (French government)",
+   "official": true,
+   "quote": "Il ne peut pas être réduit. Il débute le lendemain du jour où vous recevez l'offre."
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "The higher 5% department rate is temporary: for deeds signed from 1 April 2025 to 31 March 2028, and not for first-time owners.",
+    "de": "Der höhere Départementsatz von 5 % ist befristet: für Verträge vom 1. April 2025 bis 31. März 2028, nicht für Ersterwerber.",
+    "uk": "Підвищена ставка департаменту 5 % тимчасова: для угод з 1 квітня 2025 до 31 березня 2028 року, не для тих, хто купує вперше."
+   },
+   "source": "https://www.collectivites-locales.gouv.fr/gerer-les-finances-publiques-locales/fiscalite-locale/fiscalite-indirecte-locale/droits-de-mutation",
+   "source_name": "French government portal for local authorities (DGCL)",
+   "official": true,
+   "quote": "peuvent relever le taux de la taxe de publicité foncière ou du droit d’enregistrement au-delà de 4,50 % et dans la limite de 5 % pour les actes passés et les conventions conclues entre le 1er avril 2025 et le 31 mars 2028"
+  }
+ ]
+}

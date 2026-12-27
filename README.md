@@ -1,9 +1,11 @@
 # HomeLoanCalculator
 
-An easy home loan calculator that runs on your own computer: see your monthly payment, total
-interest and what paying extra saves.
+**English** · [Deutsch](README.de.md) · [Українська](README.uk.md)
 
-![The calculator page in a browser: loan details, the monthly payment, a table comparing three offers and a balance chart](docs/web.png)
+An easy home loan calculator that runs on your own computer. Choose one of the 27 EU countries or
+Ukraine, and it checks your loan against the rules there and adds up the money you need to buy.
+
+![The calculator page in a browser: country and language, loan details, the monthly payment, the money needed to buy and the rules of the country](docs/web.png)
 
 ## Start in three steps
 
@@ -44,7 +46,7 @@ start again, run the same line again. The Up arrow key brings it back.
 
 ## Using the page
 
-Choose a question, then fill in the fields. The answer changes as you type.
+Choose your country and language at the top. Choose a question, then fill in the fields. The answer changes as you type.
 
 - **Monthly payment.** What a home costs each month.
 - **How much can I borrow?** The loan that fits a payment you can afford.
@@ -52,6 +54,8 @@ Choose a question, then fill in the fields. The answer changes as you type.
 
 You can also:
 
+- **Check the rules.** Enter your income to compare the payment with the limits of your country.
+- **Use єОселя.** Choose Ukraine, then your group. The page fills in the terms of the state programme.
 - **Pay extra.** Enter an extra monthly payment to see the interest and time it saves.
 - **Add taxes and insurance.** Enter yearly amounts to see the total for the first month.
 - **Compare offers.** Press **Keep this offer to compare**, then enter the next one. A table shows them
@@ -59,7 +63,7 @@ You can also:
 - **Add fees.** Enter one-off fees (an amount, a percentage of the loan, or both) and fees per month or
   year. A low rate with high fees can still be the worse offer.
 - **Change the rate later.** For a loan that is fixed for only some years, enter when the rate changes
-  and the new rate. The page shows both payments.
+  and the new rate, up to two times. The page shows every payment.
 - **Keep the schedule.** Download every payment as a CSV file for Excel, or print the page.
 - **Save your numbers.** Bookmark the page. The bookmark works while the calculator is running.
 
@@ -68,6 +72,41 @@ So are the rates `6.5` and `6,5`.
 
 **Your numbers are not sent anywhere.** Only your own computer can open the page. Your browser keeps
 the numbers in the page address, so they can appear in its history, bookmarks and synced tabs.
+
+## Rules of 28 countries
+
+When you choose a country, the page shows:
+
+- **The limits.** The smallest down payment, the longest term, and how much of your income the payments
+  may take. Each one says whether it is a law, a rule of the supervisor, a recommendation or only usual.
+- **The money you need to buy.** Down payment, tax on buying, and charges on the loan. Some costs have no
+  fixed rate, such as a notary's scale of fees. The page names them but cannot add them up.
+- **Other rules.** What repaying early may cost, compulsory insurance and state help.
+
+Every rule links to its source. We checked them on 27 December 2026. Changes already decided start on
+their date, such as the lower limits in Bulgaria from 1 February 2027.
+
+Please keep in mind:
+
+- This is information, not legal advice. Laws change, and a bank may ask for more than the rules do.
+- It assumes that you live in the country and buy an existing home to live in. Where rules differ by
+  region, it uses the capital: Berlin, Brussels, Madrid, Paris, Sofia. You can enter your own tax rate.
+- Rules that depend on your age or the size of your family are described but not calculated, except the
+  age limit of єОселя.
+- Some sources could not be opened automatically, so a few rules come from other sites. The page says
+  "not an official source" there. For Ukraine we read the rules of the operator Ukrfinzhytlo, not
+  decree No. 856 itself.
+
+Found a mistake? The rules are in
+[`src/home_loan_calculator/countries`](src/home_loan_calculator/countries), one file per country, each
+with the sentence it is based on.
+
+### єОселя
+
+All nine groups are there: military, medics, teachers, scientists and veterans (3%, then 6%), displaced
+people, their parents or children and other citizens (7%, then 10%), and the "youth model" from
+20 January 2027 (7%, 10%, then 12%). Up to age 25 the down payment is 10% instead of 20%. The page also
+lists the help from regions and cities.
 
 ## Real examples
 
@@ -208,7 +247,7 @@ The result is an estimate, not financial advice.
 
 - Interest is charged monthly. Lenders that count days or round differently show slightly different
   numbers.
-- The rate stays the same unless you enter one change. After it, equal payments are worked out again
+- The rate stays the same unless you enter a change. After it, equal payments are worked out again
   from what you still owe and the months left. For a rate that nobody knows yet, try a few.
 - Payments are in whole cents, so the last one can differ a little.
 - Property tax and insurance stay the same every year. They count in the monthly total, but not in
@@ -253,7 +292,12 @@ homeloan --principal 320000 --interest 6.5 --payment 2500
 | `--years YEARS` / `--periods MONTHS` | Term, up to 100 years. |
 | `--payment AMOUNT` | Monthly payment, before any extra. |
 | `--extra AMOUNT` | Extra paid towards the loan every month. |
-| `--rate-change-after YEARS`, `--later-rate PERCENT` | One rate change during the loan. Needs the term. `--payment` is then the payment before the change. |
+| `--rate-change-after YEARS`, `--later-rate PERCENT` | A rate change during the loan. Needs the term. `--payment` is then the payment before the change. |
+| `--rate-change-after-2 YEARS`, `--later-rate-2 PERCENT` | A second change; the years count from the start. |
+| `--country CODE` | Check the rules of a country, such as `AT` or `UA`. |
+| `--income AMOUNT`, `--other-loans AMOUNT` | Your income and other loan payments per month, for `--country`. |
+| `--first-home yes` | You have never owned a home, for `--country`. |
+| `--purchase-tax PERCENT` | Tax on buying a home in your region, for `--country`. |
 | `--type annuity\|diff` | Equal payments (default) or falling payments. `diff` needs the loan amount and the term. |
 | `--property-tax AMOUNT`, `--insurance AMOUNT` | Property tax and home insurance per year. |
 | `--mortgage-insurance PERCENT` | Yearly cost as a percentage of the original loan. Needs `--home-price`. |

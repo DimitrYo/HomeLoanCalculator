@@ -8,14 +8,14 @@
 <style>
 :root {
   --plane: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
-  --grid: #e7e7e7; --axis: #c2c2c2; --field: #8a8a8a; --error: #b3261e;
+  --grid: #e7e7e7; --axis: #c2c2c2; --field: #8a8a8a; --error: #b3261e; --warn: #8a5300;
   --plan: #257de0; --regular: #d95a1e;
 }
 @media screen and (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
     --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
-    --grid: #303030; --axis: #474747; --field: #757575; --error: #ff9a92;
+    --grid: #303030; --axis: #474747; --field: #757575; --error: #ff9a92; --warn: #f0b456;
     --plan: #338ced; --regular: #e76624;
   }
 }
@@ -69,6 +69,21 @@ dl div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 
 dt { color: var(--ink-2); }
 dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 #saving { margin-top: 16px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.picks { display: flex; gap: 12px; }
+.picks .field { width: 200px; }
+.picks .field p { display: none; }
+@media (max-width: 480px) { .picks { width: 100%; } .picks .field { flex: 1; min-width: 0; } }
+.outside { color: var(--warn); }
+.mark { display: inline-block; width: 1.4em; font-weight: 700; color: var(--plan); }
+.mark.outside { color: var(--warn); }
+#rules li .status { color: var(--ink); }
+#rules ul { margin: 0; padding: 0; list-style: none; }
+#rules li { padding: 8px 0; border-bottom: 1px solid var(--grid); overflow-wrap: anywhere; }
+#rules > p { margin-top: 8px; }
+/* A country with only advice has an empty list. */
+#rules ul:empty { display: none; }
+.total dt, .total dd { color: var(--ink); font-weight: 600; }
 button { min-height: 40px; padding: 8px 14px; font: inherit; color: inherit; cursor: pointer;
   background: var(--surface); border: 1px solid var(--field); border-radius: 6px; }
 button[aria-disabled] { color: var(--ink-2); border-color: var(--grid); cursor: default; }
@@ -107,19 +122,34 @@ footer { margin-top: 32px; }
   #inputs { margin-bottom: 12px; }
   .key { print-color-adjust: exact; }
   #schedule-title { break-before: page; }
-  #chart, tr { break-inside: avoid; }
+  #chart, tr, #rules li { break-inside: avoid; }
+  h2, .legend { break-after: avoid; }
 }
 </style>
 </head>
 <body>
 <main>
-<h1>Home loan calculator</h1>
-<p class="small screen">Runs on this computer. Your numbers are not sent anywhere.</p>
+<header>
+  <div>
+    <h1>Home loan calculator</h1>
+    <p class="small screen">Runs on this computer. Your numbers are not sent anywhere.</p>
+  </div>
+  <div class="picks screen">
+    <div class="field"><label><span>Country</span>
+      <select name="country" form="form"><option value="">Other country, no rules</option></select></label></div>
+    <div class="field"><label><span>Language</span>
+      <select id="language" autocomplete="off">
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+        <option value="uk">Українська</option>
+      </select></label></div>
+  </div>
+</header>
 <p class="small examples">Try a real example:
   <a class="tall" href="?home-price=180000&amp;down-payment=18000&amp;interest=3.875&amp;years=30&amp;property-tax=1263.60&amp;insurance=1209.96&amp;mortgage-insurance=0.6074">US sample loan (CFPB)</a>
   <a class="tall" href="?home-price=409400&amp;down-payment=20%25&amp;interest=7.2&amp;years=30">Median US home, November 2026</a>
-  <a class="tall" href="?home-price=250000&amp;down-payment=20%25&amp;interest=3.37&amp;years=22.67">Average French loan, October 2026</a>
-  <a class="tall" href="?home-price=2294775&amp;down-payment=20%25&amp;interest=3&amp;years=20&amp;type=diff&amp;rate-change-after=10&amp;later-rate=6&amp;insurance=5737&amp;fee=47948&amp;fee-percent=1">Ukrainian єОселя loan, 3% then 6%</a>
+  <a class="tall" href="?home-price=250000&amp;down-payment=20%25&amp;interest=3.37&amp;years=22.67&amp;country=FR">Average French loan, October 2026</a>
+  <a class="tall" href="?home-price=2294775&amp;down-payment=20%25&amp;interest=3&amp;years=20&amp;type=diff&amp;rate-change-after=10&amp;later-rate=6&amp;insurance=5737&amp;fee=47948&amp;fee-percent=1&amp;country=UA&amp;scheme=medics">Ukrainian єОселя loan, 3% then 6%</a>
 </p>
 <div class="columns">
 <form id="form" autocomplete="off">
@@ -134,9 +164,17 @@ footer { margin-top: 32px; }
     <div id="question"></div>
     <div id="hero"></div>
     <p class="small" id="note"></p>
+    <p class="small outside" id="warning"></p>
   </section>
 
   <div id="fields">
+    <div class="field" data-country="UA" data-modes="payment principal"><label><span>State programme єОселя</span>
+      <select name="scheme"><option value="">Not used</option></select></label></div>
+    <div class="field" data-scheme="yes" data-modes="payment principal"><label><span>Age of the borrower</span>
+      <select name="scheme-age">
+        <option value="">26 or older: 20% down</option>
+        <option value="young">25 or younger: 10% down</option>
+      </select></label></div>
     <div class="field" data-modes="payment term"><label><span>Home price</span>
       <input name="home-price" inputmode="decimal" value="409400" required></label></div>
     <div class="field" data-modes="payment term"><label><span>Down payment (amount or %)</span>
@@ -154,12 +192,30 @@ footer { margin-top: 32px; }
         <option value="annuity">Equal payments</option>
         <option value="diff">Falling payments</option>
       </select></label></div>
-    <details data-modes="payment principal">
+    <details data-country="any" open>
+      <summary>About you</summary>
+      <div class="field" data-country="income"><label><span>Your net income per month</span>
+        <input name="income" inputmode="decimal"></label></div>
+      <div class="field" data-country="income"><label><span>Payments for other loans per month</span>
+        <input name="other-loans" inputmode="decimal"></label></div>
+      <div class="field"><label><span>Have you ever owned a home?</span>
+        <select name="first-home">
+          <option value="no">Yes</option>
+          <option value="yes">No, this is my first</option>
+        </select></label></div>
+      <div class="field" data-modes="payment term"><label><span>Tax on buying a home, if you know it (% of the price)</span>
+        <input name="purchase-tax" inputmode="decimal"></label></div>
+    </details>
+    <details id="rate-changes" data-modes="payment principal">
       <summary>Rate changes later</summary>
       <div class="field"><label><span>Rate changes after (years)</span>
         <input name="rate-change-after" inputmode="decimal"></label></div>
       <div class="field"><label><span>New interest rate (% per year)</span>
         <input name="later-rate" inputmode="decimal"></label></div>
+      <div class="field"><label><span>Second change after (years from the start)</span>
+        <input name="rate-change-after-2" inputmode="decimal"></label></div>
+      <div class="field"><label><span>Interest rate after the second change</span>
+        <input name="later-rate-2" inputmode="decimal"></label></div>
     </details>
     <details>
       <summary>Fees</summary>
@@ -190,6 +246,7 @@ footer { margin-top: 32px; }
   <p class="small" id="inputs"></p>
   <dl id="rows"></dl>
   <p id="saving"></p>
+  <section id="rules"></section>
   <button type="button" id="keep"></button>
 
   <section id="compare" aria-labelledby="compare-title" hidden>
@@ -222,26 +279,67 @@ footer { margin-top: 32px; }
 <p id="spoken" role="status"></p>
 </main>
 
+<script type="application/json" id="data">{{data}}</script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
+const {translations, countries, eoselia} = JSON.parse($("data").textContent);
+const address = new URLSearchParams(location.search);
+
+// The language: chosen before, or the browser's.
+const LOCALES = {en: "en-US", de: "de-DE", uk: "uk-UA"};
+const remembered = () => { try { return localStorage.getItem("lang"); } catch { return null; } };
+const lang = [address.get("lang"), remembered(), ...navigator.languages.map(name => name.slice(0, 2))]
+  .find(name => Object.hasOwn(LOCALES, name)) ?? "en";
+const locale = LOCALES[lang];
+// The English text is the key. {names} in it are replaced by values.
+const t = (text, values = {}) => (translations[lang]?.[text] ?? text)
+  .replace(/\{(\w+)\}/g, (match, name) => values[name] ?? match);
+document.documentElement.lang = lang;
+document.title = t(document.title);
+{
+  const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT,
+    node => node.parentElement.closest("script") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT);
+  while (texts.nextNode()) {
+    const text = texts.currentNode.data.trim();
+    if (text) texts.currentNode.data = texts.currentNode.data.replace(text, () => t(text));
+  }
+  for (const node of document.querySelectorAll("[aria-label]"))
+    node.setAttribute("aria-label", t(node.getAttribute("aria-label")));
+}
+
 const form = $("form");
 const inputs = [...form.elements].filter(el => el.name && el.name !== "mode");
+const field = Object.fromEntries(inputs.map(input => [input.name, input]));
 const TITLE = document.title;
 const QUESTIONS = {payment: "Monthly payment", principal: "You can borrow", term: "Paid off in"};
 const format = (value, decimals) =>
-  value.toLocaleString("en-US", {minimumFractionDigits: decimals, maximumFractionDigits: decimals});
+  value.toLocaleString(locale, {minimumFractionDigits: decimals, maximumFractionDigits: decimals});
 const money = value => format(value, 2);
 const amount = value => format(value, value % 1 ? 2 : 0);
+const percent = value => value.toLocaleString(locale, {maximumFractionDigits: 6}) + (lang === "en" ? "%" : "\u00a0%");
+const inCurrency = (value, currency) =>
+  currency ? value.toLocaleString(locale, {style: "currency", currency}) : money(value);
 const sentence = text => text && text[0].toUpperCase() + text.slice(1);
-const duration = months => [[Math.floor(months / 12), "year"], [months % 12, "month"]]
-  .filter(([count]) => count).map(([count, unit]) => `${count} ${unit}${count === 1 ? "" : "s"}`).join(" ");
+const UNITS = {
+  en: {year: {one: "year", other: "years"}, month: {one: "month", other: "months"}},
+  de: {year: {one: "Jahr", other: "Jahre"}, month: {one: "Monat", other: "Monate"}},
+  uk: {year: {one: "рік", few: "роки", many: "років"}, month: {one: "місяць", few: "місяці", many: "місяців"}},
+}[lang];
+const plural = new Intl.PluralRules(locale);
+// German needs another ending in "nach 5 Jahren".
+const duration = (months, after = false) => [[Math.floor(months / 12), "year"], [months % 12, "month"]]
+  .filter(([count]) => count)
+  .map(([count, unit]) => `${count} ${UNITS[unit][plural.select(count)]}${after && lang === "de" && count > 1 ? "n" : ""}`)
+  .join(" ");
+const countryName = new Intl.DisplayNames([lang], {type: "region"});
 const labelOf = input => input.labels[0].querySelector("span").textContent;
 const noteOf = input => $(`${input.name}-note`);
-const shownInputs = () => inputs.filter(input => !input.closest("[data-modes][hidden]"));
+const shownInputs = () => inputs.filter(input => !input.closest("[hidden]"));
+const scheme = () => field.country.value === "UA" && eoselia.groups.find(group => group.id === field.scheme.value);
 let latest = 0, timer, speech, current, offer;
 let offers = [];
-try { offers = JSON.parse(sessionStorage.getItem("offers")) ?? []; } catch { /* Not remembered. */ }
+try { offers = JSON.parse(sessionStorage.getItem("offers-2")) ?? []; } catch { /* Not remembered. */ }
 
 function el(tag, text, parent) {
   const node = document.createElement(tag);
@@ -258,6 +356,15 @@ function svg(tag, attributes, parent, text = "") {
   return node;
 }
 
+function pairs(list, rows) {
+  list.replaceChildren(...rows.filter(Boolean).map(([label, value]) => {
+    const row = document.createElement("div");
+    el("dt", label, row);
+    el("dd", value, row);
+    return row;
+  }));
+}
+
 // Screen readers hear one message after a pause, not one for every key.
 function announce(text) {
   speech = setTimeout(() => { $("spoken").textContent = text; }, 1000);
@@ -265,31 +372,38 @@ function announce(text) {
 
 // From the first edit the old result no longer counts, and a late reply to it is ignored.
 function clear() {
-  const mode = form.elements.mode.value;
+  const mode = form.elements.mode.value, country = field.country.value;
   latest++;
   clearTimeout(timer);
   clearTimeout(speech);
   current = offer = undefined;
-  for (const node of form.querySelectorAll("[data-modes]"))
-    node.hidden = !node.dataset.modes.split(" ").includes(mode);
+  for (const node of form.querySelectorAll("[data-modes], [data-country], [data-scheme]")) {
+    const {modes, country: wanted, scheme: withScheme} = node.dataset;
+    node.hidden = modes && !modes.split(" ").includes(mode) ||
+      wanted && (wanted === "any" ? !country : wanted === "income" ? !countries[country]?.income : country !== wanted) || withScheme && !scheme() || false;
+  }
+  if (countries[country]?.income) labelSpan("income").textContent =
+    t(countries[country].income === "gross" ? "Your gross income per month" : "Your net income per month");
   for (const input of inputs) {
     input.removeAttribute("aria-invalid");
     noteOf(input).textContent = "";
   }
   document.title = TITLE;
-  $("question").textContent = QUESTIONS[mode];
+  $("question").textContent = t(QUESTIONS[mode]);
   $("hero").textContent = "–";
-  $("note").textContent = $("spoken").textContent = "";
+  $("note").textContent = $("warning").textContent = $("spoken").textContent = "";
   $("answer").classList.remove("failed");
   $("loan").classList.add("old");
   $("csv").removeAttribute("href");
 }
 
+const labelSpan = name => field[name].labels[0].querySelector("span");
+
 function fail(message, input) {
   const reason = `${sentence(message)}.`;
-  for (const id of ["inputs", "rows", "saving", "chart", "schedule"]) $(id).replaceChildren();
+  for (const id of ["inputs", "rows", "saving", "rules", "chart", "schedule"]) $(id).replaceChildren();
   $("answer").classList.add("failed");
-  $("note").textContent = input ? `Check “${labelOf(input)}”.` : reason;
+  $("note").textContent = input ? t("Check “{field}”.", {field: labelOf(input)}) : reason;
   if (input) {
     el("span", ` ${reason}`, $("note")).className = "paper";
     input.setAttribute("aria-invalid", "true");
@@ -300,6 +414,9 @@ function fail(message, input) {
   announce(input ? `${labelOf(input)}: ${reason}` : reason);
 }
 
+// Offers in another language are still the same offers.
+const addressOf = mode => `?mode=${mode}&${new URLSearchParams(inputs.map(i => [i.name, i.value.trim()]))}`;
+
 async function update() {
   clear();
   const request = latest;
@@ -307,10 +424,10 @@ async function update() {
   const query = new URLSearchParams(shown.filter(i => i.value.trim()).map(i => [i.name, i.value.trim()]));
   const mode = form.elements.mode.value;
   // The address keeps every field, also the ones this question does not use.
-  history.replaceState(null, "", `?mode=${mode}&${new URLSearchParams(inputs.map(i => [i.name, i.value.trim()]))}`);
+  history.replaceState(null, "", `${addressOf(mode)}&lang=${lang}`);
 
   const missing = shown.find(input => input.required && !input.value.trim());
-  if (missing) return fail("enter a number", missing);
+  if (missing) return fail(t("enter a number"), missing);
 
   let response, result;
   try {
@@ -318,91 +435,112 @@ async function update() {
     result = await response.json();
   } catch {
     if (request === latest)
-      fail("The calculator is not running. Start HomeLoanCalculator again the way you did before, " +
-        "then reload this page. If its window shows another address, open that one");
+      fail(t("The calculator is not running. Start HomeLoanCalculator again the way you did before, " +
+        "then reload this page. If its window shows another address, open that one"));
     return;
   }
   if (request !== latest) return;
   if (!response.ok) {
-    const {error, field} = result;
-    return fail(error, shown.find(input => input.name === field));
+    const {error, template, values, field: name} = result;
+    const texts = Object.entries(values ?? {}).map(([key, value]) => [key, typeof value === "number" ? money(value) : value]);
+    return fail(template ? t(template, Object.fromEntries(texts)) : error, shown.find(input => input.name === name));
   }
   show(result, mode);
   $("csv").href = `/schedule.csv?${query}`;
 }
 
 function show(result, mode) {
+  const currency = result.country?.currency;
   const first = result.schedule[0], loanPart = first.payment - first.extra;
   const parts = [["loan", loanPart], ["extra", first.extra], ["taxes and insurance", result.monthly_home_costs],
     ["fees", result.monthly_fees]]
-    .filter(([, value]) => value).map(([name, value]) => `${name} ${money(value)}`);
+    .filter(([, value]) => value).map(([name, value]) => `${t(name)} ${money(value)}`);
   const split = parts.length > 1 ? parts.join(" + ") : "";
   const falling = result.type === "diff";
 
-  if (mode === "payment" && falling) $("question").textContent = "First month’s payment";
+  if (mode === "payment" && falling) $("question").textContent = t("First month’s payment");
   $("hero").textContent = {
-    payment: money(result.first_month_total),
-    principal: money(result.principal),
+    payment: inCurrency(result.first_month_total, currency),
+    principal: inCurrency(result.principal, currency),
     term: duration(result.repaid_in_months),
   }[mode];
-  const later = result.schedule[result.rate_change_after_months];
+  // Changes that come before the loan is repaid.
+  const changes = (result.rate_changes ?? []).map(change => ({...change, row: result.schedule[change.after_months]}));
+  const later = changes.filter(change => change.row);
   $("note").textContent = [
     mode === "payment" ? sentence(split)
-      : `First month in total: ${money(result.first_month_total)}${split && ` (${split})`}`,
-    later && `After ${duration(result.rate_change_after_months)}, the loan payment becomes ${money(later.payment - later.extra)}`,
+      : t("First month in total: {amount}", {amount: money(result.first_month_total)}) + (split && ` (${split})`),
+    ...later.map(({after_months, row}) => t("After {time}, the loan payment becomes {amount}",
+      {time: duration(after_months, true), amount: money(row.payment - row.extra)})),
   ].filter(Boolean).join(". ");
+  const problems = drawRules(result);
+  if (problems.length) {
+    $("warning").textContent = `${t("A bank may refuse this loan.")} `;
+    el("a", t("Outside the rules: {list}", {list: problems.join(", ")}), $("warning")).href = "#rules-title";
+  }
+  if (mode === "term" && field["later-rate"].value.trim())
+    $("warning").prepend(`${t("The later rate change is not counted here.")} `);
   document.title = `${$("hero").textContent} – ${TITLE}`;
-  announce(`${$("question").textContent}: ${$("hero").textContent}. ${$("note").textContent}`);
+  announce(`${$("question").textContent}: ${$("hero").textContent}. ${$("note").textContent} ${$("warning").textContent}`);
 
-  const lastDiffers = Math.abs(result.last_payment / (later ?? first).payment - 1) > .01;
-  $("rows").replaceChildren(...[
-    mode !== "principal" && ["Loan amount", money(result.principal)],
+  const lastDiffers = Math.abs(result.last_payment / (later.at(-1)?.row ?? first).payment - 1) > .01;
+  pairs($("rows"), [
+    mode !== "principal" && [t("Loan amount"), money(result.principal)],
     mode !== "term" && result.repaid_in_months !== result.term_months &&
-      ["Paid off in", duration(result.repaid_in_months)],
-    (falling || lastDiffers) && ["Last payment", money(result.last_payment)],
-    ["Total interest", money(result.total_interest)],
-    ["Total paid on the loan", money(result.total_paid)],
-    result.one_off_fees > 0 && ["One-off fees, paid at the start", money(result.one_off_fees)],
-    result.regular_fees > 0 && ["Regular fees in total", money(result.regular_fees)],
-    result.total_fees > 0 && ["Total cost with fees", money(result.total_cost)],
+      [t("Paid off in"), duration(result.repaid_in_months)],
+    (falling || lastDiffers) && [t("Last payment"), money(result.last_payment)],
+    [t("Total interest"), money(result.total_interest)],
+    [t("Total paid on the loan"), money(result.total_paid)],
+    result.one_off_fees > 0 && [t("One-off fees, paid at the start"), money(result.one_off_fees)],
+    result.regular_fees > 0 && [t("Regular fees in total"), money(result.regular_fees)],
+    result.total_fees > 0 && [t("Total cost with fees"), money(result.total_cost)],
     result.mortgage_insurance_months > 0 &&
-      ["Mortgage insurance ends after", duration(result.mortgage_insurance_months)],
-  ].filter(Boolean).map(([label, value]) => {
-    const row = document.createElement("div");
-    el("dt", label, row);
-    el("dd", value, row);
-    return row;
-  }));
+      [t("Mortgage insurance ends after"), duration(result.mortgage_insurance_months, true)],
+  ]);
 
-  const saved = [result.interest_saved && `${format(result.interest_saved, result.interest_saved < 1 ? 2 : 0)} in interest`,
-    duration(result.months_saved)].filter(Boolean).join(" and ");
-  $("saving").textContent = saved && `Paying ${amount(result.extra_payment)} extra a month saves ${saved}.`;
+  const extra = amount(result.extra_payment), time = duration(result.months_saved);
+  const interest = result.interest_saved && format(result.interest_saved, result.interest_saved < 1 ? 2 : 0);
+  $("saving").textContent =
+    interest && time ? t("Paying {extra} extra a month saves {interest} in interest and {time}.", {extra, interest, time})
+    : interest ? t("Paying {extra} extra a month saves {interest} in interest.", {extra, interest})
+    : time ? t("Paying {extra} extra a month saves {time}.", {extra, time}) : "";
 
   // How each number was read, unless that is exactly what was typed.
+  const aMonth = value => t("{amount} a month", {amount: money(value)});
+  const changeAfter = index => () => changes[index].after_months % 12 && duration(changes[index].after_months);
+  const changeRate = index => () => percent(changes[index].interest_percent) +
+    (changes[index].row ? "" : `, ${t("but the loan is paid off before")}`);
   const readings = {
     "home-price": () => amount(result.home_price),
-    "down-payment": text => `${amount(result.down_payment)} (${result.down_payment_percent}%)` +
-      (result.down_payment > 0 && result.down_payment < 100 && !text.endsWith("%") ? `. For a percentage, type ${text}%` : ""),
+    "down-payment": text => `${amount(result.down_payment)} (${percent(result.down_payment_percent)})` +
+      (result.down_payment > 0 && result.down_payment < 100 && !text.endsWith("%")
+        ? `. ${t("For a percentage, type {text}", {text: `${text}%`})}` : ""),
     "payment": () => result.schedule.length > 1 && amount(loanPart),
-    "interest": () => `${result.annual_interest_percent}%`,
+    "interest": () => percent(result.annual_interest_percent),
     "years": () => result.term_months % 12 && duration(result.term_months),
     "extra": () => amount(result.extra_payment),
-    "rate-change-after": () => result.rate_change_after_months % 12 && duration(result.rate_change_after_months),
-    "later-rate": () => `${result.later_interest_percent}%` + (later ? "" : ", but the loan is paid off before"),
-    "property-tax": () => `${money(result.monthly_property_tax)} a month`,
-    "insurance": () => `${money(result.monthly_insurance)} a month`,
-    "mortgage-insurance": () => `${money(result.monthly_mortgage_insurance)} a month` +
-      (result.mortgage_insurance_months || result.down_payment_percent < 20 ? "" : ", because you owe 80% of the price or less"),
+    "rate-change-after": changeAfter(0),
+    "later-rate": changeRate(0),
+    "rate-change-after-2": changeAfter(1),
+    "later-rate-2": changeRate(1),
+    "property-tax": () => aMonth(result.monthly_property_tax),
+    "insurance": () => aMonth(result.monthly_insurance),
+    "mortgage-insurance": () => aMonth(result.monthly_mortgage_insurance) +
+      (result.mortgage_insurance_months || result.down_payment_percent < 20 ? ""
+        : `, ${t("because you owe 80% of the price or less")}`),
   };
   if (result.total_fees) Object.assign(readings, {
     "fee": () => amount(result.fixed_fee),
     "fee-percent": () => money(result.percent_fee),
-    "fee-yearly": () => `paid ${result.fee_years} time${result.fee_years === 1 ? "" : "s"}`,
+    "fee-yearly": () => t("payments: {count}", {count: result.fee_years}),
   });
+  const plain = text => text.replace(/\s/g, "");
+  if (switchedOff) noteOf(field.scheme).textContent = t("Switched off, because you changed the interest rate.");
   const typed = shownInputs().filter(input => input.value.trim());
   for (const input of typed) {
     const text = input.value.trim(), reading = readings[input.name]?.(text);
-    if (reading && reading !== text && reading !== `${text}%`) noteOf(input).textContent = `= ${reading}`;
+    if (reading && plain(reading) !== plain(text) && plain(reading) !== `${plain(text)}%`)
+      noteOf(input).textContent = `= ${reading}`;
   }
   $("inputs").textContent = typed.map(input =>
     `${labelOf(input)}: ${input.selectedOptions?.[0].text ?? input.value.trim()}`).join("; ");
@@ -414,9 +552,10 @@ function show(result, mode) {
     regular: regular && [result.principal, ...regular],
   };
   offer = {
-    address: location.search,
+    address: addressOf(mode),
+    currency,
     loan: result.principal,
-    rate: `${result.annual_interest_percent}%${later ? ` then ${result.later_interest_percent}%` : ""}`,
+    rates: [result.annual_interest_percent, ...later.map(change => change.interest_percent)],
     months: result.repaid_in_months,
     first: result.first_month_total,
     interest: result.total_interest,
@@ -430,39 +569,207 @@ function show(result, mode) {
   drawSchedule();
 }
 
+const RULES = {
+  min_down_payment: "Down payment", max_term: "Term", max_payment_share: "Payments compared with income",
+  max_debt_to_income: "Loan compared with income", purchase_tax: "Tax on buying a home",
+  other_purchase_costs: "Other costs of buying", loan_tax: "Tax on the loan", early_repayment: "Repaying early",
+};
+const STATUS = {
+  law: "Law", regulator: "Binding rule of the supervisor", recommendation: "Official recommendation",
+  practice: "Usual practice", none: "No limit", unknown: "Not confirmed",
+};
+
+function ruleItem(list, {id, summary, source, source_name: name, status, official}, title, verdict, ok) {
+  const item = el("li", "", list);
+  if (title) {
+    const head = el("div", "", item);
+    if (ok !== null) {
+      const mark = el("span", ok ? "✓" : "!", head);
+      mark.className = ok ? "mark" : "mark outside";
+      mark.setAttribute("role", "img");
+      mark.setAttribute("aria-label", t(ok ? "Within the rule" : "Outside the rule"));
+    }
+    el("b", title, head);
+    if (verdict) el("span", `: ${verdict}`, head).className = ok === false ? "outside" : "";
+  }
+  const text = el("p", "", item);
+  text.className = "small";
+  // "No limit" says nothing about a tax.
+  if (status && !(status === "none" && !/^(min|max)_/.test(id))) el("span", `${t(STATUS[status])}. `, text).className = "status";
+  text.append(`${summary[lang]} `);
+  // The names of the sources are in English; their addresses need no translation.
+  const link = el("a", lang === "en" && name || `${t("Source")}: ${new URL(source).hostname.replace("www.", "")}`, text);
+  link.href = source;
+  link.target = "_blank";
+  link.rel = "noreferrer";
+  if (official === false) text.append(` (${t("not an official source")})`);
+}
+
+// Returns the names of the rules that this loan breaks.
+function drawRules(result) {
+  const {country} = result, box = $("rules"), problems = [];
+  box.replaceChildren();
+  if (!country) return problems;
+  const cash = value => inCurrency(value, country.currency);
+  const least = limit => t("at least {limit}", {limit}), most = limit => t("at most {limit}", {limit});
+
+  if (country.cash) {
+    el("h2", t("Money you need to buy, about"), box);
+    const NAMES = {down_payment: "Down payment", purchase_tax: "Tax on buying a home",
+      other_purchase_costs: "Other costs of buying", loan_tax: "Tax on the loan", one_off_fees: "One-off fees"};
+    pairs(el("dl", "", box), [...country.cash.map(item => [t(NAMES[item.id]) +
+      (item.id === "purchase_tax" && country.tax_place ? ` (${country.tax_place[lang]})` : ""), cash(item.amount)]),
+      [t("Total"), cash(country.cash_total)]]);
+    box.lastChild.lastChild.className = "total";
+    el("p", (country.tax_place ? `${t("The tax differs between regions. Enter yours under “About you”.")} ` : "") +
+      t("Costs without a fixed rate, such as the notary in some countries, come on top."), box).className = "small";
+  }
+
+  el("h2", `${t("Home loan rules")}: ${countryName.of(country.code)}`, box).id = "rules-title";
+  if (country.limits.every(rule => rule.limit === undefined))
+    el("p", t("This country sets no fixed limits for home loans. Each bank decides itself."), box);
+  const list = el("ul", "", box);
+  const verdicts = {
+    min_down_payment: ({value, limit, needed}) => value === undefined ? least(percent(limit))
+      : `${percent(value)}, ${least(`${percent(limit)} (${cash(needed)})`)}`,
+    max_term: ({value, limit, depends_on_age}) => `${duration(value)}, ${most(duration(limit * 12))}` +
+      (depends_on_age ? `. ${t("So long only for younger borrowers")}` : ""),
+    max_payment_share: ({value, limit, highest_payment, tested_payment, tested_higher, ok_if_fixed}) => value === undefined
+      ? `${most(percent(limit))}. ${t("Enter your income to check this")}`
+      : `${value === null ? "–" : percent(value)}, ${most(`${percent(limit)} (${cash(highest_payment)})`)}` +
+        (Math.abs(tested_payment - result.schedule[0].payment + result.schedule[0].extra) < .01 ? ""
+          : `. ${t(tested_higher ? "Checked with a higher test payment of {amount}" : "Highest payment: {amount}",
+            {amount: cash(tested_payment)})}`) +
+        (ok_if_fixed ? `. ${t("Within the limit only if the rate is fixed for the whole term")}` : ""),
+    max_debt_to_income: ({value, limit, highest_loan}) => value === undefined
+      ? `${most(t("{count} times yearly income", {count: amount(limit)}))}. ${t("Enter your income to check this")}`
+      : `${t("{count} times yearly income", {count: format(value, 1)})}, ${most(`${amount(limit)} (${cash(highest_loan)})`)}`,
+  };
+  for (const rule of country.limits) {
+    const title = t(RULES[rule.id]);
+    if (rule.ok === false) problems.push(title);
+    if (rule.limit !== undefined) ruleItem(list, rule, title, verdicts[rule.id](rule), rule.ok);
+  }
+  const more = el("details", "", box);
+  el("summary", t("More rules, taxes and help"), more);
+  const others = el("ul", "", more);
+  for (const rule of country.limits)
+    if (rule.limit === undefined) ruleItem(others, rule, t(RULES[rule.id]), "", null);
+  for (const rule of country.other) ruleItem(others, rule);
+  if (scheme() && !field.scheme.closest("[hidden]")) drawScheme(box, result, problems);
+  const checked = new Date(`${country.checked}T12:00`), old = Date.now() - checked > 183 * 864e5;
+  el("p", t("Rules checked on {date}.", {date: checked.toLocaleDateString(locale, {dateStyle: "long"})}) + " " +
+    (old ? `${t("They may be out of date.")} ` : "") +
+    t("Information only, not legal advice. Banks may be stricter."), box).className = "small";
+  return problems;
+}
+
+function drawScheme(box, result, problems) {
+  const group = scheme();
+  el("h2", `${t("State programme єОселя")}: ${group.who[lang]}`, box);
+  const list = el("ul", "", box);
+  const least = leastDown();
+  ruleItem(list, {summary: group.conditions, source: group.source}, t("Down payment"),
+    `${percent(result.down_payment_percent ?? 0)}, ${t("at least {limit}", {limit: percent(least)})}`,
+    result.home_price === undefined ? null : result.down_payment >= result.home_price * least / 100 - .01);
+  const short = result.term_months <= eoselia.max_years * 12;
+  if (result.home_price !== undefined && result.down_payment < result.home_price * least / 100 - .01)
+    problems.push(`єОселя – ${t("Down payment")}`);
+  if (!short) problems.push(`єОселя – ${t("Term")}: ${t("at most {limit}", {limit: duration(eoselia.max_years * 12)})}`);
+  const terms = el("details", "", box);
+  el("summary", t("Conditions of the programme"), terms);
+  const conditions = el("ul", "", terms);
+  for (const fact of eoselia.facts) ruleItem(conditions, fact);
+  const more = el("details", "", box);
+  el("summary", t("Extra help from the state, regions and cities"), more);
+  const help = el("ul", "", more);
+  for (const {region, who, amount: gives, source} of eoselia.top_ups)
+    ruleItem(help, {summary: {[lang]: [gives[lang], sentence(who[lang])].map(text => `${text.replace(/\.$/, "")}.`).join(" ")}, source},
+      region ? region[lang] : t("All of Ukraine"), "", null);
+}
+
+const leastDown = () => field["scheme-age"].value === "young" ? eoselia.young.down_payment : eoselia.down_payment;
+
+// The values of the fields in the chosen programme.
+function schemeTerms() {
+  const [first, second, third] = scheme().rates;
+  return Object.fromEntries(Object.entries({
+    "interest": first.percent,
+    "rate-change-after": second.after_years,
+    "later-rate": second.percent,
+    "rate-change-after-2": third?.after_years ?? "",
+    "later-rate-2": third?.percent ?? "",
+    "years": eoselia.max_years,
+    "down-payment": `${leastDown()}%`,
+    "fee-percent": eoselia.fee_percent,
+  }).map(([name, value]) => [name, String(value)]));
+}
+
+// What the programme filled in, and what was there before.
+let filled = {}, before = {}, switchedOff = false;
+
+// Fill in the terms of the programme, or take them out again where nobody changed them.
+function applyScheme() {
+  switchedOff = false;
+  for (const [name, value] of Object.entries(filled))
+    if (field[name].value === value) field[name].value = before[name] ?? (/^(later|rate|fee)/.test(name) ? "" : value);
+  filled = before = {};
+  if (!scheme()) {
+    field.scheme.value = "";
+    return;
+  }
+  filled = schemeTerms();
+  before = Object.fromEntries(Object.keys(filled).map(name => [name, field[name].value]));
+  for (const [name, value] of Object.entries(filled)) field[name].value = value;
+  $("rate-changes").open = true;
+}
+
+// Prices to start with, in the size of each currency. Not statistics.
+const START_PRICES = {UAH: "2500000", CZK: "6000000", HUF: "60000000", PLN: "600000", RON: "600000", SEK: "3000000",
+  DKK: "3000000", EUR: "300000"};
+function startPrice() {
+  const input = field["home-price"];
+  if ([input.defaultValue, ...Object.values(START_PRICES)].includes(input.value))
+    input.value = START_PRICES[countries[field.country.value]?.currency] ?? input.defaultValue;
+}
+
 // Kept offers and the one on the screen, which is last unless it is already kept.
 function drawOffers() {
   if (!offer) return;
+  const nameOf = item => item.number ? t("Offer {number}", {number: item.number}) : t("This one");
   const kept = offers.find(item => item.address === offer.address);
-  $("keep").textContent = kept ? `Kept as ${kept.name}` : "Keep this offer to compare";
+  $("keep").textContent = kept ? t("Kept as {name}", {name: nameOf(kept)}) : t("Keep this offer to compare");
   $("keep").toggleAttribute("aria-disabled", Boolean(kept));
   $("compare").hidden = !offers.length;
-  const items = kept ? offers : [...offers, {...offer, name: "This one"}];
-  const cost = item => item.interest + (item.fees ?? 0);
+  const items = kept ? offers : [...offers, offer];
+  const cost = item => item.interest + item.fees;
+  const mixed = items.some(item => item.currency !== offer.currency);
+  const price = (item, value) => mixed ? inCurrency(value, item.currency) : money(value);
   const withFees = items.some(item => item.fees);
   const head = document.createElement("thead"), body = document.createElement("tbody");
   const titles = el("tr", "", head);
   for (const title of ["Offer", "Rate", "First month", ...(withFees ? ["Interest + fees"] : []),
-    "Total interest", ...(withFees ? ["Fees"] : []), "Paid off in", "Loan", ""])
-    el("th", title, titles).scope = "col";
+    "Total interest", ...(withFees ? ["Fees"] : []), "Time", "Loan", ""])
+    el("th", title && t(title), titles).scope = "col";
   for (const item of items) {
     const row = el("tr", "", body), name = el("td", "", row);
     if (item.address === offer.address) {
       row.setAttribute("aria-current", "true");
-      name.textContent = item.name;
+      name.textContent = nameOf(item);
     } else {
-      const link = el("a", item.name, name);
+      const link = el("a", nameOf(item), name);
       link.className = "tall";
-      link.href = item.address;
+      link.href = `${item.address}&lang=${lang}`;
     }
-    for (const text of [item.rate, money(item.first), ...(withFees ? [money(cost(item))] : []),
-      money(item.interest), ...(withFees ? [money(item.fees ?? 0)] : []), duration(item.months), amount(item.loan)])
+    for (const text of [item.rates.map(percent).join(` ${t("then")} `), price(item, item.first),
+      ...(withFees ? [price(item, cost(item))] : []), price(item, item.interest), ...(withFees ? [price(item, item.fees)] : []),
+      duration(item.months), amount(item.loan) + (item.currency ? ` ${item.currency}` : "")])
       el("td", text, row);
     const last = el("td", "", row);
-    if (!offers.includes(item)) continue;
+    if (!item.number) continue;
     const remove = el("button", "×", last);
     remove.type = "button";
-    remove.setAttribute("aria-label", `Remove ${item.name}`);
+    remove.setAttribute("aria-label", t("Remove {name}", {name: nameOf(item)}));
     remove.addEventListener("click", () => {
       saveOffers(offers.filter(other => other !== item));
       $("keep").focus();
@@ -472,21 +779,23 @@ function drawOffers() {
 
   const winner = (value, claim) => {
     const [best, next] = [...items].sort((a, b) => value(a) - value(b));
-    return next && items.every(item => item.loan === best.loan) && value(next) - value(best) >= .01 &&
-      `${best.name} ${claim}, by ${money(value(next) - value(best))}.`;
+    return next && items.every(item => item.loan === best.loan && item.currency === best.currency) &&
+      value(next) - value(best) >= .01 &&
+      t(claim, {name: nameOf(best), amount: money(value(next) - value(best))});
   };
   $("offers-note").textContent = [
-    withFees && winner(cost, "costs least overall"),
-    winner(item => item.interest, "has the lowest total interest"),
-    withFees ? "Overall means interest plus the fees you entered." : "Fees are not included.",
-    withFees && items.some(item => item.insured) && "Mortgage insurance is not counted.",
-    "Offers stay here until you close this tab.",
+    mixed && t("The offers are in different currencies, so their amounts cannot be compared."),
+    withFees && winner(cost, "{name} costs least overall, by {amount}."),
+    winner(item => item.interest, "{name} has the lowest total interest, by {amount}."),
+    t(withFees ? "Overall means interest plus the fees you entered." : "Fees are not included."),
+    withFees && items.some(item => item.insured) && t("Mortgage insurance is not counted."),
+    t("Offers stay here until you close this tab."),
   ].filter(Boolean).join(" ");
 }
 
 function saveOffers(changed) {
   offers = changed;
-  try { sessionStorage.setItem("offers", JSON.stringify(offers)); } catch { /* Kept until a reload. */ }
+  try { sessionStorage.setItem("offers-2", JSON.stringify(offers)); } catch { /* Kept until a reload. */ }
   drawOffers();
 }
 
@@ -508,7 +817,7 @@ function drawSchedule(monthly = $("monthly").checked) {
   const head = document.createElement("thead"), body = document.createElement("tbody");
   const titles = el("tr", "", head);
   for (const name of [monthly ? "month" : "year", ...sums, "balance"])
-    el("th", sentence(name), titles).scope = "col";
+    el("th", t(sentence(name)), titles).scope = "col";
   for (const item of items) {
     const row = el("tr", "", body);
     el("td", item.month, row);
@@ -528,13 +837,13 @@ function drawChart() {
   const box = $("chart"), width = box.clientWidth, height = box.clientHeight;
   const months = Math.max(plan.length, regular?.length ?? 0) - 1;
   const top = plan[0], yStep = niceStep(top, 4), yMax = Math.ceil(top / yStep - 1e-9) * yStep;
-  const compact = new Intl.NumberFormat("en-US", {notation: "compact", maximumSignificantDigits: 3});
-  const left = 48, right = width - 12, upper = 10, lower = height - 40;
+  const compact = new Intl.NumberFormat(locale, {notation: "compact", maximumSignificantDigits: 3});
+  const left = lang === "en" ? 48 : 64, right = width - 12, upper = 10, lower = height - 40;
   const x = month => left + (right - left) * month / months;
   const y = value => lower - (lower - upper) * value / yMax;
 
   const root = svg("svg", {viewBox: `0 0 ${width} ${height}`, tabindex: 0, role: "img",
-    "aria-label": "Remaining balance by month. The table of loan payments has the same numbers."});
+    "aria-label": t("Remaining balance by month. The table of loan payments has the same numbers.")});
   for (let value = 0; value <= yMax + yStep / 2; value += yStep) {
     svg("line", {x1: left, x2: right, y1: y(value), y2: y(value),
       stroke: value ? "var(--grid)" : "var(--axis)"}, root);
@@ -544,10 +853,10 @@ function drawChart() {
   const xStep = Math.max(1, niceStep(months / unit, width < 480 ? 4 : 8));
   for (let tick = 0; tick * unit <= months; tick += xStep)
     svg("text", {x: x(tick * unit), y: lower + 18, "text-anchor": "middle"}, root, tick);
-  svg("text", {x: (left + right) / 2, y: height - 4, "text-anchor": "middle"}, root, byYear ? "Years" : "Months");
+  svg("text", {x: (left + right) / 2, y: height - 4, "text-anchor": "middle"}, root, t(byYear ? "Years" : "Months"));
 
-  const series = [[regular, "var(--regular)", "without extra", "key without"],
-    [plan, "var(--plan)", regular ? "with extra" : "remaining", "key"]].filter(([values]) => values);
+  const series = [[regular, "var(--regular)", t("without extra"), "key without"],
+    [plan, "var(--plan)", t(regular ? "with extra" : "remaining"), "key"]].filter(([values]) => values);
   for (const [values, color] of series)
     svg("polyline", {points: values.map((value, month) => `${x(month)},${y(value)}`).join(" "),
       fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round",
@@ -567,7 +876,7 @@ function drawChart() {
     line.setAttribute("x1", x(month));
     line.setAttribute("x2", x(month));
     tip.replaceChildren();
-    el("div", month ? `After ${duration(month)}` : "At the start", tip);
+    el("div", month ? t("After {time}", {time: duration(month, true)}) : t("At the start"), tip);
     series.forEach(([values, , name, key], index) => {
       const value = values[month] ?? 0;
       dots[index].setAttribute("cx", x(month));
@@ -606,8 +915,20 @@ for (const input of inputs) {
   input.setAttribute("aria-describedby", note.id);
 }
 
+const byName = new Intl.Collator(locale);
+for (const [name, code] of Object.keys(countries).map(code => [countryName.of(code), code])
+  .sort(([a], [b]) => byName.compare(a, b))) el("option", name, field.country).value = code;
+for (const {id, who, rates} of eoselia.groups)
+  el("option", `${rates.map(rate => percent(rate.percent)).join(" → ")}: ${who[lang]}`, field.scheme).value = id;
+// Also when the browser comes back to this page.
+addEventListener("pageshow", () => { $("language").value = lang; });
+$("language").addEventListener("change", event => {
+  try { localStorage.setItem("lang", event.target.value); } catch { /* The address has it. */ }
+  location.search = `${addressOf(form.elements.mode.value)}&lang=${event.target.value}`;
+});
+for (const link of document.querySelectorAll(".examples a")) link.search += `&lang=${lang}`;
+
 // The address holds the inputs, so a reload or bookmark brings them back.
-const address = new URLSearchParams(location.search);
 if (address.size) {
   for (const input of inputs)
     if (address.has(input.name)) input.value = address.get(input.name);
@@ -615,27 +936,44 @@ if (address.size) {
   const mode = form.querySelector(`[name=mode][value="${CSS.escape(address.get("mode") ?? "")}"]`);
   if (mode) mode.checked = true;
   for (const section of form.querySelectorAll("details"))
-    section.open = inputs.some(input => section.contains(input) && input.value);
+    section.open = inputs.some(input => section.contains(input) && input.value.trim() && input.tagName === "INPUT") ||
+      section.dataset.country === "any";
 }
+if (scheme()) filled = schemeTerms();
+else field.scheme.value = "";
 update();
 
 const example = form.elements.mode.value === "payment" &&
   [...document.querySelectorAll(".examples a")].find(link => {
     const values = new URLSearchParams(link.search);
-    return shownInputs().every(i => i.value === (values.get(i.name) ?? (i.name === "type" ? "annuity" : "")));
+    return shownInputs().every(i => i.value === (values.get(i.name) ?? i.options?.[0].value ?? ""));
   });
 if (example) example.setAttribute("aria-current", "true");
 
-form.addEventListener("input", () => {
+const edited = ({target}) => {
+  if (target.name === "country") {
+    startPrice();
+    // It belongs to a region of the country chosen before.
+    field["purchase-tax"].value = "";
+  }
+  if (["scheme", "scheme-age", "country"].includes(target.name)) applyScheme();
+  // Other rates are no longer the programme's.
+  else if (/^(interest|rate-change|later-rate)/.test(target.name) && scheme()) {
+    field.scheme.value = "";
+    filled = before = {};
+    switchedOff = true;
+  }
   if (example) example.removeAttribute("aria-current");
   clear();
   timer = setTimeout(update, 250);
-});
+};
+form.addEventListener("input", edited);
+field.country.addEventListener("input", edited);
 $("keep").addEventListener("click", () => {
   if (!offer || offers.some(item => item.address === offer.address)) return;
   const number = Math.max(0, ...offers.map(item => item.number)) + 1;
-  saveOffers([...offers, {...offer, number, name: `Offer ${number}`}]);
-  $("spoken").textContent = `Kept as Offer ${number}. Change the numbers to compare another offer.`;
+  saveOffers([...offers, {...offer, number}]);
+  $("spoken").textContent = `${$("keep").textContent}. ${t("Change the numbers to compare another offer.")}`;
 });
 $("monthly").addEventListener("change", () => drawSchedule());
 addEventListener("beforeprint", () => drawSchedule(false));

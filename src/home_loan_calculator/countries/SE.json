@@ -1,0 +1,153 @@
+{
+ "code": "SE",
+ "name": "Sweden",
+ "currency": "SEK",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "law",
+  "percent": 10,
+  "summary": {
+   "en": "At least 10%: since 1 April 2026 a loan for buying a home may be up to 90% of its market value (85% before).",
+   "de": "Mindestens 10 %: Seit 1. April 2026 darf der Kredit beim Kauf bis zu 90 % des Marktwerts betragen (vorher 85 %).",
+   "uk": "Щонайменше 10 %: з 1 квітня 2026 р. кредит на купівлю житла може сягати 90 % ринкової вартості (раніше 85 %)."
+  },
+  "source": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2026226-om-begransning-av-bostadskrediter_sfs-2026-226/",
+  "source_name": "Swedish Parliament: Act (2026:226) on limiting housing credit",
+  "official": true,
+  "quote": "När en bostadskredit lämnas ska kreditgivaren se till att belåningsgraden blir högst 90 procent."
+ },
+ "max_term": {
+  "status": "practice",
+  "years": 50,
+  "summary": {
+   "en": "No legal limit found; 30–50 years is usual. The yearly repayment rule matters more than the term.",
+   "de": "Keine gesetzliche Grenze gefunden; üblich sind 30–50 Jahre. Wichtiger als die Laufzeit ist die jährliche Pflichttilgung.",
+   "uk": "Законодавчої межі не знайдено; зазвичай 30–50 років. Важливіше за строк — обов’язкове щорічне погашення."
+  },
+  "source": "https://fi.se/contentassets/4dca3bc4031d45ba98441d1a511586b8/pm_nya_bolaneaktorer_2018-07-04_nyrev_20190125.pdf",
+  "source_name": "Swedish Financial Supervisory Authority (Finansinspektionen)",
+  "official": true,
+  "quote": "Praxis i Sverige är 30–50 år."
+ },
+ "max_payment_share": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "No fixed cap: the lender must check thoroughly that you can afford the loan and may lend only if you can.",
+   "de": "Keine feste Grenze: Die Bank muss gründlich prüfen, ob Sie den Kredit tragen können, und darf ihn nur dann vergeben.",
+   "uk": "Фіксованої межі немає: банк мусить ретельно перевірити, чи посильний вам кредит, і може видати його лише в такому разі."
+  },
+  "source": "https://svenskforfattningssamling.se/sites/default/files/sfs/2026-06/SFS2026-1011.pdf",
+  "source_name": "Swedish Code of Statutes: Consumer Credit Act (2026:1011)",
+  "official": true,
+  "quote": "Krediten får beviljas endast om konsumenten har ekonomiska förutsättningar att fullgöra sitt åtagande."
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "gross",
+  "summary": {
+   "en": "No legal cap. The extra 1% yearly repayment for loans above 4.5 times gross income was abolished on 1 April 2026.",
+   "de": "Keine gesetzliche Grenze. Die Zusatztilgung von 1 % bei Krediten über dem 4,5-Fachen des Bruttoeinkommens entfiel am 1. April 2026.",
+   "uk": "Законодавчої межі немає. Додаткове погашення 1 % для кредитів понад 4,5 доходу до податків скасовано 1 квітня 2026 р."
+  },
+  "source": "https://regeringen.se/pressmeddelanden/2026/03/nya-lagandringar-ska-ge-fler-mojlighet-att-aga-sin-bostad/",
+  "source_name": "Government of Sweden",
+  "official": true,
+  "quote": "Den som har ett bolån behöver inte längre amortera upp till 3 procent om lånet är högre än 4,5 gånger bruttoårsinkomsten."
+ },
+ "purchase_tax": {
+  "status": "law",
+  "brackets": [
+   {
+    "up_to": null,
+    "percent": 1.5
+   }
+  ],
+  "amount": 825,
+  "summary": {
+   "en": "Stamp duty 1.5% of the price (or tax value if higher) plus SEK 825 for the title. Not charged on co-op flats (bostadsrätt).",
+   "de": "Stempelsteuer 1,5 % des Preises (oder des höheren Steuerwerts) plus 825 SEK. Nicht bei Genossenschaftswohnungen (bostadsrätt).",
+   "uk": "Гербовий збір 1,5 % ціни (або вищої податкової вартості) плюс 825 крон. Не стосується кооперативних квартир (bostadsrätt)."
+  },
+  "source": "https://www.lantmateriet.se/sv/fastighet-och-mark/kopa-aga-salja-eller-ge-bort/Stampelskatt-och-avgifter/",
+  "source_name": "Swedish mapping and land registration authority (Lantmäteriet)",
+  "official": true,
+  "quote": "För privatpersoner, bostadsrättsföreningar och kommuner är stämpelskatten 1,5 procent."
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "summary": {
+   "en": "No percentage-based cost found: the title registration fee is a flat SEK 825.",
+   "de": "Keine prozentualen Kosten gefunden: Die Eintragung des Eigentums kostet pauschal 825 SEK.",
+   "uk": "Витрат у відсотках не знайдено: реєстрація права власності коштує рівно 825 крон."
+  },
+  "source": "https://www.lantmateriet.se/sv/fastighet-och-mark/kopa-aga-salja-eller-ge-bort/Stampelskatt-och-avgifter/",
+  "source_name": "Swedish mapping and land registration authority (Lantmäteriet)",
+  "official": true,
+  "quote": "du betalar alltid en expeditionsavgift som är 825 kronor"
+ },
+ "loan_tax": {
+  "status": "law",
+  "percent": 2,
+  "amount": 375,
+  "summary": {
+   "en": "New mortgage deeds (pantbrev) cost 2% of the amount plus SEK 375 each; deeds already on the house are reused free. Not for co-op flats.",
+   "de": "Neue Hypothekenbriefe (pantbrev) kosten 2 % des Betrags plus je 375 SEK; vorhandene gelten weiter. Nicht bei Genossenschaftswohnungen.",
+   "uk": "Нові заставні (pantbrev) коштують 2 % суми плюс 375 крон кожна; наявні на будинок використовують безкоштовно. Не для кооперативних квартир."
+  },
+  "source": "https://www.lantmateriet.se/sv/fastighet-och-mark/kopa-aga-salja-eller-ge-bort/Stampelskatt-och-avgifter/",
+  "source_name": "Swedish mapping and land registration authority (Lantmäteriet)",
+  "official": true,
+  "quote": "Stämpelskatten är 2 procent på inteckningsbeloppet och beräknas på hela tusentals kronor, avrundat nedåt. Expeditionsavgiften är 375 kronor per inteckning."
+ },
+ "early_repayment": {
+  "status": "law",
+  "summary": {
+   "en": "Variable rate: free. Fixed rate: no percentage cap; at most the fall in market (swap) rates since you fixed, for the time left.",
+   "de": "Variabler Zins: kostenlos. Fester Zins: keine Prozentgrenze; höchstens der Rückgang der Marktzinsen seit Bindung, für die Restzeit.",
+   "uk": "Змінна ставка: безкоштовно. Фіксована: межі у відсотках немає; щонайбільше — зниження ринкових ставок від фіксації на решту строку."
+  },
+  "source": "https://svenskforfattningssamling.se/sites/default/files/sfs/2026-06/SFS2026-1011.pdf",
+  "source_name": "Swedish Code of Statutes: Consumer Credit Act (2026:1011)",
+  "official": true,
+  "quote": "Ränteskillnadsersättningen får högst uppgå till ett belopp som beräknas utifrån den genomsnittliga marknadsräntan för avtal om byte av räntebetalningar under 20 handelsdagar"
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "Compulsory yearly repayment: 2% of the loan if it exceeds 70% of the home’s value, 1% if it is between 50% and 70%.",
+    "de": "Pflichttilgung pro Jahr: 2 % des Kredits, wenn er über 70 % des Hauswerts liegt, 1 % zwischen 50 % und 70 %.",
+    "uk": "Обов’язкове щорічне погашення: 2 % кредиту, якщо він понад 70 % вартості житла, 1 % — якщо від 50 % до 70 %."
+   },
+   "source": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2026226-om-begransning-av-bostadskrediter_sfs-2026-226/",
+   "source_name": "Swedish Parliament: Act (2026:226) on limiting housing credit",
+   "official": true,
+   "quote": "Om belåningsgraden överstiger 70 procent, ska bostadskrediten årligen amorteras med ett belopp som motsvarar minst 2 procent av det högsta kreditbeloppet."
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "Raising the loan later is allowed only up to 80% of the home’s value, and the home can normally be revalued only every 5 years.",
+    "de": "Eine spätere Aufstockung ist nur bis 80 % des Hauswerts erlaubt; neu bewertet wird normalerweise nur alle 5 Jahre.",
+    "uk": "Збільшити кредит згодом можна лише до 80 % вартості житла, а переоцінювати житло зазвичай — раз на 5 років."
+   },
+   "source": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2026226-om-begransning-av-bostadskrediter_sfs-2026-226/",
+   "source_name": "Swedish Parliament: Act (2026:226) on limiting housing credit",
+   "official": true,
+   "quote": "När en bostadskredit utökas ska kreditgivaren se till att belåningsgraden blir högst 80 procent."
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "Stamp duties apply to real estate (houses, land, leasehold plots). A co-op flat (bostadsrätt) is not real estate, so none is due.",
+    "de": "Stempelsteuer gilt für Immobilien (Häuser, Grund, Erbbaurechte). Eine Genossenschaftswohnung (bostadsrätt) zählt nicht dazu.",
+    "uk": "Гербовий збір стосується нерухомості (будинки, земля, оренда ділянок). Кооперативна квартира (bostadsrätt) до неї не належить."
+   },
+   "source": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1984404-om-stampelskatt-vid_sfs-1984-404/",
+   "source_name": "Swedish Parliament: Stamp Duty Act (1984:404)",
+   "official": true,
+   "quote": "Stämpelskatt skall erläggas till staten enligt denna lag för förvärv av fast egendom och tomträtter samt vid beviljande av inteckningar."
+  }
+ ]
+}

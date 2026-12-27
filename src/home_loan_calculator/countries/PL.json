@@ -1,0 +1,161 @@
+{
+ "code": "PL",
+ "name": "Poland",
+ "currency": "PLN",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "recommendation",
+  "percent": 20,
+  "summary": {
+   "en": "Banks should lend at most 80% of the home's value, or 90% if the part above 80% is insured or secured in another way.",
+   "de": "Banken sollen höchstens 80 % des Immobilienwerts finanzieren, 90 % nur, wenn der Teil über 80 % versichert oder anders gesichert ist.",
+   "uk": "Банки мають фінансувати щонайбільше 80 % вартості житла або 90 %, якщо частину понад 80 % застраховано чи забезпечено інакше."
+  },
+  "source": "https://www.knf.gov.pl/knf/pl/komponenty/img/Rekomendacja_S_nowelizacja_czerwiec_2023_82872.pdf",
+  "source_name": "Polish Financial Supervision Authority (KNF), Recommendation S",
+  "official": true,
+  "quote": "wartość wskaźnika LtV w momencie uruchomienia kredytu nie powinna przekraczać poziomu: a) 80% lub, b) 90% w przypadku, gdy dla części ekspozycji przekraczającej 80% LtV ustanowiono:"
+ },
+ "max_term": {
+  "status": "recommendation",
+  "years": 35,
+  "summary": {
+   "en": "Banks should not lend for more than 35 years and should advise customers to choose 25 years or less.",
+   "de": "Banken sollen keine Kredite über mehr als 35 Jahre vergeben und zu höchstens 25 Jahren raten.",
+   "uk": "Банки не повинні надавати кредит більш ніж на 35 років і мають радити строк до 25 років."
+  },
+  "source": "https://www.knf.gov.pl/knf/pl/komponenty/img/Rekomendacja_S_nowelizacja_czerwiec_2023_82872.pdf",
+  "source_name": "Polish Financial Supervision Authority (KNF), Recommendation S",
+  "official": true,
+  "quote": "bank nie powinien udzielić kredytu, którego okres spłaty przekraczałby 35 lat"
+ },
+ "max_payment_share": {
+  "status": "recommendation",
+  "percent": 40,
+  "of": "net",
+  "summary": {
+   "en": "Not a hard cap: banks must take special care above 40% of net income, or above 50% if you earn more than the regional average.",
+   "de": "Keine feste Grenze: Besondere Vorsicht gilt ab 40 % des Nettoeinkommens, bei Einkommen über dem regionalen Durchschnitt ab 50 %.",
+   "uk": "Це не жорстка межа: банк має бути обережним понад 40 % чистого доходу або понад 50 %, якщо дохід вищий за середній у регіоні."
+  },
+  "source": "https://www.knf.gov.pl/knf/pl/komponenty/img/Rekomendacja_S_nowelizacja_czerwiec_2023_82872.pdf",
+  "source_name": "Polish Financial Supervision Authority (KNF), Recommendation S",
+  "official": true,
+  "quote": "wskaźnik DStI przekracza 40% dla klientów o dochodach nieprzekraczających przeciętnego poziomu wynagrodzeń w danym regionie zamieszkania oraz 50% dla pozostałych klientów",
+  "test": {
+   "max_years": 25
+  }
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "Recommendation S sets no limit on total debt compared with income; it works with the payment share and the loan-to-value ratio.",
+   "de": "Die Empfehlung S nennt keine Grenze für Schulden im Verhältnis zum Einkommen, nur für Ratenanteil und Beleihung.",
+   "uk": "Рекомендація S не встановлює межі боргу відносно доходу, лише для частки платежу та співвідношення кредиту до вартості."
+  },
+  "source": "https://www.knf.gov.pl/knf/pl/komponenty/img/Rekomendacja_S_nowelizacja_czerwiec_2023_82872.pdf",
+  "source_name": "Polish Financial Supervision Authority (KNF), Recommendation S",
+  "official": true,
+  "quote": "maksymalne poziomy wskaźnika DStI, wskaźnika LtV"
+ },
+ "purchase_tax": {
+  "status": "law",
+  "brackets": [
+   {
+    "up_to": null,
+    "percent": 2
+   }
+  ],
+  "first_buyer_brackets": [
+   {
+    "up_to": null,
+    "percent": 0
+   }
+  ],
+  "summary": {
+   "en": "The buyer pays 2% tax (PCC) on an existing home; buyers who have never owned a home pay nothing.",
+   "de": "Käufer einer Bestandsimmobilie zahlen 2 % Steuer (PCC); wer noch nie Wohneigentum hatte, zahlt nichts.",
+   "uk": "Покупець житла на вторинному ринку сплачує 2 % податку (PCC); хто ніколи не мав власного житла, не платить нічого."
+  },
+  "source": "https://eli.gov.pl/api/acts/DU/2026/191/text/U/D20260191Lj.pdf",
+  "source_name": "Polish Act on Tax on Civil Law Transactions (PCC), consolidated text",
+  "official": true,
+  "quote": "prawa do domu jednorodzinnego oraz prawa do lokalu w małym domu mieszkalnym – 2 %, b) innych praw majątkowych – 1 %"
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "summary": {
+   "en": "Notary: at most PLN 1,010 plus 0.4% of the price above 60,000 (up to 1 million), half for a flat, plus 23% VAT; court fee PLN 200.",
+   "de": "Notar: höchstens 1.010 PLN plus 0,4 % des Preises über 60.000 (bis 1 Mio.), für Wohnungen die Hälfte, plus 23 % MwSt.; Gericht 200 PLN.",
+   "uk": "Нотаріус: до 1010 PLN плюс 0,4 % ціни понад 60 000 (до 1 млн), для квартири половина, плюс 23 % ПДВ; судовий збір 200 PLN."
+  },
+  "source": "https://api.sejm.gov.pl/eli/acts/DU/2024/1566/text.pdf",
+  "source_name": "Polish Ministry of Justice, regulation on maximum notary fees",
+  "official": true,
+  "quote": "powyżej 60 000 zł do 1 000 000 zł – 1010 zł + 0,4 % od nadwyżki powyżej 60 000 zł"
+ },
+ "loan_tax": {
+  "status": "law",
+  "amount": 219,
+  "summary": {
+   "en": "Tax on the mortgage: PLN 19 if the secured amount is not fixed, otherwise 0.1% of it; plus a PLN 200 court fee for the entry.",
+   "de": "Steuer auf die Hypothek: 19 PLN bei nicht feststehender Forderung, sonst 0,1 % davon; dazu 200 PLN Gerichtsgebühr für den Eintrag.",
+   "uk": "Податок на іпотеку: 19 PLN, якщо сума вимоги не визначена, інакше 0,1 % від неї; ще 200 PLN судового збору за запис."
+  },
+  "source": "https://eli.gov.pl/api/acts/DU/2026/191/text/U/D20260191Lj.pdf",
+  "source_name": "Polish Act on Tax on Civil Law Transactions (PCC), consolidated text",
+  "official": true,
+  "quote": "na zabezpieczenie wierzytelności o wysokości nieustalonej – 19 zł"
+ },
+ "early_repayment": {
+  "status": "law",
+  "summary": {
+   "en": "Fixed rate: the bank's direct costs, no percentage cap. Variable rate: up to 3% or one year's interest, only in the first 36 months.",
+   "de": "Festzins: nur direkte Kosten der Bank, keine Prozentgrenze. Variabel: bis 3 % oder die Zinsen eines Jahres, nur in den ersten 36 Monaten.",
+   "uk": "Фіксована ставка: лише прямі витрати банку, без межі у %. Змінна: до 3 % або річні відсотки, лише в перші 36 місяців."
+  },
+  "source": "https://isap.sejm.gov.pl/isap.nsf/download.xsp/WDU20170000819/U/D20170819Lj.pdf",
+  "source_name": "Polish Mortgage Credit Act, consolidated text",
+  "official": true,
+  "quote": "ani większa niż 3 % spłacanej kwoty kredytu hipotecznego"
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "The family housing loan can replace the down payment with a state-backed guarantee of up to PLN 100,000; available until the end of 2030.",
+    "de": "Beim Familienkredit kann eine Garantie der Staatsbank BGK bis 100.000 PLN das Eigenkapital ersetzen; möglich bis Ende 2030.",
+    "uk": "Сімейний житловий кредит: гарантія держбанку BGK до 100 000 PLN може замінити перший внесок; діє до кінця 2030 року."
+   },
+   "source": "https://eli.gov.pl/api/acts/DU/2026/1396/text/T/D20261396L.pdf",
+   "source_name": "Polish Act on the Family Housing Loan, consolidated text",
+   "official": true,
+   "quote": "Rodzinny kredyt mieszkaniowy może zostać udzielony do dnia 31 grudnia 2030 r."
+  },
+  {
+   "status": "recommendation",
+   "summary": {
+    "en": "Even for a longer loan, the bank should work out what you can afford as if you repaid it within 25 years.",
+    "de": "Auch bei längerer Laufzeit soll die Bank die Bonität so berechnen, als würde der Kredit in 25 Jahren zurückgezahlt.",
+    "uk": "Навіть за довшого строку банк має оцінювати вашу спроможність так, ніби кредит погашають за 25 років."
+   },
+   "source": "https://www.knf.gov.pl/knf/pl/komponenty/img/Rekomendacja_S_nowelizacja_czerwiec_2023_82872.pdf",
+   "source_name": "Polish Financial Supervision Authority (KNF), Recommendation S",
+   "official": true,
+   "quote": "bank powinien przyjmować w procesie oceny zdolności kredytowej okres spłaty ekspozycji wynoszący maksymalnie 25 lat"
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "You can withdraw from the mortgage contract within 14 days of signing, without giving a reason.",
+    "de": "Sie können den Hypothekenvertrag binnen 14 Tagen nach Abschluss ohne Angabe von Gründen widerrufen.",
+    "uk": "Від договору про іпотечний кредит можна відмовитися протягом 14 днів після підписання без пояснення причин."
+   },
+   "source": "https://isap.sejm.gov.pl/isap.nsf/download.xsp/WDU20170000819/U/D20170819Lj.pdf",
+   "source_name": "Polish Mortgage Credit Act, consolidated text",
+   "official": true,
+   "quote": "Konsument ma prawo, bez podania przyczyny, do odstąpienia od umowy o kredyt hipoteczny w terminie 14 dni od dnia zawarcia tej umowy"
+  }
+ ]
+}

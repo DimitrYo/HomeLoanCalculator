@@ -5,6 +5,8 @@ from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal, localcontext
 from functools import cached_property
 from typing import Literal
 
+from .messages import UserError
+
 CENT = Decimal("0.01")
 ZERO = Decimal("0.00")
 MAX_MONTHS = 1200
@@ -12,17 +14,12 @@ MAX_MONTHS = 1200
 LARGEST_LAST_PAYMENT = Decimal("1.1")
 
 LoanType = Literal["annuity", "diff"]
+# Months already paid when the rate changes, and the yearly rate from then on.
+RateChange = tuple[int, Decimal]
 
 
-class LoanError(ValueError):
-    """The loan cannot exist or can never be repaid with the given numbers.
-
-    `field` names the input to correct, when there is one.
-    """
-
-    def __init__(self, message: str, field: str | None = None) -> None:
-        super().__init__(message)
-        self.field = field
+class LoanError(UserError):
+    """The loan cannot exist or can never be repaid with the given numbers."""
 
 
 def to_cents(amount: Decimal) -> Decimal:
@@ -63,18 +60,18 @@ def _build_schedule(
     *,
     payment: Decimal | None = None,
     extra: Decimal = ZERO,
-    rate_change_after: int | None = None,
-    later_rate: Decimal = ZERO,
+    rate_changes: tuple[RateChange, ...] = (),
 ) -> tuple[Installment, ...]:
     """Equal payments of `payment`, or equal principal parts when it is None."""
+    changes = dict(rate_changes)
     fixed_principal = max(to_cents(principal / months), CENT)
     balance = principal
     rows = []
     for month in range(1, months + 1):
-        if month - 1 == rate_change_after:
-            annual_rate = later_rate
+        if month - 1 in changes:
+            annual_rate = changes[month - 1]
             if payment is not None:
-                payment = annuity_payment(balance, annual_rate, months - rate_change_after)
+                payment = annuity_payment(balance, annual_rate, months - month + 1)
         interest = monthly_interest(balance, annual_rate)
         part = fixed_principal if payment is None else payment - interest
         # The last payment clears whatever rounding to cents left over.
@@ -122,7 +119,7 @@ def annuity_term(principal: Decimal, annual_rate: Decimal, payment: Decimal) -> 
     schedule = _build_schedule(principal, annual_rate, MAX_MONTHS, payment=payment)
     if schedule[-1].payment > payment:
         raise LoanError(
-            f"a payment of {payment:,.2f} takes more than {MAX_MONTHS // 12} years", "payment"
+            "a payment of {payment} takes more than 100 years", "payment", payment=payment
         )
     return len(schedule)
 
@@ -131,9 +128,11 @@ def _check_payment(principal: Decimal, annual_rate: Decimal, payment: Decimal) -
     interest = monthly_interest(principal, annual_rate)
     if payment <= interest:
         raise LoanError(
-            f"a payment of {payment:,.2f} never repays this loan: "
-            f"the first month's interest alone is {interest:,.2f}",
+            "a payment of {payment} never repays this loan: "
+            "the first month's interest alone is {interest}",
             "payment",
+            payment=payment,
+            interest=interest,
         )
 
 
@@ -146,8 +145,8 @@ class Loan:
     `months`, the last payment clears the rest. `extra` is paid towards the principal every
     month, on top of the regular payment.
 
-    From the month after `rate_change_after` the rate is `later_rate`. Equal payments are then
-    worked out again from the balance and the months left.
+    `rate_changes` are pairs of months paid and the yearly rate from then on, in order. At each
+    change, equal payments are worked out again from the balance and the months left.
     """
 
     principal: Decimal
@@ -156,43 +155,52 @@ class Loan:
     type: LoanType = "annuity"
     payment: Decimal | None = None
     extra: Decimal = ZERO
-    rate_change_after: int | None = None
-    later_rate: Decimal | None = None
+    rate_changes: tuple[RateChange, ...] = ()
 
     def __post_init__(self) -> None:
-        for name in ("principal", "annual_rate", "payment", "extra", "later_rate"):
+        for name in ("principal", "annual_rate", "payment", "extra"):
             value = getattr(self, name)
-            if name in ("payment", "later_rate") and value is None:
+            if name == "payment" and value is None:
                 continue
             if not isinstance(value, Decimal):
                 raise TypeError(f'{name} must be a Decimal, such as Decimal("1234.56")')
             if not value.is_finite():
-                raise LoanError(f"{name} must be a finite number", name)
-            if name not in ("annual_rate", "later_rate") and value != to_cents(value):
-                raise LoanError(f"{name} must be in whole cents", name)
+                raise LoanError("{name} must be a finite number", name, name=name)
+            if name != "annual_rate" and value != to_cents(value):
+                raise LoanError("{name} must be in whole cents", name, name=name)
         if self.type not in ("annuity", "diff"):
             raise LoanError('the type must be "annuity" or "diff"', "type")
         if self.principal < CENT:
             raise LoanError("the loan amount must be at least 0.01", "principal")
         if not 1 <= self.months <= MAX_MONTHS:
-            raise LoanError(f"the term must be between 1 and {MAX_MONTHS} months", "months")
+            raise LoanError("the term must be between 1 and 1200 months", "months")
         if self.annual_rate < 0:
             raise LoanError("the interest rate cannot be negative", "annual_rate")
-        if self.later_rate is None and self.rate_change_after is not None:
-            raise LoanError("also enter the new interest rate", "later_rate")
-        if self.later_rate is not None:
-            if self.rate_change_after is None:
-                raise LoanError("also enter when the interest rate changes", "rate_change_after")
-            if self.later_rate < 0:
-                raise LoanError("the interest rate cannot be negative", "later_rate")
-            if not 1 <= self.rate_change_after < self.months:
-                raise LoanError("the rate must change before the loan ends", "rate_change_after")
+        self._check_rate_changes()
         if self.extra < 0:
             raise LoanError("the extra payment cannot be negative", "extra")
         if self.payment is not None:
             if self.type == "diff":
                 raise LoanError("falling payments cannot have a fixed monthly payment", "payment")
             _check_payment(self.principal, self.annual_rate, self.payment)
+
+    def _check_rate_changes(self) -> None:
+        previous = 0
+        for number, (after, rate) in enumerate(self.rate_changes, 1):
+            suffix = "" if number == 1 else f"_{number}"
+            if not isinstance(rate, Decimal):
+                raise TypeError("rates must be Decimals")
+            if not rate.is_finite() or rate < 0:
+                raise LoanError("the interest rate cannot be negative", f"later_rate{suffix}")
+            if not 1 <= after < self.months:
+                raise LoanError(
+                    "the rate must change before the loan ends", f"rate_change_after{suffix}"
+                )
+            if after <= previous:
+                raise LoanError(
+                    "this change must come after the one before", f"rate_change_after{suffix}"
+                )
+            previous = after
 
     @cached_property
     def schedule(self) -> tuple[Installment, ...]:
@@ -205,8 +213,7 @@ class Loan:
             self.months,
             payment=payment,
             extra=self.extra,
-            rate_change_after=self.rate_change_after,
-            later_rate=self.later_rate,
+            rate_changes=self.rate_changes,
         )
 
     @property

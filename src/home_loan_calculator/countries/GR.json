@@ -1,0 +1,153 @@
+{
+ "code": "GR",
+ "name": "Greece",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "regulator",
+  "percent": 20,
+  "first_buyer_percent": 10,
+  "summary": {
+   "en": "At least 20%, or 10% if you never had a home loan before; banks may exceed the limits for 10% of new loans.",
+   "de": "Mindestens 20 %, oder 10 %, wenn Sie noch nie einen Wohnkredit hatten; Ausnahmen bei 10 % der neuen Kredite.",
+   "uk": "Щонайменше 20 %, або 10 %, якщо ви ще не мали іпотеки; для 10 % нових кредитів банки можуть відступити від меж."
+  },
+  "source": "https://www.bankofgreece.gr/en/news-and-media/press-office/news-list/news?announcement=491c0d72-bc75-45a4-8fc2-6effd43c34c9",
+  "source_name": "Bank of Greece",
+  "official": true,
+  "quote": "a cap on the loan-to-value ratio at origination (LTV-O ratio) of 90% for first-time buyers and 80% for second and subsequent buyers"
+ },
+ "max_term": {
+  "status": "practice",
+  "years": 40,
+  "summary": {
+   "en": "No legal maximum was found; the National Bank of Greece, for example, lends for up to 40 years, subject to approval.",
+   "de": "Eine gesetzliche Höchstlaufzeit wurde nicht gefunden; die National Bank of Greece etwa bietet nach Prüfung bis zu 40 Jahre.",
+   "uk": "Законодавчої межі строку не знайдено; наприклад, Національний банк Греції після розгляду заявки дає кредит на строк до 40 років."
+  },
+  "source": "https://www.nbg.gr/-/jssmedia/Files/Idiwtes/daneia/odhgos-stegastikwn-daneiwn.pdf",
+  "source_name": "National Bank of Greece (commercial bank), home loan guide",
+  "official": false,
+  "quote": "έως και 40 έτη"
+ },
+ "max_payment_share": {
+  "status": "regulator",
+  "percent": 40,
+  "of": "net",
+  "first_buyer_percent": 50,
+  "summary": {
+   "en": "All loan payments: up to 40% of net income, 50% for first-time borrowers; banks may exceed this for 10% of new loans.",
+   "de": "Alle Kreditraten: höchstens 40 % des Nettoeinkommens, 50 % beim ersten Wohnkredit; Ausnahmen bei 10 % der neuen Kredite.",
+   "uk": "Усі платежі за кредитами: до 40 % чистого доходу, 50 % для першої іпотеки; винятки для 10 % нових кредитів."
+  },
+  "source": "https://www.bankofgreece.gr/en/news-and-media/press-office/news-list/news?announcement=491c0d72-bc75-45a4-8fc2-6effd43c34c9",
+  "source_name": "Bank of Greece",
+  "official": true,
+  "quote": "a cap on the debt service-to-income ratio at origination (DSTI-O ratio) of 50% for first-time buyers and 40% for second and subsequent buyers"
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "No limit on total debt relative to income; the central bank limits loan-to-value and the payment share.",
+   "de": "Keine Grenze für die Gesamtschuld im Verhältnis zum Einkommen; die Zentralbank begrenzt Beleihung und Ratenanteil.",
+   "uk": "Обмеження загального боргу відносно доходу немає; центробанк обмежує частку кредиту у вартості та частку платежів."
+  },
+  "source": "https://www.bankofgreece.gr/en/news-and-media/press-office/news-list/news?announcement=491c0d72-bc75-45a4-8fc2-6effd43c34c9",
+  "source_name": "Bank of Greece",
+  "official": true,
+  "quote": "a cap on the debt service-to-income ratio at origination (DSTI-O ratio) of 50% for first-time buyers and 40% for second and subsequent buyers"
+ },
+ "purchase_tax": {
+  "status": "law",
+  "brackets": [
+   {
+    "up_to": null,
+    "percent": 3.09
+   }
+  ],
+  "first_buyer_brackets": [
+   {
+    "up_to": 200000,
+    "percent": 0
+   },
+   {
+    "up_to": null,
+    "percent": 3.09
+   }
+  ],
+  "summary": {
+   "en": "3.09% of the taxable value (3% plus a municipal levy); a first home is exempt up to €200,000, or €250,000 for couples, plus children.",
+   "de": "3,09 % des Steuerwerts (3 % plus Gemeindezuschlag); erstes Eigenheim frei bis 200.000 €, Ehepaare 250.000 €, mit Kindern mehr.",
+   "uk": "3,09 % оподатковуваної вартості (3 % плюс збір громад); перше житло звільнене до 200 000 €, для подружжя до 250 000 € і більше з дітьми."
+  },
+  "source": "https://www.aade.gr/en/greeks-abroad-non-residents/property-taxation/real-estate-transfer-tax",
+  "source_name": "Independent Authority for Public Revenue (AADE)",
+  "official": true,
+  "quote": "The tax rate is 3% on the taxable value of the property. This amount of the main tax is subject to a levy in favor of municipalities and communities at a rate of 3%."
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "percent": 1.6,
+  "summary": {
+   "en": "About 1.6%: notary's scale fee with 24% VAT (roughly 1%) plus 0.6% land registration; a lawyer costs extra.",
+   "de": "Rund 1,6 %: Notargebühr nach Staffel mit 24 % MwSt. (etwa 1 %) plus 0,6 % Grundbucheintrag; ein Anwalt kostet extra.",
+   "uk": "Близько 1,6 %: нотаріус за шкалою з ПДВ 24 % (приблизно 1 %) плюс 0,6 % за реєстрацію; адвокат оплачується окремо."
+  },
+  "source": "https://pollalisdimitris.gr/amoivi-symvolaiografou/",
+  "source_name": "Dimitris Pollalis, guide to the statutory notary fees",
+  "official": false,
+  "quote": "0,80% για το τμήμα μέχρι 120.000 €, με φθίνοντα ποσοστά για τα ανώτερα κλιμάκια. Σε αυτό προστίθενται πάγια αμοιβή 20 € και ΦΠΑ 24%."
+ },
+ "loan_tax": {
+  "status": "law",
+  "percent": 0.9,
+  "summary": {
+   "en": "Registering the mortgage costs 0.9% of the secured amount (0.8% plus 0.1% for the land register), plus small fixed fees.",
+   "de": "Die Eintragung der Hypothek kostet 0,9 % des gesicherten Betrags (0,8 % plus 0,1 % Kataster) und kleine Festgebühren.",
+   "uk": "Реєстрація іпотеки коштує 0,9 % забезпеченої суми (0,8 % плюс 0,1 % за кадастр) і невеликі фіксовані збори."
+  },
+  "source": "https://www.forin.gr/articles/article/88637/kua-2-2026",
+  "source_name": "Greek Joint Ministerial Decision 2/2026 on land registry fees (Forin.gr)",
+  "official": true,
+  "quote": "οκτώ χιλιοστά (8 %ο)"
+ },
+ "early_repayment": {
+  "status": "law",
+  "summary": {
+   "en": "Free at a variable rate; in a fixed-rate period the bank may charge its loss from lower market rates, up to the interest left.",
+   "de": "Bei variablem Zins kostenlos; in der Zinsbindung darf die Bank den Zinsschaden verlangen, höchstens die restlichen Zinsen.",
+   "uk": "За змінної ставки безкоштовно; за фіксованої банк може стягнути втрати від падіння ставок, не більше решти відсотків."
+  },
+  "source": "https://www.dsanet.gr/Epikairothta/Nomothesia/n%204438.htm",
+  "source_name": "Greek Law 4438/2016, art. 24 (Athens Bar Association)",
+  "official": true,
+  "quote": "Η εν λόγω αποζημίωση δεν μπορεί να υπερβαίνει το ποσό των τόκων που θα κατέβαλλε ο καταναλωτής"
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "State scheme “My Home III”, opening date to be announced: up to 90% of the price (max. €230,000), half interest-free, ages 25–55.",
+    "de": "Staatsprogramm „Mein Zuhause III“, Start offen: bis 90 % des Preises (max. 230.000 €), zur Hälfte zinsfrei, Alter 25 bis 55.",
+    "uk": "Держпрограма «Мій дім III», дату старту ще оголосять: до 90 % ціни (макс. 230 000 €), половина без відсотків, вік 25–55 років."
+   },
+   "source": "https://www.forin.gr/articles/article/93865/kua-214590-eks-2026",
+   "source_name": "Greek Joint Ministerial Decision 214590/2026 (Forin.gr)",
+   "official": true,
+   "quote": "Καλύπτει έως το ενενήντα τοις εκατό (90%) της αξίας του ακινήτου όπως αυτή αναγράφεται στο συμβόλαιο αγοράς, με ανώτατο όριο ποσού δανείου τις διακόσιες τριάντα χιλιάδες (230.000) ευρώ."
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "A state levy of 0.12% a year (Law 128/75) is added to the interest rate of home loans.",
+    "de": "Auf den Zinssatz von Wohnkrediten kommt eine staatliche Abgabe von 0,12 % pro Jahr (Gesetz 128/75).",
+    "uk": "До ставки іпотечного кредиту додається державний збір 0,12 % на рік (закон 128/75)."
+   },
+   "source": "https://www.nbg.gr/-/jssmedia/Files/Idiwtes/daneia/odhgos-stegastikwn-daneiwn.pdf",
+   "source_name": "National Bank of Greece (commercial bank), home loan guide",
+   "official": false,
+   "quote": "ανέρχεται σε 0,12%"
+  }
+ ]
+}

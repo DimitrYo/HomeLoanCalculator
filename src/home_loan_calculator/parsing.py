@@ -8,6 +8,8 @@ import re
 import unicodedata
 from decimal import Decimal
 
+from .messages import UserError
+
 _SPACES = " \u00a0\u2009\u202f"
 _AMOUNT = re.compile(
     rf"""
@@ -26,7 +28,7 @@ _DECIMAL = re.compile(r"\d+(?:[.,]\d+)?|[.,]\d+")
 def _strip_sign(text: str) -> str:
     text = text.strip()
     if text.startswith(("-", "\u2212")):
-        raise ValueError("must not be negative")
+        raise UserError("must not be negative")
     return text
 
 
@@ -51,7 +53,9 @@ def parse_amount(text: str) -> Decimal:
         # correctly: do not guess. 0.500 is clear.
         valid = not match["grouped"] and (match["plain"] or "0") == "0"
     if not valid:
-        raise ValueError(f'"{text.strip()}" is not an amount; write it like 400000 or 1234.56')
+        raise UserError(
+            '"{text}" is not an amount; write it like 400000 or 1234.56', text=text.strip()
+        )
 
     whole = re.sub(r"\D", "", match["grouped"] or match["plain"] or "0")
     return Decimal(f"{whole}.{match['decimals'] or 0}")
@@ -61,5 +65,5 @@ def parse_decimal(text: str) -> Decimal:
     """Read a rate or a number of years: 6.5, 6,5 or 6.5%. Never has thousands separators."""
     number = _strip_sign(text).removesuffix("%").rstrip()
     if not _DECIMAL.fullmatch(number):
-        raise ValueError(f'"{text.strip()}" is not a number; write it like 6.5')
+        raise UserError('"{text}" is not a number; write it like 6.5', text=text.strip())
     return Decimal(number.replace(",", "."))

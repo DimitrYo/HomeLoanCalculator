@@ -2,6 +2,7 @@ import csv
 import io
 import json
 import shlex
+import sys
 
 import pytest
 
@@ -67,6 +68,16 @@ def test_calculations(capsys, command, field, expected):
             "--principal=1000 --payment=50 --interest=5 --later-rate=6 --rate-change-after=1",
             "needs the term",
         ),
+        (
+            "--principal=1000 --interest=5 --years=9 --later-rate=6",
+            "when the interest rate changes",
+        ),
+        ("--principal=1000 --interest=5 --years=9 --rate-change-after=6", "new interest rate"),
+        (
+            "--principal=1000 --interest=5 --years=9 --rate-change-after-2=6 --later-rate-2=5",
+            "first change before",
+        ),
+        ("--principal=1000 --interest=5 --years=9 --country=XX", "invalid choice"),
         ("--principal=1000 --interest=5 --years=1 --fee-percent=100", "less than 100%"),
         ("--home-price=1000 --down-payment=100% --interest=5 --years=1", "smaller than"),
     ],
@@ -130,16 +141,16 @@ def test_published_cfpb_sample_loan(capsys):
 def test_rate_change(capsys):
     command = "--principal 320000 --interest 3 --years 20 --rate-change-after 10 --later-rate 6"
     result = run_json(capsys, command)
-    assert result["rate_change_after_months"] == 120
-    assert result["later_interest_percent"] == 6
     # 320,000 at 3% for 20 years, then what is left at 6% for 10 years.
     assert result["first_payment"] == 1774.71
-    assert result["payment_after_rate_change"] == 2040.47
+    assert result["rate_changes"] == [
+        {"after_months": 120, "interest_percent": 6, "payment": 2040.47}
+    ]
 
 
 def test_loan_repaid_before_the_rate_changes(capsys):
     command = "--principal 1000 --interest 3 --years 20 --extra 500 --rate-change-after 10"
-    assert run_json(capsys, f"{command} --later-rate 6")["payment_after_rate_change"] is None
+    assert run_json(capsys, f"{command} --later-rate 6")["rate_changes"][0]["payment"] is None
     main([*command.split(), "--later-rate", "6"])
     assert "after change" not in capsys.readouterr().out
 
@@ -173,3 +184,17 @@ def test_early_payoff_is_reported(capsys):
     assert result["repaid_in_months"] < result["term_months"] == 360
     main(["--principal", "100", "--interest", "5", "--years", "30"])
     assert "Repaid in" in capsys.readouterr().out
+
+
+def test_rules_need_a_country(capsys):
+    with pytest.raises(SystemExit):
+        main(["--principal", "100000", "--interest", "3", "--years", "20", "--income", "3000"])
+    assert "need --country" in capsys.readouterr().err
+
+
+def test_old_encoding_does_not_stop_the_rules(monkeypatch):
+    output = io.TextIOWrapper(io.BytesIO(), encoding="cp1251")
+    monkeypatch.setattr(sys, "stdout", output)
+    assert (
+        main(["--principal", "100000", "--interest", "3", "--years", "20", "--country", "SE"]) == 0
+    )

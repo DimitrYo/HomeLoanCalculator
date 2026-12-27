@@ -1,0 +1,165 @@
+{
+ "code": "BE",
+ "name": "Belgium",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "recommendation",
+  "percent": 10,
+  "summary": {
+   "en": "Central bank guideline: loan up to 90% of the value; 35% of loans to first-time buyers and 20% to other owner-occupiers may exceed it.",
+   "de": "Leitlinie der Nationalbank: Kredit bis 90 % des Werts; 35 % der Kredite an Erstkäufer und 20 % an andere Selbstnutzer dürfen darüber liegen.",
+   "uk": "Рекомендація Нацбанку: до 90 % вартості; перевищити цю межу можуть 35 % кредитів на перше житло та 20 % інших кредитів на власне житло."
+  },
+  "source": "https://www.nbb.be/doc/ts/publications/fsr/fsr_2026_report_part3.pdf",
+  "source_name": "National Bank of Belgium, Financial Stability Report 2026",
+  "official": true,
+  "quote": "For these two borrower subsegments, the Bank has set an LTV threshold of 90%, with up to 35% of new loans to first-time buyers and 20% of new loans to owner-occupiers allowed to exceed this threshold."
+ },
+ "max_term": {
+  "status": "practice",
+  "years": 30,
+  "summary": {
+   "en": "No legal limit was found; home loans usually run up to 30 years, and some lenders offer up to 40.",
+   "de": "Keine gesetzliche Grenze gefunden; Wohnkredite laufen meist bis zu 30 Jahre, einzelne Anbieter gehen bis 40.",
+   "uk": "Законодавчого обмеження не знайдено; зазвичай кредит дають на строк до 30 років, деякі кредитори — до 40."
+  },
+  "source": "https://febelfin.be/media/pages/publicaties/2026/kredieten-aan-particulieren/560e25f477-1784033459/financements-lies-aux-particuliers_v2026.1.pdf",
+  "source_name": "Febelfin (Belgian banking federation)",
+  "official": false,
+  "quote": "Forme la plus répandue ; durée : 6 à 30 ans"
+ },
+ "max_payment_share": {
+  "status": "recommendation",
+  "of": "net",
+  "summary": {
+   "en": "No general cap; only 5% of new loans should combine payments above 50% of net income with a loan above 90% of the value.",
+   "de": "Keine allgemeine Grenze; nur 5 % der Neukredite sollen Raten über 50 % des Nettoeinkommens mit einer Beleihung über 90 % verbinden.",
+   "uk": "Загальної межі немає; лише 5 % нових кредитів можуть поєднувати платежі понад 50 % чистого доходу й кредит понад 90 % вартості."
+  },
+  "source": "https://www.ecb.europa.eu/press/financial-stability-publications/macroprudential-bulletin/html/ecb.mpbu202506_02.en.html",
+  "source_name": "European Central Bank, Macroprudential Bulletin",
+  "official": true,
+  "quote": "DSTI and DTI measures are computed as follows: DSTI>50% x LTV>90% (+5% exemption) and DTI>9 x LTV>90% (+5% exemption)."
+ },
+ "max_debt_to_income": {
+  "status": "recommendation",
+  "of": "net",
+  "summary": {
+   "en": "No general cap; only 5% of new loans should combine debt above 9 times net yearly income with a loan above 90% of the value.",
+   "de": "Keine allgemeine Grenze; nur 5 % der Neukredite sollen Schulden über 9 Netto-Jahreseinkommen mit einer Beleihung über 90 % verbinden.",
+   "uk": "Загальної межі немає; лише 5 % нових кредитів можуть поєднувати борг понад 9 річних чистих доходів і кредит понад 90 % вартості."
+  },
+  "source": "https://www.ecb.europa.eu/press/financial-stability-publications/macroprudential-bulletin/html/ecb.mpbu202506_02.en.html",
+  "source_name": "European Central Bank, Macroprudential Bulletin",
+  "official": true,
+  "quote": "DSTI and DTI measures are computed as follows: DSTI>50% x LTV>90% (+5% exemption) and DTI>9 x LTV>90% (+5% exemption)."
+ },
+ "purchase_tax": {
+  "status": "law",
+  "place": {
+   "en": "Brussels",
+   "de": "Brüssel",
+   "uk": "Брюссель"
+  },
+  "brackets": [
+   {
+    "up_to": 200000,
+    "percent": 0
+   },
+   {
+    "up_to": 600000,
+    "percent": 12.5
+   },
+   {
+    "up_to": null,
+    "percent": 12.5,
+    "whole_price": true
+   }
+  ],
+  "summary": {
+   "en": "Brussels: 12.5%, nothing on the first €200,000 for an only home up to €600,000; only home in Wallonia 3%, Flanders 2% (3% from 2027).",
+   "de": "Brüssel: 12,5 %, beim einzigen Eigenheim bis 600.000 € sind die ersten 200.000 € frei; einziges Eigenheim: Wallonie 3 %, Flandern 2 % (ab 2027 3 %).",
+   "uk": "Брюссель: 12,5 %, для єдиного житла до 600 000 € перші 200 000 € без податку. Єдине житло у Валлонії — 3 %, у Фландрії — 2 % (з 2027 р. — 3 %)."
+  },
+  "source": "https://be.brussels/fr/impots-financement/impots-et-taxes/fiscalite-immobiliere/droits-denregistrement/abattement-sur-les-droits-de-vente",
+  "source_name": "Brussels-Capital Region (be.brussels)",
+  "official": true,
+  "quote": "Les droits d’enregistrement dus sur les ventes sont normalement de 12,5 % pour les biens immobiliers situés en Région de Bruxelles-Capitale."
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "summary": {
+   "en": "Notary fee on a legal sliding scale, plus €855 flat administrative costs before VAT; it cannot be given as one percentage.",
+   "de": "Notargebühr nach gesetzlicher Staffel plus 855 € Verwaltungspauschale vor MwSt.; ein einzelner Prozentsatz ist nicht möglich.",
+   "uk": "Нотаріус отримує плату за законною шкалою та 855 € адміністративних витрат без ПДВ; одним відсотком це не виразити."
+  },
+  "source": "https://www.notaire.be/sites/default/files/files/2026-07/20260630%20-%20Tariefbesluit%20geconsolideerde%20versie%20FR.pdf",
+  "source_name": "Notary tariff decree, published by the Belgian notaries (notaire.be)",
+  "official": true,
+  "quote": "des débours non-individualisables est fixé à 855 EUR, hors TVA."
+ },
+ "loan_tax": {
+  "status": "law",
+  "percent": 1.43,
+  "summary": {
+   "en": "1% registration duty plus 0.3% mortgage duty on the secured amount, usually the loan plus 10%; notary and registry fees are extra.",
+   "de": "1 % Registrierungssteuer plus 0,3 % Hypothekensteuer auf die besicherte Summe, meist Kredit plus 10 %; Notar und Register extra.",
+   "uk": "1 % реєстраційного та 0,3 % іпотечного збору із забезпеченої суми, зазвичай кредит плюс 10 %; нотаріус і реєстр окремо."
+  },
+  "source": "https://www.notaire.be/immobilier/acheter-et-vendre-un-bien-immobilier/les-frais-lies-lachat/les-frais-lies-au-credit-hypothecaire",
+  "source_name": "Belgian notaries (notaire.be)",
+  "official": true,
+  "quote": "Le droit est fixé à 0.30% et il est calculé sur le montant du capital et des accessoires, comme le droit d'enregistrement."
+ },
+ "early_repayment": {
+  "status": "law",
+  "summary": {
+   "en": "At most three months' interest on the amount repaid early; nothing if you refinance with the same bank.",
+   "de": "Höchstens drei Monatszinsen auf den vorzeitig getilgten Betrag; nichts bei Umschuldung bei derselben Bank.",
+   "uk": "Не більше тримісячних відсотків із достроково сплаченої суми; нічого, якщо рефінансувати кредит у тому самому банку."
+  },
+  "source": "https://www.wikifin.be/fr/logement-et-emprunt-hypothecaire/emprunt-hypothecaire/fin-anticipee-de-votre-credit-hypothecaire-1",
+  "source_name": "Wikifin, Belgian financial regulator (FSMA)",
+  "official": true,
+  "quote": "Il s’agit généralement de maximum trois mois d’intérêts sur le montant de votre crédit que vous devez encore payer (le solde)."
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "Flanders: the reduced purchase tax for your only own home rises from 2% to 3% from 1 January 2027.",
+    "de": "Flandern: Die ermäßigte Grunderwerbsteuer für das einzige Eigenheim steigt am 1. Januar 2027 von 2 % auf 3 %.",
+    "uk": "Фландрія: знижений податок на купівлю єдиного власного житла з 1 січня 2027 р. зростає з 2 % до 3 %."
+   },
+   "source": "https://www.vlaanderen.be/verlaagd-tarief-in-het-verkooprecht-voor-de-aankoop-van-de-enige-eigen-woning",
+   "source_name": "Government of Flanders (vlaanderen.be)",
+   "official": true,
+   "quote": "Op 17 december besliste het Vlaams Parlement om het verlaagd tarief in het verkooprecht voor de aankoop van de enige eigen woning vanaf 1 januari 2027 aan te passen naar 3%."
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "A variable interest rate can at most double over the life of the loan, whatever the market does.",
+    "de": "Ein variabler Zinssatz darf sich während der Laufzeit höchstens verdoppeln, egal wie sich der Markt entwickelt.",
+    "uk": "Змінна ставка за весь строк кредиту може зрости щонайбільше вдвічі, хоч би що відбувалося на ринку."
+   },
+   "source": "https://www.wikifin.be/fr/thematiques/emprunter/credit-hypothecaire/comment-bien-choisir/taux-fixe-ou-variable",
+   "source_name": "Wikifin, Belgian financial regulator (FSMA)",
+   "official": true,
+   "quote": "Votre taux d’intérêt variable peut tout au plus doubler, quelle que soit l’évolution des taux du marché."
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "The lender's file fee for a home loan may not exceed €350.",
+    "de": "Die Bearbeitungsgebühr für einen Wohnkredit darf höchstens 350 € betragen.",
+    "uk": "Плата за оформлення житлового кредиту не може перевищувати 350 €."
+   },
+   "source": "https://www.wikifin.be/fr/thematiques/emprunter/credit-hypothecaire/bien-choisir/frais",
+   "source_name": "Wikifin, Belgian financial regulator (FSMA)",
+   "official": true,
+   "quote": "Une banque ne peut pas dépasser un maximum de 350 euros pour les frais de dossier d’un crédit hypothécaire"
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "code": "LU",
+ "name": "Luxembourg",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "regulator",
+  "percent": 10,
+  "first_buyer_percent": 0,
+  "summary": {
+   "en": "Main home: loan up to 90% of the value, up to 100% if no borrower ever had a home loan in Luxembourg. Banks may ask for more own money.",
+   "de": "Hauptwohnsitz: Kredit bis 90 % des Werts; bis 100 %, wenn kein Kreditnehmer je einen Wohnkredit in Luxemburg hatte. Banken dürfen mehr Eigenkapital fordern.",
+   "uk": "Основне житло: кредит до 90 % вартості, до 100 %, якщо ніхто з позичальників не мав житлового кредиту в Люксембурзі. Банк може вимагати більше власних коштів."
+  },
+  "source": "https://www.cssf.lu/wp-content/uploads/RCSSF-20_08.pdf",
+  "source_name": "Luxembourg financial supervisor CSSF (Regulation 20-08)",
+  "official": true,
+  "quote": "Par dérogation au 1er alinéa, concernant la résidence principale de l’emprunteur, la limite maximale est portée à 90 % pour le rapport LTV."
+ },
+ "max_term": {
+  "status": "none",
+  "summary": {
+   "en": "No maximum loan term set by the supervisor; its only lending limit is loan-to-value.",
+   "de": "Keine von der Aufsicht festgelegte Höchstlaufzeit; begrenzt ist nur die Beleihungsquote.",
+   "uk": "Наглядовий орган не встановив максимального строку; обмежено лише частку кредиту у вартості житла."
+  },
+  "source": "https://www.cssf.lu/wp-content/uploads/RCSSF-20_08.pdf",
+  "source_name": "Luxembourg financial supervisor CSSF (Regulation 20-08)",
+  "official": true,
+  "quote": "que dès lors, la fixation d’un rapport LTV maximum est la mesure appropriée afin"
+ },
+ "max_payment_share": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "No official limit on the share of income spent on loan payments; banks set their own.",
+   "de": "Keine amtliche Grenze für den Anteil der Kreditrate am Einkommen; die Banken legen eigene Grenzen fest.",
+   "uk": "Офіційної межі частки платежів у доході немає; банки встановлюють власні межі."
+  },
+  "source": "https://www.cssf.lu/wp-content/uploads/RCSSF-20_08.pdf",
+  "source_name": "Luxembourg financial supervisor CSSF (Regulation 20-08)",
+  "official": true,
+  "quote": "que dès lors, la fixation d’un rapport LTV maximum est la mesure appropriée afin"
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "gross",
+  "summary": {
+   "en": "No official limit on total debt relative to income; only loan-to-value is limited.",
+   "de": "Keine amtliche Grenze für die Gesamtschuld im Verhältnis zum Einkommen; begrenzt ist nur die Beleihungsquote.",
+   "uk": "Офіційної межі боргу відносно доходу немає; обмежено лише частку кредиту у вартості житла."
+  },
+  "source": "https://www.cssf.lu/wp-content/uploads/RCSSF-20_08.pdf",
+  "source_name": "Luxembourg financial supervisor CSSF (Regulation 20-08)",
+  "official": true,
+  "quote": "que dès lors, la fixation d’un rapport LTV maximum est la mesure appropriée afin"
+ },
+ "purchase_tax": {
+  "status": "law",
+  "brackets": [
+   {
+    "up_to": null,
+    "percent": 7
+   }
+  ],
+  "credit": 45000,
+  "minimum": 100,
+  "summary": {
+   "en": "7% (6% registration, 1% transcription); for your own home less up to €45,000 per buyer, once in a lifetime; minimum €100.",
+   "de": "7 % (6 % Registrierung, 1 % Umschreibung); fürs Eigenheim bis zu 45.000 € weniger je Käufer, einmal im Leben; mindestens 100 €.",
+   "uk": "7 % (6 % — реєстраційний збір, 1 % — за внесення до реєстру); для власного житла менше на суму до 45 000 € на покупця, один раз у житті; мінімум 100 €."
+  },
+  "source": "https://guichet.public.lu/fr/citoyens/logement/aides/aides-indirectes-avantages-fiscaux/credit-impot-actes-notaries.html",
+  "source_name": "Guichet.lu (Luxembourg government portal)",
+  "official": true,
+  "quote": "Au Luxembourg, le taux normal des droits pour l’achat d’une propriété immobilière (maison, appartement ou terrain à bâtir) s’élève à 7 %"
+ },
+ "other_purchase_costs": {
+  "status": "practice",
+  "summary": {
+   "en": "Notary fees follow a scale, not a percentage: about €1,650 before VAT for €500,000; allow about €6,500 for all notary-related costs.",
+   "de": "Notarhonorar nach Tarif, kein Prozentsatz: rund 1.650 € ohne MwSt. bei 500.000 €; für alle Notarkosten rund 6.500 € einplanen.",
+   "uk": "Гонорар нотаріуса за тарифом, не у відсотках: близько 1650 € без ПДВ за 500 000 €; на всі нотаріальні витрати — близько 6500 €."
+  },
+  "source": "https://paperjam.lu/article/acheter-au-luxembourg-mode-demploi",
+  "source_name": "Paperjam (Luxembourg business magazine)",
+  "official": false,
+  "quote": "Les honoraires réglementés hors TVA atteignent environ 1.650 euros pour un achat de 500.000 euros, 1.900 euros à 750.000 euros et 2.150 euros à un million."
+ },
+ "loan_tax": {
+  "status": "law",
+  "percent": 0.29,
+  "summary": {
+   "en": "Mortgage loan: 0.24% registration duty plus 0.05% mortgage registration, together 0.29% of the loan.",
+   "de": "Hypothekarkredit: 0,24 % Registrierungsgebühr plus 0,05 % Hypothekeneintragung, zusammen 0,29 % des Kredits.",
+   "uk": "Іпотечний кредит: 0,24 % реєстраційного збору плюс 0,05 % за реєстрацію іпотеки, разом 0,29 % суми кредиту."
+  },
+  "source": "https://wdocs-pub.chd.lu/docs/exped/0119/143/239438.pdf",
+  "source_name": "Luxembourg Parliament (Finance Committee with the tax authority AED, 2021)",
+  "official": true,
+  "quote": "Le droit d’enregistrement est de 0,24%, auquel s’ajoute 0,05% de droits d’inscription hypothécaires."
+ },
+ "early_repayment": {
+  "status": "law",
+  "summary": {
+   "en": "At most six months' interest on the amount repaid, if you lived there at least two years; no such cap above €450,000 repaid in total.",
+   "de": "Höchstens sechs Monatszinsen auf den getilgten Betrag nach zwei Jahren Eigennutzung; über 450.000 € Gesamttilgung gilt der Deckel nicht.",
+   "uk": "Не більше піврічних відсотків на сплачену суму, якщо ви прожили там щонайменше два роки; понад 450 000 € загалом ця межа не діє."
+  },
+  "source": "https://www.cssf.lu/fr/contrats-credit-immobilier/",
+  "source_name": "Luxembourg financial supervisor CSSF",
+  "official": true,
+  "quote": "l’indemnité de remboursement anticipé ne peut en aucun cas dépasser la valeur correspondant à six mois d’intérêts sur le capital remboursé"
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "Tax credit \"Bëllegen Akt\": up to €45,000 per buyer off the 7% purchase duties if you live in the home yourself for at least two years.",
+    "de": "Steuergutschrift „Bëllegen Akt“: bis zu 45.000 € je Käufer auf die 7 % Kaufabgaben, wenn Sie mindestens zwei Jahre selbst dort wohnen.",
+    "uk": "Податковий кредит «Bëllegen Akt»: до 45 000 € на покупця із 7 % зборів, якщо ви самі живете в оселі щонайменше два роки."
+   },
+   "source": "https://guichet.public.lu/fr/citoyens/logement/aides/aides-indirectes-avantages-fiscaux/credit-impot-actes-notaries.html",
+   "source_name": "Guichet.lu (Luxembourg government portal)",
+   "official": true,
+   "quote": "Le crédit d’impôt est limité à 45.000 euros par personne et est notamment soumis à des conditions d’occupation effective et personnelle de l’immeuble."
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "You have 14 days to think over the loan offer; the bank must keep its terms unchanged during that time.",
+    "de": "Sie haben 14 Tage Bedenkzeit für das Kreditangebot; so lange muss die Bank ihre Konditionen halten.",
+    "uk": "Ви маєте 14 днів на роздуми над кредитною пропозицією; весь цей час банк має зберігати її умови."
+   },
+   "source": "https://www.cssf.lu/fr/contrats-credit-immobilier/",
+   "source_name": "Luxembourg financial supervisor CSSF",
+   "official": true,
+   "quote": "Le consommateur dispose d’un délai de réflexion de 14 jours calendrier pendant lequel le prêteur a l’obligation de maintenir les conditions indiquées dans son offre de crédit immobilier."
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "The State can guarantee part of the loan, up to €303,862, with income limits. Banks may count it as own funds only until 31 March 2027.",
+    "de": "Der Staat kann für einen Teil des Kredits bürgen, bis 303.862 €, mit Einkommensgrenzen. Als Eigenmittel zählt das nur bis 31. März 2027.",
+    "uk": "Держава може поручитися за частину кредиту, до 303 862 €, є межі доходу. Як власні кошти це зараховують лише до 31 березня 2027 року."
+   },
+   "source": "https://guichet.public.lu/fr/citoyens/logement/aides/aides-directes-capital/garantie-etat.html",
+   "source_name": "Guichet.lu (Luxembourg government portal)",
+   "official": true,
+   "quote": "Le montant maximum de la garantie de l’État ne peut pas dépasser la somme de 303.862,00 euros"
+  }
+ ]
+}

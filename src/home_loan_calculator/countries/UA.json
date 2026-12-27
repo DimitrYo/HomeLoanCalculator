@@ -1,0 +1,169 @@
+{
+ "code": "UA",
+ "name": "Ukraine",
+ "currency": "UAH",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "none",
+  "summary": {
+   "en": "No legal minimum: the central bank has not set a loan-to-value limit. Banks set their own, listed offers mostly ask 20-25%.",
+   "de": "Kein gesetzliches Minimum: Die Zentralbank hat keine Beleihungsgrenze festgelegt. Banken verlangen meist 20-25 %.",
+   "uk": "Законного мінімуму немає: НБУ не встановив граничного співвідношення кредиту до вартості житла (LTV). Банки визначають внесок самі, зазвичай 20-25%."
+  },
+  "source": "https://bank.gov.ua/admin_uploads/article/Strategy_MaP.pdf",
+  "source_name": "National Bank of Ukraine (NBU)",
+  "official": true,
+  "quote": "Вони потрібні для коректного розрахунку обмежень на розміри кредитів (LTV, DSTI, DTI)."
+ },
+ "max_term": {
+  "status": "practice",
+  "years": 25,
+  "summary": {
+   "en": "No legal limit found. Most offers for existing homes run up to 20 years, at least one bank offers 25.",
+   "de": "Keine gesetzliche Grenze gefunden. Die meisten Angebote für Bestandswohnungen laufen bis 20 Jahre, mindestens eine Bank bietet 25.",
+   "uk": "Законного обмеження не знайдено. Більшість пропозицій для вторинного житла — до 20 років, щонайменше один банк дає 25."
+  },
+  "source": "https://creditdnepr.com.ua/ipoteka/vtorynnyi-rynok",
+  "source_name": "creditdnepr.com.ua",
+  "official": false,
+  "quote": "Кредит на купівлю житлової нерухомості на вторинному ринку надається строком до 25 років з фіксованою відсотковою ставкою на перший рік кредитування та змінюваною з другого року."
+ },
+ "max_payment_share": {
+  "status": "practice",
+  "percent": 40,
+  "of": "net",
+  "summary": {
+   "en": "No binding limit. The central bank mentions 40% of income as a common threshold among regulators, not as a rule for Ukraine.",
+   "de": "Keine verbindliche Grenze. Die Zentralbank nennt 40 % des Einkommens als verbreitete Schwelle, nicht als Regel für die Ukraine.",
+   "uk": "Обов'язкової межі немає. НБУ згадує 40% доходу як поширений поріг у світі, а не як правило для України."
+  },
+  "source": "https://bank.gov.ua/admin_uploads/article/FSR_2025-H2.pdf",
+  "source_name": "National Bank of Ukraine (NBU)",
+  "official": true,
+  "quote": "Поширеною рекомендованою межею є DSTI 40%."
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "The central bank has not set a debt-to-income limit; it lists one only as a possible future tool.",
+   "de": "Die Zentralbank hat keine Grenze für Schulden im Verhältnis zum Einkommen festgelegt; sie nennt sie nur als mögliches künftiges Instrument.",
+   "uk": "НБУ не встановив граничного відношення боргу до доходу, а лише згадує його як можливий інструмент."
+  },
+  "source": "https://bank.gov.ua/admin_uploads/article/Strategy_MaP.pdf",
+  "source_name": "National Bank of Ukraine (NBU)",
+  "official": true,
+  "quote": "Вони потрібні для коректного розрахунку обмежень на розміри кредитів (LTV, DSTI, DTI)."
+ },
+ "purchase_tax": {
+  "status": "law",
+  "brackets": [
+   {
+    "up_to": null,
+    "percent": 1
+   }
+  ],
+  "first_buyer_brackets": [
+   {
+    "up_to": null,
+    "percent": 0
+   }
+  ],
+  "summary": {
+   "en": "The buyer pays a pension fund levy of 1% of the contract price. First-time home buyers and people on the housing waiting list are exempt.",
+   "de": "Der Käufer zahlt 1 % des Kaufpreises an die staatliche Rentenkasse. Erstkäufer und Personen auf der Wohnungswarteliste sind befreit.",
+   "uk": "Покупець платить 1% ціни договору до Пенсійного фонду. Хто купує житло вперше або стоїть у квартирній черзі, звільнений."
+  },
+  "source": "https://www.pfu.gov.ua/kr/435894-yakshho-prydbaly-neruhome-majno-mayete-splatyty-1-zboru-na-zagalnoobov-yazkove-derzhavne-pensijne-strahuvannya/",
+  "source_name": "Pension Fund of Ukraine",
+  "official": true,
+  "quote": "Збір при придбаванні нерухомого майна сплачується у розмірі 1 % від вартості нерухомого майна, зазначеної у договорі купівлі-продажу такого майна."
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "summary": {
+   "en": "A state notary charges 1% duty, often split with the seller. A private notary's fee is agreed freely, so no fixed percentage.",
+   "de": "Ein staatlicher Notar erhebt 1 % Gebühr, oft mit dem Verkäufer geteilt. Private Notare vereinbaren ihr Honorar frei.",
+   "uk": "Державний нотаріус стягує 1% держмита, яке часто ділять із продавцем. Плата приватного нотаріуса договірна, тож фіксованого відсотка немає."
+  },
+  "source": "https://jurliga.ligazakon.net/news/216139_khto-splachu-derzhmito-pri-notaralnomu-posvdchenn-dogovoru-kupvl-prodazhu-pri-vdchuzhenn-zhitla-rozyasnennya-dps",
+  "source_name": "Jurliga, quoting the State Tax Service",
+  "official": false,
+  "quote": "За домовленістю сторін сума державного мита ділиться між покупцем і продавцем."
+ },
+ "loan_tax": {
+  "status": "unknown",
+  "summary": {
+   "en": "No separate loan tax found. State notary duty on a mortgage was 0.01% of the home's value in a 2015 text; not confirmed for today.",
+   "de": "Keine eigene Kreditsteuer gefunden. Die Notargebühr für die Hypothek betrug laut Fassung von 2015 0,01 % des Immobilienwerts; heute unbestätigt.",
+   "uk": "Окремого податку на кредит не знайдено. Держмито за іпотечний договір за текстом 2015 року — 0,01% вартості житла; чи чинне воно нині, не підтверджено."
+  },
+  "source": "https://kodeksy.com.ua/print/norm_akt/source-%D0%9A%D0%9C%D0%A3/type-%D0%94%D0%B5%D0%BA%D1%80%D0%B5%D1%82/7-93-21.01.1993.htm",
+  "source_name": "Kodeksy.com.ua, Decree 7-93 on state duty, 2015 text",
+  "official": false,
+  "quote": "Збережена редакція від 12.08.2015"
+ },
+ "early_repayment": {
+  "status": "law",
+  "max_percent": 0,
+  "summary": {
+   "en": "You may repay early in full or in part at any time. The lender may not charge any fee for it, whether the rate is fixed or variable.",
+   "de": "Sie dürfen jederzeit ganz oder teilweise vorzeitig tilgen. Der Kreditgeber darf dafür nichts verlangen, egal ob fester oder variabler Zins.",
+   "uk": "Кредит можна повернути достроково повністю або частково будь-коли. Брати за це плату заборонено за будь-якої ставки."
+  },
+  "source": "https://harazd.bank.gov.ua/article/krediti/umovi-kredituvanna/dostrokove-pogasenna-kreditu-koli-varto-povertati-poziku-ranise-vstanovlenogo-terminu",
+  "source_name": "National Bank of Ukraine, consumer site Harazd",
+  "official": true,
+  "quote": "Також у вас не можуть вимагати сплатити будь-які додаткові платежі у зв’язку з достроковим поверненням кредиту."
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "The home must be insured at full value against accidental loss or damage. The owner pays unless the contract puts this on the lender.",
+    "de": "Die Wohnung muss zum vollen Wert gegen zufälligen Verlust oder Schaden versichert sein. Das zahlt der Eigentümer, sofern nicht anders vereinbart.",
+    "uk": "Житло треба застрахувати на повну вартість від випадкового знищення чи пошкодження. Платить власник, якщо договором не передбачено інше."
+   },
+   "source": "https://kodeksy.com.ua/pro_ipoteku/statja-8.htm",
+   "source_name": "Kodeksy.com.ua, Mortgage Act, Article 8",
+   "official": false,
+   "quote": "Іпотекодавець зобов’язаний застрахувати предмет іпотеки на його повну вартість від ризиків випадкового знищення, випадкового пошкодження або псування, якщо іпотечним договором цей обов’язок не покладено на іпотекодержателя."
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "Home loans to consumers may only be in hryvnia: consumer loans in foreign currency are banned in Ukraine.",
+    "de": "Wohnkredite an Verbraucher gibt es nur in Hrywnja: Verbraucherkredite in Fremdwährung sind in der Ukraine verboten.",
+    "uk": "Кредит на житло для споживача може бути лише в гривні: споживчі кредити в іноземній валюті в Україні заборонені."
+   },
+   "source": "https://kodeksy.com.ua/pro_spozhivche_kredituvannya/3.htm",
+   "source_name": "Kodeksy.com.ua, Consumer Credit Act, Article 3",
+   "official": false,
+   "quote": "Надання (отримання) споживчих кредитів в іноземній валюті на території України забороняється."
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "Income tax and the military levy, usually 5% each, are the seller's. They are waived on the first sale of a year after 3 years of ownership.",
+    "de": "Einkommensteuer und Militärabgabe, meist je 5 %, trägt der Verkäufer. Beim ersten Verkauf im Jahr nach über 3 Jahren Besitz entfallen sie.",
+    "uk": "ПДФО і військовий збір, зазвичай по 5%, платить продавець. Перший за рік продаж після 3 років володіння від них звільнений."
+   },
+   "source": "https://kodeksy.com.ua/articles/podatky-ta-zbory-pry-operatsiiakh-z-nerukhomistiu.html",
+   "source_name": "Kodeksy.com.ua, rules as of 5 December 2026",
+   "official": false,
+   "quote": "Перший за календарний рік продаж квартири, якою ви володієте понад три роки або яку успадкували, звільнений від ПДФО і військового збору."
+  },
+  {
+   "status": "recommendation",
+   "summary": {
+    "en": "Planned for early 2027: REACH aid, own down payment from 5% or 10% plus a grant. From year 5 the rate floats. Terms not final.",
+    "de": "Für Anfang 2027 geplant: REACH-Hilfe, Eigenkapital ab 5 % oder 10 % plus Zuschuss. Ab Jahr 5 variabler Zins. Noch nicht endgültig.",
+    "uk": "На початок 2027 року планують REACH: внесок від 5% або 10% плюс грант. З 5-го року ставка плаваюча. Умови не остаточні."
+   },
+   "source": "https://ukrfinzhytlo.in.ua/proiekt-reach/",
+   "source_name": "ukrfinzhytlo.in.ua",
+   "official": true,
+   "quote": "За попередніми параметрами – від 5% вартості житла для ВПО та від 10% для інших позичальників. Ще 20% або 12,5% вартості житла покриває підтримка Світового банку."
+  }
+ ]
+}

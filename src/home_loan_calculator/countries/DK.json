@@ -1,0 +1,153 @@
+{
+ "code": "DK",
+ "name": "Denmark",
+ "currency": "DKK",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "regulator",
+  "percent": 5,
+  "summary": {
+   "en": "As a rule at least 5% of the price; the lender must judge what suits you and may ask for more or, in single cases, less.",
+   "de": "In der Regel mindestens 5 % des Preises; die Bank prüft den Einzelfall und kann mehr oder ausnahmsweise weniger verlangen.",
+   "uk": "Зазвичай щонайменше 5 % ціни; банк оцінює кожен випадок і може вимагати більше або, як виняток, менше."
+  },
+  "source": "https://www.nationalbanken.dk/da/viden-og-nyheder/publikationer-og-taler/analyse/2024/laaneregler-i-lyset-af-hoejere-renter",
+  "source_name": "Danmarks Nationalbank",
+  "official": true,
+  "quote": "Det fremgår, at boligkøberes udbetaling skal udgøre mindst 5 pct. af boligens værdi"
+ },
+ "max_term": {
+  "status": "law",
+  "years": 30,
+  "summary": {
+   "en": "Mortgage-bank loans (realkredit) for homes run for at most 30 years.",
+   "de": "Hypothekenbankkredite (Realkredit) für Wohnhäuser laufen höchstens 30 Jahre.",
+   "uk": "Іпотечні кредити realkredit на житло видають щонайбільше на 30 років."
+  },
+  "source": "https://www.dfsa.dk/Media/638459325037360382/MortgageCreditLoansandMortgageCreditBondsetcAct1.pdf",
+  "source_name": "Danish FSA: Mortgage-Credit Loans and Bonds Act (English translation)",
+  "official": true,
+  "quote": "The maximum term of the loan shall be 30 years"
+ },
+ "max_payment_share": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "No fixed cap; you must be able to afford a fixed-rate loan with repayments. Copenhagen, Aarhus: variable loans tested at 4% or more.",
+   "de": "Keine feste Grenze; ein Festzinskredit mit Tilgung muss tragbar sein. Kopenhagen, Aarhus: variable Kredite mit mind. 4 % geprüft.",
+   "uk": "Фіксованої межі немає; вам має бути посильний кредит із фіксованою ставкою та погашенням. Копенгаген, Орхус: змінну ставку перевіряють за 4 % і вище."
+  },
+  "source": "https://www.nationalbanken.dk/da/viden-og-nyheder/publikationer-og-taler/analyse/2024/laaneregler-i-lyset-af-hoejere-renter",
+  "source_name": "Danmarks Nationalbank",
+  "official": true,
+  "quote": "Kreditgivere må som udgangspunkt kun yde lån med variabel rente eller afdragsfrihed til låntagere, der kan servicere et tilsvarende lån med fast rente og afdrag."
+ },
+ "max_debt_to_income": {
+  "status": "regulator",
+  "of": "gross",
+  "summary": {
+   "en": "No hard cap, but above 4 times gross yearly income riskier loan types may be barred, and Copenhagen and Aarhus require more wealth.",
+   "de": "Keine feste Grenze, aber über dem 4-Fachen des Bruttojahreseinkommens sind riskantere Kredite teils verboten; in Kopenhagen und Aarhus ist mehr Vermögen nötig.",
+   "uk": "Жорсткої межі немає, але понад 4 річні доходи до податків ризиковіші кредити можуть бути заборонені, а в Копенгагені й Орхусі вимагають більше майна."
+  },
+  "source": "https://www.nationalbanken.dk/da/viden-og-nyheder/publikationer-og-taler/analyse/2024/laaneregler-i-lyset-af-hoejere-renter",
+  "source_name": "Danmarks Nationalbank",
+  "official": true,
+  "quote": "Hvis gældsfaktor er mellem 4 og 5, skal låntagere have en formue, der er stor nok til, at den forbliver positiv efter et boligprisfald på 10 pct."
+ },
+ "purchase_tax": {
+  "status": "law",
+  "brackets": [
+   {
+    "up_to": null,
+    "percent": 0.6
+   }
+  ],
+  "amount": 1850,
+  "summary": {
+   "en": "Registering the deed costs 0.6% of the price plus DKK 1,850. The buyer usually pays; some contracts split it with the seller.",
+   "de": "Die Eintragung des Kaufvertrags kostet 0,6 % des Preises plus 1.850 DKK. Meist zahlt der Käufer, manchmal wird geteilt.",
+   "uk": "Реєстрація права власності коштує 0,6 % ціни плюс 1 850 крон. Зазвичай платить покупець, інколи ділять із продавцем."
+  },
+  "source": "https://info.skat.dk/data.aspx?oid=2048607",
+  "source_name": "Danish Tax Agency legal guide (Den juridiske vejledning 2026-2)",
+  "official": true,
+  "quote": "Fast ejendom § 4 1.850 kr. 0,6 procent"
+ },
+ "other_purchase_costs": {
+  "status": "practice",
+  "summary": {
+   "en": "No fixed rate: one example for a DKK 2.5 million home has DKK 8,000 for deed and lawyer and 8,000 for half the defects insurance.",
+   "de": "Kein fester Satz: Ein Beispiel für 2,5 Mio. DKK nennt 8.000 DKK für Vertrag und Anwalt und 8.000 DKK für die halbe Mängelversicherung.",
+   "uk": "Фіксованої ставки немає: у прикладі для житла за 2,5 млн крон — 8 000 за документи й адвоката і 8 000 за половину страхування від дефектів."
+  },
+  "source": "https://www.bolius.dk/omkostninger-ved-at-koebe-bolig-18145",
+  "source_name": "Bolius (home owners’ knowledge centre)",
+  "official": false,
+  "quote": "I eksemplet benytter vi en samlet pakke med bl.a. skødeskrivning og rådgivning til 8.000 kr."
+ },
+ "loan_tax": {
+  "status": "law",
+  "percent": 1.25,
+  "amount": 1825,
+  "summary": {
+   "en": "Registering a mortgage costs 1.25% of the amount (1.45% until 2025) plus DKK 1,825 each; duty paid on old mortgages can often be reused.",
+   "de": "Eintragung der Hypothek: 1,25 % des Betrags (bis 2025: 1,45 %) plus je 1.825 DKK; Abgabe auf alte Hypotheken oft anrechenbar.",
+   "uk": "Реєстрація іпотеки: 1,25 % суми (до 2025 р. — 1,45 %) плюс 1 825 крон за кожну; збір за старі застави часто можна зарахувати."
+  },
+  "source": "https://skat.dk/erhverv/afgifter-paa-varer-og-ydelser-punktafgifter/nyhedsbrev-afgifter/tinglysningsafgift-ny-afgiftssats-pr-1-januar-2026",
+  "source_name": "Danish Tax Agency (Skattestyrelsen)",
+  "official": true,
+  "quote": "Den variable tinglysningsafgift for pant i fast ejendom og andele i andelsboligforeninger nedsættes pr. 1. januar 2026 fra 1,45 % til 1,25 %."
+ },
+ "early_repayment": {
+  "status": "practice",
+  "summary": {
+   "en": "No percentage cap found: most fixed-rate loans can be repaid at face value plus fees; others only by buying back bonds at market price.",
+   "de": "Keine Prozentgrenze gefunden: Die meisten Festzinskredite sind zum Nennwert plus Gebühren ablösbar, andere nur zum Anleihekurs.",
+   "uk": "Межі у відсотках не знайдено: більшість кредитів із фіксованою ставкою гасять за номіналом плюс збори, інші — за ринковою ціною облігацій."
+  },
+  "source": "https://www.nykredit.dk/globalassets/pdf-falles-dit-liv--din-virksomhed/priser-og-vilkar/laanguiden.pdf",
+  "source_name": "Nykredit (mortgage bank)",
+  "official": false,
+  "quote": "Fastforrentede obligationslån er konverterbare til kurs 100 efter opsigelse med to måneders varsel til termin"
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "A mortgage-bank loan may cover at most 80% of the home’s value; a dearer bank loan usually covers the rest up to 95%.",
+    "de": "Ein Hypothekenbankkredit deckt höchstens 80 % des Hauswerts; den Rest bis 95 % deckt meist ein teurerer Bankkredit.",
+    "uk": "Кредит realkredit покриває щонайбільше 80 % вартості житла; решту до 95 % зазвичай дає дорожчий банківський кредит."
+   },
+   "source": "https://www.dfsa.dk/Media/638459325037360382/MortgageCreditLoansandMortgageCreditBondsetcAct1.pdf",
+   "source_name": "Danish FSA: Mortgage-Credit Loans and Bonds Act (English translation)",
+   "official": true,
+   "quote": "Within a lending limit of 80 percent of the value of the property, loans may be granted for the following categories of property: 1) Owner-occupied all-year residences"
+  },
+  {
+   "status": "regulator",
+   "summary": {
+    "en": "Debt above 4 times gross income and loan above 60% of value: only fixed rates, or repayment loans with rates fixed for 5+ years.",
+    "de": "Schulden über dem 4-Fachen des Bruttoeinkommens und Kredit über 60 % des Werts: nur Festzins oder Tilgungskredit mit mindestens 5 Jahren Zinsbindung.",
+    "uk": "Борг понад 4 річні доходи до податків і кредит понад 60 % вартості: лише фіксована ставка або кредит із погашенням і фіксацією від 5 років."
+   },
+   "source": "https://www.nationalbanken.dk/da/viden-og-nyheder/publikationer-og-taler/analyse/2024/laaneregler-i-lyset-af-hoejere-renter",
+   "source_name": "Danmarks Nationalbank",
+   "official": true,
+   "quote": "Låntagere med en gældsfaktor større end 4 og en belåningsgrad over 60 pct. kan kun bevilges lån med fast rente med eller uden afdrag samt variabelt forrentede lån med afdrag og en rentebinding på minimum fem år."
+  },
+  {
+   "status": "regulator",
+   "summary": {
+    "en": "Greater Copenhagen and Aarhus: with debt above 5 times income, your net wealth must stay positive even if prices fall by 25%.",
+    "de": "Großraum Kopenhagen und Aarhus: Bei Schulden über dem 5-Fachen des Einkommens muss Ihr Nettovermögen auch bei 25 % Preisrückgang positiv bleiben.",
+    "uk": "Великий Копенгаген і Орхус: за боргу понад 5 річних доходів ваші чисті активи мають лишатися додатними, навіть якщо ціни впадуть на 25 %."
+   },
+   "source": "https://www.nationalbanken.dk/da/viden-og-nyheder/publikationer-og-taler/analyse/2024/laaneregler-i-lyset-af-hoejere-renter",
+   "source_name": "Danmarks Nationalbank",
+   "official": true,
+   "quote": "Hvis gældsfaktoren overstiger 5, skal formuen kunne klare et boligprisfald på 25 pct."
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "code": "LV",
+ "name": "Latvia",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "law",
+  "percent": 10,
+  "summary": {
+   "en": "At least 10% of the market value; 5% with a state (ALTUM) guarantee. Applies to loans from 100 minimum monthly wages.",
+   "de": "Mindestens 10 % des Marktwerts, mit staatlicher ALTUM-Garantie 5 %. Gilt für Kredite ab 100 Mindestmonatslöhnen.",
+   "uk": "Щонайменше 10 % ринкової вартості, з державною гарантією ALTUM – 5 %. Діє для кредитів від 100 мінімальних зарплат."
+  },
+  "source": "https://likumi.lv/ta/id/23309-pateretaju-tiesibu-aizsardzibas-likums",
+  "source_name": "Consumer Rights Protection Law, Section 8 (likumi.lv)",
+  "official": true,
+  "quote": "ne vairāk kā 90 procentu apmērā no attiecīgā nekustamā īpašuma tirgus vērtības, ja atmaksa nodrošināta ar nekustamā īpašuma hipotēku"
+ },
+ "max_term": {
+  "status": "regulator",
+  "years": 30,
+  "summary": {
+   "en": "At most 30 years; all exceptions together may make up 10% of a bank's new loans to individuals per quarter.",
+   "de": "Höchstens 30 Jahre; Ausnahmen dürfen zusammen 10 % der neuen Kredite an Privatpersonen je Quartal ausmachen.",
+   "uk": "Не більше 30 років; усі винятки разом – до 10 % нових кредитів фізичним особам за квартал."
+  },
+  "source": "https://likumi.lv/ta/id/348613",
+  "source_name": "Latvijas Banka, Credit Risk Management Regulation No 265",
+  "official": true,
+  "quote": "Fiziskajai personai piešķirtā kredīta mājokļa iegādei maksimālais atmaksas termiņš ir 30 gadu no līguma spēkā stāšanās datuma"
+ },
+ "max_payment_share": {
+  "status": "regulator",
+  "percent": 40,
+  "of": "net",
+  "summary": {
+   "en": "All loan payments up to 40% of net income, 45% for homes in energy class A+ to C; exceptions up to 10% of new loans.",
+   "de": "Alle Kreditraten höchstens 40 % des Nettoeinkommens, 45 % bei Energieklasse A+ bis C; Ausnahmen bis 10 % der Neukredite.",
+   "uk": "Усі кредитні платежі – до 40 % чистого доходу, 45 % для житла енергокласу A+–C; винятки – до 10 % нових кредитів."
+  },
+  "source": "https://likumi.lv/ta/id/348613",
+  "source_name": "Latvijas Banka, Credit Risk Management Regulation No 265",
+  "official": true,
+  "quote": "DSTI rādītājs pārsniedz 40 procentus vai šo noteikumu 67. punktā minētais DTI rādītājs pārsniedz koeficientu 6, aizņēmēja kredītspēja tiek vērtēta kā nepietiekama"
+ },
+ "max_debt_to_income": {
+  "status": "regulator",
+  "times": 6,
+  "of": "net",
+  "summary": {
+   "en": "Total debt up to 6 times annual net income, 8 times for homes in energy class A+ to C; exceptions up to 10% of new loans.",
+   "de": "Gesamtschuld höchstens 6 Jahresnettoeinkommen, 8 bei Energieklasse A+ bis C; Ausnahmen bis 10 % der Neukredite.",
+   "uk": "Загальний борг – до 6 річних чистих доходів, 8 для житла енергокласу A+–C; винятки – до 10 % нових кредитів."
+  },
+  "source": "https://likumi.lv/ta/id/348613",
+  "source_name": "Latvijas Banka, Credit Risk Management Regulation No 265",
+  "official": true,
+  "quote": "DTI rādītājs pārsniedz koeficientu 6, aizņēmēja kredītspēja tiek vērtēta kā nepietiekama"
+ },
+ "purchase_tax": {
+  "status": "law",
+  "brackets": [
+   {
+    "up_to": 3333333,
+    "percent": 1.5
+   },
+   {
+    "up_to": null,
+    "percent": 0
+   }
+  ],
+  "summary": {
+   "en": "1.5% land register fee, at most €50,000; families using state housing support pay 0.5% on the first €100,000.",
+   "de": "1,5 % Grundbuchgebühr, höchstens 50.000 €; Familien mit staatlicher Wohnförderung zahlen 0,5 % auf die ersten 100.000 €.",
+   "uk": "Держмито за земельну книгу 1,5 %, не більше 50 000 €; сім'ї з держпідтримкою платять 0,5 % з перших 100 000 €."
+  },
+  "source": "https://likumi.lv/ta/id/200087",
+  "source_name": "Cabinet Regulation No 1250 on land register state fees",
+  "official": true,
+  "quote": "1,5 % no nekustamā īpašuma vērtības ( euro ), ja īpašuma tiesības iegūst fiziska persona, bet ne vairāk kā 50 000 euro"
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "summary": {
+   "en": "If the sale is made as a notarial deed, the notary charges 0.5% of the price, at least €140, plus VAT; other costs could not be confirmed.",
+   "de": "Beim Kauf mit notarieller Urkunde nimmt der Notar 0,5 % des Preises, mindestens 140 €, plus MwSt.; weitere Kosten ließen sich nicht belegen.",
+   "uk": "За купівлі нотаріальним актом нотаріус бере 0,5 % ціни, щонайменше 140 €, плюс ПДВ; інші витрати підтвердити не вдалося."
+  },
+  "source": "https://likumi.lv/ta/id/259604",
+  "source_name": "likumi.lv",
+  "official": true,
+  "quote": "Zvērināti notāri šajos noteikumos noteiktajai zvērināta notāra atlīdzībai pieskaita pievienotās vērtības nodokļa summu"
+ },
+ "loan_tax": {
+  "status": "law",
+  "percent": 0.1,
+  "summary": {
+   "en": "State fee of 0.1% of the loan for registering the mortgage; families using state housing support are exempt.",
+   "de": "Staatsgebühr von 0,1 % der Kreditsumme für die Eintragung der Hypothek; Familien mit staatlicher Wohnförderung sind befreit.",
+   "uk": "Держмито 0,1 % суми кредиту за реєстрацію іпотеки; сім'ї з державною житловою підтримкою звільнені."
+  },
+  "source": "https://likumi.lv/ta/id/200087",
+  "source_name": "Cabinet Regulation No 1250 on land register state fees",
+  "official": true,
+  "quote": "Valsts nodevu par ķīlas tiesību nostiprināšanu zemesgrāmatā nosaka 0,1 % apmērā no aizdevuma līguma summas"
+ },
+ "early_repayment": {
+  "status": "law",
+  "max_percent": 1.0,
+  "summary": {
+   "en": "Fixed rate: at most 1%, 0.5% in the last year, free up to €9,960 in 12 months. Variable rate: free of charge.",
+   "de": "Festzins: höchstens 1 %, im letzten Jahr 0,5 %, bis 9.960 € in 12 Monaten kostenlos. Variabler Zins: kostenlos.",
+   "uk": "Фіксована ставка: не більше 1 %, в останній рік 0,5 %, до 9960 € за 12 місяців безкоштовно. Змінна ставка: безкоштовно."
+  },
+  "source": "https://likumi.lv/ta/id/285975",
+  "source_name": "Cabinet Regulation No 691 on consumer lending (likumi.lv)",
+  "official": true,
+  "quote": "1 % no kredīta summas, kas ir atmaksāta pirms termiņa, ja laikposms starp pirmstermiņa atmaksas dienu un kreditēšanas līguma darbības termiņa beigām pārsniedz vienu gadu"
+ },
+ "other": [
+  {
+   "status": "practice",
+   "summary": {
+    "en": "ALTUM guarantees part of the loan for families with children; in the Riga area 5–10% (up to €10,000) with one child, more with others.",
+    "de": "ALTUM bürgt für Familien mit Kindern für einen Teil des Kredits; im Raum Riga 5–10 % (bis 10.000 €) bei einem Kind, sonst mehr.",
+    "uk": "ALTUM гарантує частину кредиту сім'ям із дітьми; у Ризі та околицях 5–10 % (до 10 000 €) за однієї дитини, більше – за кількох."
+   },
+   "source": "https://www.altum.lv/en/services/individuals/housing-guarantees-for-families/",
+   "source_name": "ALTUM (state development finance institution)",
+   "official": true,
+   "quote": "Amount of guarantee is 5% up to 10% from the principal amount of the loan, and not exceeding EUR 10,000, if there is one child in the family"
+  },
+  {
+   "status": "regulator",
+   "summary": {
+    "en": "If you buy to rent out, the loan may not exceed 70% of the market value.",
+    "de": "Beim Kauf zur Vermietung darf der Kredit höchstens 70 % des Marktwerts betragen.",
+    "uk": "Якщо житло купують для здавання в оренду, кредит не може перевищувати 70 % ринкової вартості."
+   },
+   "source": "https://likumi.lv/ta/id/348613",
+   "source_name": "Latvijas Banka, Credit Risk Management Regulation No 265",
+   "official": true,
+   "quote": "Kredīta summa šādiem kredītiem nevar pārsniegt 70 procentus no šā kredīta nodrošinājuma"
+  }
+ ]
+}

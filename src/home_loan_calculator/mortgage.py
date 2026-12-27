@@ -9,6 +9,7 @@ from .loan import (
     Loan,
     LoanError,
     LoanType,
+    RateChange,
     annuity_principal,
     annuity_term,
     to_cents,
@@ -28,8 +29,7 @@ def resolve_loan(
     months: int | None = None,
     payment: Decimal | None = None,
     extra: Decimal = ZERO,
-    rate_change_after: int | None = None,
-    later_rate: Decimal | None = None,
+    rate_changes: tuple[RateChange, ...] = (),
 ) -> Loan:
     """Work out the missing one of loan amount, term and payment.
 
@@ -56,7 +56,7 @@ def resolve_loan(
         if principal < CENT:
             raise LoanError("this payment is too small to repay any loan", "payment")
     elif months is None:
-        if rate_change_after is not None or later_rate is not None:
+        if rate_changes:
             raise LoanError(
                 "a rate change needs the term: the new payment depends on the months left",
                 "rate_change_after",
@@ -67,9 +67,9 @@ def resolve_loan(
             if not extra:
                 raise
             hint = "this leaves out the extra payment, so add it to the monthly payment instead"
-            raise LoanError(f"{error}; {hint}", error.field) from None
+            raise LoanError(f"{error.template}; {hint}", error.field, **error.values) from None
 
-    return Loan(principal, interest, months, type, payment, extra, rate_change_after, later_rate)
+    return Loan(principal, interest, months, type, payment, extra, rate_changes)
 
 
 def summarize(
@@ -146,13 +146,16 @@ def summarize(
             "total_fees": total_fees,
             "total_cost": loan.total_paid + total_fees,
         }
-    if loan.rate_change_after is not None:
-        summary["rate_change_after_months"] = loan.rate_change_after
-        summary["later_interest_percent"] = loan.later_rate
-        # None when extra payments repay the loan before the rate changes.
-        summary["payment_after_rate_change"] = next(
-            (row.payment for row in schedule[loan.rate_change_after :]), None
-        )
+    if loan.rate_changes:
+        summary["rate_changes"] = [
+            {
+                "after_months": after,
+                "interest_percent": rate,
+                # None when extra payments repay the loan before the rate changes.
+                "payment": schedule[after].payment if after < len(schedule) else None,
+            }
+            for after, rate in loan.rate_changes
+        ]
     if home_price is not None:
         down_payment = home_price - loan.principal
         summary["home_price"] = home_price

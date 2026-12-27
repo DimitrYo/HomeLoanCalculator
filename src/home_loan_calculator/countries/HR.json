@@ -1,0 +1,154 @@
+{
+ "code": "HR",
+ "name": "Croatia",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "regulator",
+  "percent": 10,
+  "summary": {
+   "en": "The loan may not exceed 90% of the home's value; banks may exceed this for up to 10% of new lending, mostly for people's own homes.",
+   "de": "Der Kredit darf höchstens 90 % des Immobilienwerts betragen; bei bis zu 10 % der Neukredite, meist fürs Eigenheim, sind Ausnahmen erlaubt.",
+   "uk": "Кредит не може перевищувати 90 % вартості житла; виняток можливий для 10 % нових кредитів, переважно на власне житло."
+  },
+  "source": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2026_09_107_1290.html",
+  "source_name": "Croatian National Bank (HNB) decision, Narodne novine 107/2026",
+  "official": true,
+  "quote": "Obveznik primjene ove Odluke ne smije odobriti kredit potrošaču za koji je kao instrument osiguranja zasnovano založno pravo na nekretnini ili prijenos prava vlasništva na nekretnini radi osiguranja tražbine ako je LTV omjer veći od 90 %."
+ },
+ "max_term": {
+  "status": "regulator",
+  "years": 30,
+  "summary": {
+   "en": "A home loan may run for at most 30 years.",
+   "de": "Ein Wohnkredit darf höchstens 30 Jahre laufen.",
+   "uk": "Житловий кредит можна взяти щонайбільше на 30 років."
+  },
+  "source": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2026_09_107_1290.html",
+  "source_name": "Croatian National Bank (HNB) decision, Narodne novine 107/2026",
+  "official": true,
+  "quote": "Obveznik primjene ove Odluke može sklopiti ugovor o stambenom potrošačkom kreditu najdulje u trajanju do trideset godina."
+ },
+ "max_payment_share": {
+  "status": "regulator",
+  "percent": 45,
+  "of": "net",
+  "summary": {
+   "en": "All debt payments together may take at most 45% of net income; banks may exceed this for up to 10% of new home loans.",
+   "de": "Alle Kreditraten zusammen dürfen höchstens 45 % des Nettoeinkommens betragen; bei bis zu 10 % der neuen Wohnkredite sind Ausnahmen erlaubt.",
+   "uk": "Усі платежі за боргами разом не можуть перевищувати 45 % чистого доходу; виняток можливий для 10 % нових житлових кредитів."
+  },
+  "source": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2026_09_107_1290.html",
+  "source_name": "Croatian National Bank (HNB) decision, Narodne novine 107/2026",
+  "official": true,
+  "quote": "Obveznik primjene ove Odluke ne smije odobriti stambeni potrošački kredit ako je DSTI omjer veći od 45 %."
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "No limit on total debt relative to income; the central bank limits only the payment share, loan-to-value and term.",
+   "de": "Keine Grenze für die Gesamtschuld im Verhältnis zum Einkommen; die Zentralbank begrenzt nur Ratenanteil, Beleihung und Laufzeit.",
+   "uk": "Обмеження загального боргу відносно доходу немає; центробанк обмежує лише частку платежів, частку кредиту у вартості та строк."
+  },
+  "source": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2026_09_107_1290.html",
+  "source_name": "Croatian National Bank (HNB) decision, Narodne novine 107/2026",
+  "official": true,
+  "quote": "najveći dopušteni omjer mjesečnog troška otplate ukupnog duga potrošača i mjesečnog dohotka potrošača"
+ },
+ "purchase_tax": {
+  "status": "law",
+  "brackets": [
+   {
+    "up_to": null,
+    "percent": 3
+   }
+  ],
+  "summary": {
+   "en": "The buyer pays 3% of the market value; buyers under 45 can claim a refund for a first home.",
+   "de": "Käufer zahlen 3 % des Marktwerts; wer unter 45 ist, kann für das erste Eigenheim eine Erstattung beantragen.",
+   "uk": "Покупець сплачує 3 % ринкової вартості; покупці до 45 років можуть отримати відшкодування за перше житло."
+  },
+  "source": "https://porezna-uprava.gov.hr/hr/kupac-i-drugi-stjecatelj-nekretnine/4442",
+  "source_name": "Croatian Tax Administration (Porezna uprava)",
+  "official": true,
+  "quote": "Porez na promet nekretnina plaća se po stopi od 3% na tržišnu vrijednost nekretnine u trenutku nastanka porezne obveze."
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "amount": 40,
+  "summary": {
+   "en": "Court fees to register ownership: €30, plus €10 for the application unless a notary drew up or solemnised the contract; notary fees are extra.",
+   "de": "Gerichtsgebühr für die Eintragung: 30 €, dazu 10 € für den Antrag, außer der Vertrag wurde notariell errichtet oder bestätigt; Notarkosten extra.",
+   "uk": "Судовий збір за реєстрацію: 30 € і 10 € за заяву, якщо договір не складав і не посвідчував нотаріус; послуги нотаріуса окремо."
+  },
+  "source": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2026_05_50_624.html",
+  "source_name": "narodne-novine.nn.hr",
+  "official": true,
+  "quote": "Za podnesak kojim se traži upis u zemljišnu knjigu ili brisanje iz zemljišne knjige plaća se pristojba od 10,00 eura. ... Pristojba prema ovom Tar. br. plaća se uz pristojbu za podnesak."
+ },
+ "loan_tax": {
+  "status": "law",
+  "amount": 30,
+  "summary": {
+   "en": "No percentage tax on the loan was found; entering the mortgage in the land register costs a fixed €30 court fee.",
+   "de": "Eine prozentuale Steuer auf den Kredit wurde nicht gefunden; die Eintragung der Hypothek kostet pauschal 30 € Gerichtsgebühr.",
+   "uk": "Відсоткового податку на кредит не знайдено; за внесення іпотеки до земельної книги стягують фіксований збір 30 €."
+  },
+  "source": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2026_05_50_624.html",
+  "source_name": "Court fee tariff, Narodne novine 50/2026",
+  "official": true,
+  "quote": "Za odluku o prijedlogu za uknjižbu ili predbilježbu prava vlasništva i drugih stvarnih prava plaća se pristojba od 30,00 eura."
+ },
+ "early_repayment": {
+  "status": "law",
+  "max_percent": 0,
+  "summary": {
+   "en": "Lenders may not charge anything for repaying a home loan early, in part or in full.",
+   "de": "Für die teilweise oder vollständige vorzeitige Rückzahlung eines Wohnkredits darf nichts verlangt werden.",
+   "uk": "За часткове або повне дострокове погашення житлового кредиту банк не може стягувати жодної плати."
+  },
+  "source": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2026_08_86_1071.html",
+  "source_name": "Consumer Credit Act, Narodne novine 86/2026",
+  "official": true,
+  "quote": "Vjerovnik ne smije ugovoriti, niti tražiti, niti naplatiti naknadu za djelomičnu ili potpunu prijevremenu otplatu stambenog potrošačkog kredita."
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "Croatian citizens under 45 can get the 3% tax on a first home back, up to a cap; not if it is 50% dearer per m² or larger than the norm.",
+    "de": "Kroatische Staatsbürger unter 45 erhalten die 3 % Steuer fürs erste Eigenheim begrenzt zurück; nicht, wenn es je m² 50 % teurer oder 50 % größer ist als die Norm.",
+    "uk": "Громадянам Хорватії до 45 років повертають податок 3 % за перше житло в межах ліміту, але не якщо воно на 50 % дорожче за м² або більше за норму."
+   },
+   "source": "https://narodne-novine.nn.hr/eli/sluzbeni/2026/45/520",
+   "source_name": "Affordable Housing Act, Narodne novine 45/2026",
+   "official": true,
+   "quote": "Podnositelj zahtjeva koji je platio porez na promet nekretnina za prvu stambenu nekretninu ima pravo na isplatu potpore u visini poreza na promet nekretnina, a najviši iznos potpore može iznositi 3 % osnovice utvrđene u stavku 1. odnosno stavku 4. ovoga članka."
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "Lenders may not charge a fee for processing or approving a home loan.",
+    "de": "Für die Bearbeitung oder Bewilligung eines Wohnkredits darf keine Gebühr verlangt werden.",
+    "uk": "За розгляд або схвалення житлового кредиту банк не може брати комісію."
+   },
+   "source": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2026_08_86_1071.html",
+   "source_name": "Consumer Credit Act, Narodne novine 86/2026",
+   "official": true,
+   "quote": "Vjerovnik ne smije s potrošačem ugovoriti, niti tražiti, niti mu naplatiti naknadu za obradu i/ili odobravanje stambenog potrošačkog kredita."
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "A variable rate may not exceed the average rate on existing home loans of that kind by more than one third.",
+    "de": "Ein variabler Zins darf den Durchschnittszins bestehender Wohnkredite dieser Art höchstens um ein Drittel übersteigen.",
+    "uk": "Змінна ставка не може перевищувати середню ставку за чинними житловими кредитами цього виду більш ніж на третину."
+   },
+   "source": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2026_08_86_1071.html",
+   "source_name": "Consumer Credit Act, Narodne novine 86/2026",
+   "official": true,
+   "quote": "Gornja granica nominalne kamatne stope na stambeni potrošački kredit s ugovorenom promjenjivom kamatnom stopom u eurima i u švicarskim francima i u eurima s valutnom klauzulom u švicarskim francima ne smije biti viša od prosječne ponderirane kamatne stope na stanja takvih stambenih potrošačkih kredita odobrenih u Republici Hrvatskoj, određene za svaku od valuta, uvećane za jednu trećinu te prosječne ponderirane kamatne stope."
+  }
+ ]
+}

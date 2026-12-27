@@ -1,0 +1,162 @@
+{
+ "code": "ES",
+ "name": "Spain",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "practice",
+  "percent": 20,
+  "summary": {
+   "en": "Banks normally lend up to 80% of the appraised value, so expect to pay 20% yourself plus taxes and costs. It is not a legal limit.",
+   "de": "Banken finanzieren meist bis 80 % des Schätzwerts, rechnen Sie also mit 20 % Eigenkapital plus Steuern und Kosten. Kein gesetzliches Limit.",
+   "uk": "Банки зазвичай дають до 80 % оціночної вартості, тож потрібні 20 % власних коштів плюс податки й витрати. Це не вимога закону."
+  },
+  "source": "https://clientebancario.bde.es/pcb/es/blog/la-tasacion-no-solo-es-un-mero-tramite.html",
+  "source_name": "Bank of Spain, bank customer portal",
+  "official": true,
+  "quote": "La cuantía del préstamo hipotecario está vinculada directamente con el valor de tasación de la vivienda: normalmente, hasta un máximo del 80% de este."
+ },
+ "max_term": {
+  "status": "none",
+  "summary": {
+   "en": "No limit on the term is in force. The Bank of Spain may set one but has not activated it.",
+   "de": "Es gilt keine Höchstlaufzeit. Die Banco de España darf eine festlegen, hat das aber nicht getan.",
+   "uk": "Граничного строку немає. Банк Іспанії може його встановити, але цього не зробив."
+  },
+  "source": "https://www.bde.es/f/webbe/Secciones/Publicaciones/InformesBoletinesRevistas/InformesEstabilidadFinancera/26/IEF_2026_1_Cap6.pdf",
+  "source_name": "Bank of Spain, Financial Stability Report, spring 2026",
+  "official": true,
+  "quote": "el Banco de España mantiene el foco en los desarrollos metodológicos orientados a la adecuada calibración de estas medidas ante una eventual activación."
+ },
+ "max_payment_share": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "No binding limit on the payment compared with income; each bank decides. The Bank of Spain has not activated any such limit.",
+   "de": "Keine verbindliche Grenze für die Rate im Verhältnis zum Einkommen; jede Bank entscheidet selbst. Die Banco de España hat keine aktiviert.",
+   "uk": "Обов’язкового обмеження платежу відносно доходу немає; кожен банк вирішує сам. Банк Іспанії такого ліміту не ввів."
+  },
+  "source": "https://www.bde.es/f/webbe/Secciones/Publicaciones/InformesBoletinesRevistas/InformesEstabilidadFinancera/26/IEF_2026_1_Cap6.pdf",
+  "source_name": "Bank of Spain, Financial Stability Report, spring 2026",
+  "official": true,
+  "quote": "el Banco de España mantiene el foco en los desarrollos metodológicos orientados a la adecuada calibración de estas medidas ante una eventual activación."
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "No limit on the loan compared with income is in force; the Bank of Spain is still studying such limits.",
+   "de": "Es gilt keine Grenze für den Kredit im Verhältnis zum Einkommen; die Banco de España prüft solche Grenzen noch.",
+   "uk": "Обмеження кредиту відносно доходу немає; Банк Іспанії ще лише вивчає такі ліміти."
+  },
+  "source": "https://www.bde.es/f/webbe/Secciones/Publicaciones/InformesBoletinesRevistas/InformesEstabilidadFinancera/26/IEF_2026_1_Cap6.pdf",
+  "source_name": "Bank of Spain, Financial Stability Report, spring 2026",
+  "official": true,
+  "quote": "el Banco de España mantiene el foco en los desarrollos metodológicos orientados a la adecuada calibración de estas medidas ante una eventual activación."
+ },
+ "purchase_tax": {
+  "status": "law",
+  "place": {
+   "en": "Madrid",
+   "de": "Madrid",
+   "uk": "Мадрид"
+  },
+  "brackets": [
+   {
+    "up_to": 250000,
+    "percent": 5.4,
+    "whole_price": true
+   },
+   {
+    "up_to": null,
+    "percent": 6,
+    "whole_price": true
+   }
+  ],
+  "summary": {
+   "en": "Madrid region: 6%. A main home worth up to €250,000 gets 10% off the tax, so 5.4%. Large families pay 4%. Other regions differ.",
+   "de": "Region Madrid: 6 %. Für die Hauptwohnung bis 250.000 € gibt es 10 % Nachlass, also 5,4 %. Großfamilien: 4 %. Andere Regionen abweichend.",
+   "uk": "Регіон Мадрид: 6 %. Для основного житла до 250 000 € податок менший на 10 %, тобто 5,4 %. Багатодітні — 4 %. В інших регіонах інакше."
+  },
+  "source": "https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068",
+  "source_name": "Spanish Official Gazette (BOE), Madrid tax law, arts. 28, 29 and 30 bis",
+  "official": true,
+  "quote": "Las personas físicas que adquieran un inmueble que vaya a constituir su vivienda habitual podrán aplicar una bonificación del 10 por ciento de la cuota tributaria"
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "summary": {
+   "en": "Notary by a legal scale: €90 for the first €6,010, then 0.45% falling to 0.05% (0.03% above €601,012), plus copies and land registry.",
+   "de": "Notar nach gesetzlicher Staffel: 90 € für die ersten 6.010 €, dann 0,45 % bis 0,05 % (über 601.012 €: 0,03 %), plus Kopien und Register.",
+   "uk": "Нотаріус за законною шкалою: 90 € за перші 6010 €, далі від 0,45 % до 0,05 % (понад 601 012 € — 0,03 %), плюс копії та реєстр."
+  },
+  "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-28111",
+  "source_name": "Spanish Official Gazette (BOE), notary fee scale (Royal Decree 1426/1989)",
+  "official": true,
+  "quote": "e) Por el exceso comprendido entre 150.253,04 y 601.012,10 euros: 0,5 por mil."
+ },
+ "loan_tax": {
+  "status": "law",
+  "percent": 0,
+  "summary": {
+   "en": "You pay no tax on the mortgage loan: since November 2018 the stamp duty on the mortgage deed is paid by the lender.",
+   "de": "Sie zahlen keine Steuer auf den Hypothekarkredit: Die Stempelsteuer auf die Krediturkunde trägt seit November 2018 der Kreditgeber.",
+   "uk": "Ви не платите податку на іпотечний кредит: з листопада 2018 року гербовий збір за іпотечний договір сплачує кредитор."
+  },
+  "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1993-25359",
+  "source_name": "Spanish Official Gazette (BOE), transfer tax and stamp duty act, art. 29",
+  "official": true,
+  "quote": "Cuando se trate de escrituras de préstamo con garantía hipotecaria, se considerará sujeto pasivo al prestamista."
+ },
+ "early_repayment": {
+  "status": "law",
+  "max_percent": 2.0,
+  "summary": {
+   "en": "Fixed rate: up to 2% in the first 10 years, then 1.5%. Variable: 0.25% for 3 years or 0.15% for 5. Never above the lender's loss.",
+   "de": "Festzins: bis 2 % in den ersten 10 Jahren, dann 1,5 %. Variabel: 0,25 % für 3 oder 0,15 % für 5 Jahre. Nie über dem Verlust der Bank.",
+   "uk": "Фіксована ставка: до 2 % перші 10 років, далі 1,5 %. Змінна: 0,25 % протягом 3 або 0,15 % — 5 років. Не більше збитку банку."
+  },
+  "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+  "source_name": "Spanish Official Gazette (BOE), Law 5/2019, art. 23",
+  "official": true,
+  "quote": "con el límite del 2 por ciento del capital reembolsado anticipadamente"
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "You must receive the loan documents at least 10 calendar days before signing.",
+    "de": "Sie müssen die Kreditunterlagen mindestens 10 Kalendertage vor der Unterschrift erhalten.",
+    "uk": "Кредитні документи вам мають надати щонайменше за 10 календарних днів до підписання."
+   },
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+   "source_name": "Spanish Official Gazette (BOE), Law 5/2019, art. 14",
+   "official": true,
+   "quote": "con una antelación mínima de diez días naturales respecto al momento de la firma del contrato"
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "The lender pays the notary, registry and agency costs of the mortgage; you pay the appraisal and any copies you order.",
+    "de": "Der Kreditgeber zahlt Notar, Register und Bearbeitung der Hypothek; Sie zahlen die Schätzung und selbst bestellte Kopien.",
+    "uk": "Кредитор оплачує нотаріуса, реєстр і оформлення іпотеки; ви — оцінку житла та замовлені вами копії."
+   },
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+   "source_name": "Spanish Official Gazette (BOE), Law 5/2019, art. 14",
+   "official": true,
+   "quote": "Los gastos de tasación del inmueble corresponderán a prestatario y los de gestoría al prestamista."
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "State guarantee for a first home, up to age 35 or with children: up to 20% of the loan (25% if energy class A–D); income and price limits; to end 2027.",
+    "de": "Staatsgarantie für die erste eigene Wohnung, bis 35 Jahre oder mit Kindern: bis 20 % des Kredits (Energieklasse A–D 25 %), Einkommens-/Preisgrenzen, bis Ende 2027.",
+    "uk": "Держгарантія на перше житло, до 35 років або з дітьми: до 20 % кредиту (25 % для енергокласу A–D), є межі доходу й ціни, до кінця 2027 року."
+   },
+   "source": "https://www.boe.es/boe/dias/2026/07/02/pdfs/BOE-A-2026-14404.pdf",
+   "source_name": "Spanish Official Gazette (BOE), extension of the ICO guarantee line",
+   "official": true,
+   "quote": "se prorroga hasta el 31 de diciembre de 2027."
+  }
+ ]
+}

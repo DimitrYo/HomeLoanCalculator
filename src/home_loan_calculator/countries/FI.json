@@ -1,0 +1,154 @@
+{
+ "code": "FI",
+ "name": "Finland",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "regulator",
+  "percent": 5,
+  "first_buyer_percent": 5,
+  "summary": {
+   "en": "At least 5% for all buyers; for non-first homes this is temporary and will return to 10%. Other collateral can replace savings.",
+   "de": "Mindestens 5 % für alle; ab der zweiten Wohnung nur vorübergehend, danach wieder 10 %. Andere Sicherheiten zählen mit.",
+   "uk": "Щонайменше 5 % для всіх; для тих, хто купує не перше житло, це тимчасово, потім знову 10 %. Замість заощаджень можлива інша застава."
+  },
+  "source": "https://www.finanssivalvonta.fi/contentassets/36115c2715434f25b42f76a09b860677/mv_17122026/fivan_jk_paatos_q4_2026_fi.pdf",
+  "source_name": "Finnish Financial Supervisory Authority (FIN-FSA), decision of 17 December 2026",
+  "official": true,
+  "quote": "muiden kuin ensiasunnon hankintaa varten otettujen asuntoluottojen enimmäisluototussuhdetta 5 prosenttiyksiköllä 95 prosenttiin"
+ },
+ "max_term": {
+  "status": "law",
+  "years": 40,
+  "summary": {
+   "en": "At most 40 years (30 until May 2026); lenders may exceed this for 10% of their home lending per quarter.",
+   "de": "Höchstens 40 Jahre (bis Mai 2026: 30); Ausnahmen sind für 10 % der Wohnkredite je Quartal erlaubt.",
+   "uk": "Не більше 40 років (до червня 2026 – 30); винятки дозволені для 10 % житлових кредитів за квартал."
+  },
+  "source": "https://www.sttinfo.fi/tiedote/72271019/",
+  "source_name": "Bank of Finland, press release of 28 August 2026",
+  "official": true,
+  "quote": "Uusien asuntolainasopimusten enimmäistakaisinmaksuaika on rajattu 40 vuoteen kesäkuusta 2026 alkaen."
+ },
+ "max_payment_share": {
+  "status": "recommendation",
+  "percent": 60,
+  "of": "net",
+  "test": {
+   "min_rate": 6,
+   "max_years": 25
+  },
+  "summary": {
+   "en": "All loan costs up to 60% of net income, tested at 6% interest and 25 years at most; up to 15% of new lending may exceed this.",
+   "de": "Alle Kreditkosten höchstens 60 % des Nettoeinkommens, geprüft mit 6 % Zins und maximal 25 Jahren; Ausnahmen für bis zu 15 % der Neukredite.",
+   "uk": "Усі витрати на кредити – до 60 % чистого доходу за розрахунку зі ставкою 6 % і строком до 25 років; винятки – 15 % кредитів."
+  },
+  "source": "https://www.finanssivalvonta.fi/contentassets/3cad52bf3bfd473281cb49c2abca6a2f/mv_28092022/28092022_tarkennettu_maksuvarasuositus_en.pdf",
+  "source_name": "Finnish Financial Supervisory Authority (FIN-FSA)",
+  "official": true,
+  "quote": "no more than 60% of the applicant’s monthly net income."
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "Finland has no limit on total debt relative to income; the ESRB overview lists only down payment, payment and term rules.",
+   "de": "Finnland hat keine Grenze für die Gesamtschuld im Verhältnis zum Einkommen; es gibt nur Regeln für Beleihung, Rate und Laufzeit.",
+   "uk": "У Фінляндії немає ліміту загального боргу щодо доходу; є лише правила щодо внеску, платежу та строку."
+  },
+  "source": "https://www.esrb.europa.eu/national_policy/shared/pdf/esrb.measures_overview_macroprudential_measures.xlsx",
+  "source_name": "European Systemic Risk Board (ESRB), overview of national measures",
+  "official": true,
+  "quote": "The Finnish Financial Supervisory Authority FIN-FSA recommended that the stressed debt-service-to-income (DSTI) ratio should not exceed 60%."
+ },
+ "purchase_tax": {
+  "status": "law",
+  "brackets": [
+   {
+    "up_to": null,
+    "percent": 1.5
+   }
+  ],
+  "summary": {
+   "en": "1.5% for a flat (shares in a housing company), but 3% for a house with land; first-time buyers pay it too since 2024.",
+   "de": "1,5 % für eine Wohnung (Anteile an einer Wohnungsgesellschaft), aber 3 % für ein Haus mit Grundstück; seit 2024 zahlen auch Erstkäufer.",
+   "uk": "1,5 % за квартиру (частки житлової компанії), але 3 % за будинок із землею; з 2024 року платять і покупці першого житла."
+  },
+  "source": "https://www.vero.fi/en/individuals/property/transfer-tax/",
+  "source_name": "Finnish Tax Administration",
+  "official": true,
+  "quote": "Shares in a housing company or real estate company: 1.5%"
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "amount": 92,
+  "summary": {
+   "en": "Fixed fees, not a percentage: €92 to register a flat (€106 from 1 January 2027), €172 to register title to a house.",
+   "de": "Festbeträge statt Prozentsatz: 92 € für die Eintragung einer Wohnung (ab 1.1.2027: 106 €), 172 € für die Eintragung eines Hauses.",
+   "uk": "Фіксовані збори, а не відсоток: 92 € за реєстрацію квартири (з 01.01.2027 — 106 €), 172 € за реєстрацію права на будинок."
+  },
+  "source": "https://www.maanmittauslaitos.fi/en/topical_issues/changes-national-land-survey-finlands-prices-1-january-2026",
+  "source_name": "National Land Survey of Finland",
+  "official": true,
+  "quote": "Registration of title, public notice of registration of title, pro forma registration of title EUR 172",
+  "next": {
+   "from": "2027-01-01",
+   "amount": 106
+  }
+ },
+ "loan_tax": {
+  "status": "law",
+  "amount": 41,
+  "summary": {
+   "en": "Fixed fees, not a percentage: €41 to register a pledge on a flat (€43 from 1 January 2027), €47 per mortgage on a house.",
+   "de": "Festbeträge statt Prozentsatz: 41 € für die Verpfändung einer Wohnung (ab 1.1.2027: 43 €), 47 € je Hypothek auf ein Haus.",
+   "uk": "Фіксовані збори, а не відсоток: 41 € за заставу квартири (з 01.01.2027 — 43 €), 47 € за кожну іпотеку на будинок."
+  },
+  "source": "https://www.maanmittauslaitos.fi/en/topical_issues/changes-national-land-survey-finlands-prices-1-january-2026",
+  "source_name": "National Land Survey of Finland",
+  "official": true,
+  "quote": "Registration or changing of a pledge EUR 41",
+  "next": {
+   "from": "2027-01-01",
+   "amount": 43
+  }
+ },
+ "early_repayment": {
+  "status": "law",
+  "summary": {
+   "en": "No percentage cap: only if over €20,000 was lent at a rate fixed or reset every 3+ years, up to the lender's loss from lower rates.",
+   "de": "Keine Prozentgrenze: nur bei Krediten über 20.000 € mit Zinsbindung ab 3 Jahren oder Festzins, bis zum Zinsverlust der Bank.",
+   "uk": "Без межі у відсотках: лише для кредитів понад 20 000 € з фіксацією ставки (або переглядом раз на 3+ роки), до суми втрат банку."
+  },
+  "source": "https://www.kkv.fi/kuluttaja-asiat/luotot-ja-maksaminen/luotot/luoton-ennenaikainen-takaisinmaksu/",
+  "source_name": "Finnish Competition and Consumer Authority (KKV)",
+  "official": true,
+  "quote": "Korvauksena luotonantaja saa periä enintään korkotason alenemisesta johtuvan tappion jäljellä olevalta kiinteäkorkoiselta luottojaksolta tai viitekoron määräytymisjaksolta."
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "State guarantee for up to 20% of a home loan of at most 85% of the price; one-off fee of 2.5% of the guarantee, term up to 25 years.",
+    "de": "Staatsgarantie für bis zu 20 % eines Kredits von höchstens 85 % des Preises; einmalige Gebühr von 2,5 % der Garantiesumme, Laufzeit bis 25 Jahre.",
+    "uk": "Держгарантія до 20 % кредиту, що не перевищує 85 % ціни; разова плата 2,5 % від гарантії, строк до 25 років."
+   },
+   "source": "https://cdn.valtiokonttori.fi/wordpress/2018/08/Ohje-asuntolainojen-valtiontakauksista_01062026.pdf",
+   "source_name": "State Treasury of Finland (guidance of 1 June 2026)",
+   "official": true,
+   "quote": "Valtiontakauksesta peritään lainansaajalta takausmaksu, jonka määrä on 2,5 prosenttia"
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "Interest on a home loan can no longer be deducted from tax.",
+    "de": "Zinsen für den Wohnkredit sind nicht mehr steuerlich absetzbar.",
+    "uk": "Відсотки за житловим кредитом більше не можна віднімати від податку."
+   },
+   "source": "https://www.vero.fi/en/individuals/deductions/what-can-I-deduct/deduction-for-home-loan-interest/",
+   "source_name": "Finnish Tax Administration",
+   "official": true,
+   "quote": "If you have a home loan, you can no longer be given tax deductions for its interest expenses."
+  }
+ ]
+}

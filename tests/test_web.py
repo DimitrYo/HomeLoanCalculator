@@ -19,6 +19,7 @@ QUESTIONS = [
     "home-price=400000&down-payment=10%25&interest=6.5&payment=2500&mortgage-insurance=0.5",
     "home-price=400000&interest=3&years=20&type=diff&rate-change-after=10&later-rate=6,5",
     "home-price=400000&interest=3&years=20&fee=900&fee-percent=1&fee-monthly=5&fee-yearly=60",
+    "home-price=400000&down-payment=5%25&interest=3&years=40&country=AT&income=4000&first-home=yes",
 ]
 
 
@@ -59,7 +60,8 @@ def test_figures_the_page_shows(address):
 
 def test_page_uses_only_known_names(address):
     fields = set(re.findall(r'<(?:input|select)[^>]*\bname="([\w-]+)"', PAGE)) - {"mode"}
-    assert fields == web.OPTIONS
+    # The programme only fills in other fields.
+    assert fields - {"scheme", "scheme-age"} == web.OPTIONS
 
     known = set()
     for query in QUESTIONS:
@@ -67,6 +69,22 @@ def test_page_uses_only_known_names(address):
     used = set(re.findall(r"\bresult\.(\w+)", PAGE))
     assert used
     assert used <= known
+
+
+def test_page_holds_the_translations_and_countries(address):
+    text = re.search(r'id="data">(.*?)</script>', get(address)[1], re.DOTALL)[1]
+    data = json.loads(text)
+    assert data["translations"].keys() == {"de", "uk"}
+    assert len(data["countries"]) == 28
+    assert len(data["eoselia"]["groups"]) == 9
+
+
+def test_errors_can_be_translated(address):
+    body = get_error(f"{address}/calculate?home-price=abc&interest=5&years=1")[1]
+    assert body["template"].startswith('"{text}" is not an amount')
+    assert body["values"] == {"text": "abc"}
+    body = get_error(f"{address}/calculate?home-price=1000&interest=10&payment=5&extra=1")[1]
+    assert body["values"] == {"payment": 5, "interest": 8.33}
 
 
 def test_example_links_work(address):

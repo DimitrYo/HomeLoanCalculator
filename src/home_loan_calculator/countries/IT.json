@@ -1,0 +1,142 @@
+{
+ "code": "IT",
+ "name": "Italy",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "practice",
+  "percent": 20,
+  "summary": {
+   "en": "Lenders generally lend up to 80% of the appraised value, so expect to pay 20% yourself; more is possible with extra guarantees.",
+   "de": "Kreditgeber finanzieren meist bis 80 % des Schätzwerts, rechnen Sie also mit 20 % Eigenkapital; mehr geht mit Zusatzgarantien.",
+   "uk": "Зазвичай кредитують до 80 % оціночної вартості, тож власних коштів треба 20 %; більше можливо з додатковими гарантіями."
+  },
+  "source": "https://www.bancaditalia.it/pubblicazioni/guide-bi/guida-mutuo/Le-guide-della-Banca-d-Italia_Comprare-una-casa_Il-mutuo-ipotecario-in-parole-semplici.pdf",
+  "source_name": "Bank of Italy, home loan guide (February 2026)",
+  "official": true,
+  "quote": "In generale, l’intermediario concede un importo sulla base del valore dell’immobile da acquistare, che non supera l’80% del valore dell’immobile"
+ },
+ "max_term": {
+  "status": "none",
+  "summary": {
+   "en": "No limit on the term is in force. Home loans usually run for 5 to 30 years.",
+   "de": "Es gilt keine Höchstlaufzeit. Wohnkredite laufen in der Regel 5 bis 30 Jahre.",
+   "uk": "Граничного строку немає. Іпотеку зазвичай беруть на 5–30 років."
+  },
+  "source": "https://www.bancaditalia.it/pubblicazioni/guide-bi/guida-mutuo/index.html",
+  "source_name": "Bank of Italy",
+  "official": true,
+  "quote": "Il mutuo ipotecario è un finanziamento a medio-lungo termine, che in genere dura da 5 a 30 anni."
+ },
+ "max_payment_share": {
+  "status": "recommendation",
+  "percent": 33.3333333,
+  "of": "net",
+  "summary": {
+   "en": "The Bank of Italy's advice: the payment should not exceed one third of your disposable income. There is no binding limit.",
+   "de": "Rat der Banca d’Italia: Die Rate sollte ein Drittel des verfügbaren Einkommens nicht übersteigen. Eine verbindliche Grenze gibt es nicht.",
+   "uk": "Порада Банку Італії: платіж не має перевищувати третини наявного доходу. Обов’язкового обмеження немає."
+  },
+  "source": "https://www.bancaditalia.it/pubblicazioni/guide-bi/guida-mutuo/Le-guide-della-Banca-d-Italia_Comprare-una-casa_Il-mutuo-ipotecario-in-parole-semplici.pdf",
+  "source_name": "Bank of Italy, home loan guide (February 2026)",
+  "official": true,
+  "quote": "È ragionevole che la rata non superi un terzo del proprio reddito disponibile"
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "No limit: the Bank of Italy may set limits on loans compared with income or value, but has not activated any.",
+   "de": "Keine Grenze: Die Banca d’Italia darf Kredite nach Einkommen oder Wert begrenzen, hat das aber nicht getan.",
+   "uk": "Обмеження немає: Банк Італії може обмежити кредити відносно доходу чи вартості житла, але цього не зробив."
+  },
+  "source": "https://www.imf.org/-/media/files/publications/cr/2026/english/1itaea2026003.pdf",
+  "source_name": "International Monetary Fund, Italy financial stability assessment 2026",
+  "official": false,
+  "quote": "Borrower-based measures (BBMs) have been incorporated into the legal framework but have not yet been activated"
+ },
+ "purchase_tax": {
+  "status": "law",
+  "brackets": [
+   {
+    "up_to": null,
+    "percent": 2
+   }
+  ],
+  "minimum": 1000,
+  "summary": {
+   "en": "Private seller, main home: 2%, at least €1,000, on the cadastral value if you ask for it (usually below the price). Otherwise 9%.",
+   "de": "Kauf von privat, Erstwohnung: 2 %, mind. 1.000 €, auf Antrag vom Katasterwert (meist unter dem Preis). Sonst 9 %.",
+   "uk": "Купівля в приватної особи, основне житло: 2 %, щонайменше 1000 €, за заявою — з кадастрової вартості (зазвичай нижчої). Інакше 9 %."
+  },
+  "source": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2011-03-14;23~art10",
+  "source_name": "Normattiva, Italian law portal (Legislative Decree 23/2011, art. 10)",
+  "official": true,
+  "quote": "Se il trasferimento ha per oggetto case di abitazione, ad eccezione di quelle di categoria catastale A1, A8 e A9 , ove ricorrano le condizioni di cui alla nota II-bis) 2 per cento"
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "amount": 100,
+  "summary": {
+   "en": "Fixed €50 mortgage-registry tax and €50 cadastral tax, plus the notary's bill, for which you need a quote.",
+   "de": "Feste 50 € Hypothekarsteuer und 50 € Katastersteuer, dazu die Notarrechnung, für die Sie ein Angebot brauchen.",
+   "uk": "Фіксовані 50 € податку за реєстрацію та 50 € кадастрового податку, а також рахунок нотаріуса — попросіть кошторис."
+  },
+  "source": "https://www.notariato.it/wp-content/uploads/Guida-PRIMA_CASA-web-1-2025.pdf",
+  "source_name": "National Council of Italian Notaries, first-home guide 2025",
+  "official": false,
+  "quote": "Imposta catastale €. 50,00 €. 50,00"
+ },
+ "loan_tax": {
+  "status": "law",
+  "percent": 0.25,
+  "summary": {
+   "en": "Tax on the bank loan: 0.25% when buying a first home, declared in the loan deed; otherwise 2%. The bank deducts it from the loan.",
+   "de": "Steuer auf den Bankkredit: 0,25 % beim Kauf der Erstwohnung (Erklärung im Kreditvertrag), sonst 2 %. Die Bank behält sie ein.",
+   "uk": "Податок на банківський кредит: 0,25 % за купівлі першого житла (із заявою в договорі), інакше 2 %. Банк утримує його із суми."
+  },
+  "source": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1973-09-29;601~art18",
+  "source_name": "Normattiva, Italian law portal (Presidential Decree 601/1973, art. 18)",
+  "official": true,
+  "quote": "Qualora il finanziamento stesso non si riferisca all'acquisto della prima casa di abitazione, e delle relative pertinenze, l'aliquota si applica nella misura del 2 per cento"
+ },
+ "early_repayment": {
+  "status": "law",
+  "max_percent": 0,
+  "summary": {
+   "en": "No charge allowed: any clause making you pay for early repayment of a loan to buy or renovate a home is void, fixed or variable.",
+   "de": "Kein Entgelt erlaubt: Klauseln über Vorfälligkeitskosten bei Krediten für Kauf oder Umbau einer Wohnung sind nichtig, fest wie variabel.",
+   "uk": "Плата заборонена: умови про плату за дострокове погашення кредиту на купівлю чи ремонт житла недійсні за будь-якої ставки."
+  },
+  "source": "https://www.bancaditalia.it/compiti/vigilanza/intermediari/Testo-Unico-Bancario.pdf",
+  "source_name": "Bank of Italy, Consolidated Banking Act, art. 120-ter",
+  "official": true,
+  "quote": "E’ nullo qualunque patto o clausola, anche posteriore alla conclusione del contratto, con il quale si convenga che il mutuatario sia tenuto al pagamento di un compenso o penale o ad altra prestazione a favore del soggetto mutuante per l’estinzione anticipata o parziale dei mutui"
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "State guarantee fund for first homes: loans up to €250,000, for people under 36, young couples and other groups, until 31 December 2027.",
+    "de": "Staatlicher Garantiefonds für die Erstwohnung: Kredite bis 250.000 €, für unter 36-Jährige, junge Paare u. a., bis 31. Dezember 2027.",
+    "uk": "Державний гарантійний фонд для першого житла: кредити до 250 000 €, для осіб до 36 років, молодих пар та ін., до 31 грудня 2027 року."
+   },
+   "source": "https://www.camera.it/temiap/2026/06/30/OCD177-9092.pdf",
+   "source_name": "Italian Chamber of Deputies, report on the first-home guarantee fund (2026)",
+   "official": true,
+   "quote": "ai giovani che non hanno compiuto trentasei anni di età"
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "You can move the loan to another bank at any time free of charge; the old bank may not block it.",
+    "de": "Sie können den Kredit jederzeit kostenlos zu einer anderen Bank übertragen; die alte Bank darf das nicht verhindern.",
+    "uk": "Кредит можна будь-коли безкоштовно перевести до іншого банку; попередній банк не має права перешкоджати."
+   },
+   "source": "https://www.bancaditalia.it/pubblicazioni/guide-bi/guida-mutuo/Le-guide-della-Banca-d-Italia_Comprare-una-casa_Il-mutuo-ipotecario-in-parole-semplici.pdf",
+   "source_name": "Bank of Italy, home loan guide (February 2026)",
+   "official": true,
+   "quote": "È possibile in qualunque momento trasferire il finanziamento presso un altro intermediario, senza alcuna spesa o penalità."
+  }
+ ]
+}

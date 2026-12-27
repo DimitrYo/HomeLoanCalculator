@@ -10,13 +10,16 @@ import sys
 import traceback
 import webbrowser
 from collections.abc import Sequence
+from functools import cache
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
 from urllib.parse import parse_qsl, urlsplit
 
+from . import countries
 from .cli import build_parser, calculate, write_csv
 from .loan import Loan, LoanError
+from .messages import UserError
 
 # HOME on a phone keypad. A fixed port keeps bookmarks and reloads working.
 DEFAULT_PORT = 4663
@@ -31,6 +34,13 @@ OPTIONS = {
     "extra",
     "rate-change-after",
     "later-rate",
+    "rate-change-after-2",
+    "later-rate-2",
+    "country",
+    "income",
+    "other-loans",
+    "first-home",
+    "purchase-tax",
     "property-tax",
     "insurance",
     "mortgage-insurance",
@@ -65,8 +75,32 @@ def calculate_query(query: str) -> tuple[Loan, dict]:
             [f"--{name}={value}" for name, value in values.items()]
         )
     except argparse.ArgumentError as error:
-        raise LoanError(error.message, error.argument_name.removeprefix("--")) from None
+        field = error.argument_name.removeprefix("--")
+        # The option's own error can be translated; argparse only keeps its text.
+        cause = getattr(error.__context__, "__cause__", None)
+        if isinstance(cause, UserError):
+            raise LoanError(cause.template, field, **cause.values) from None
+        raise LoanError("{message}", field, message=error.message) from None
     return calculate(args, include_schedule=True)
+
+
+@cache
+def page() -> str:
+    """The page, with the translations and the names of the countries in it."""
+    folder = files(__package__)
+    data = {
+        "translations": json.loads(folder.joinpath("translations.json").read_text("utf-8")),
+        "countries": {
+            code: {
+                "income": countries.income_kind(code),
+                "currency": countries.load(code)["currency"],
+            }
+            for code in countries.CODES
+        },
+        "eoselia": json.loads(folder.joinpath("eoselia.json").read_text("utf-8")),
+    }
+    text = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    return folder.joinpath("page.html").read_text("utf-8").replace("{{data}}", text)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -80,19 +114,20 @@ class Handler(BaseHTTPRequestHandler):
             self._answer()
         except LoanError as error:
             field = error.field and error.field.replace("_", "-")
-            self._send_json({"error": str(error), "field": field}, HTTPStatus.BAD_REQUEST)
+            details = {"field": field, "template": error.template, "values": error.values}
+            self._send_json({"error": str(error), **details}, HTTPStatus.BAD_REQUEST)
         except ConnectionError:
             raise
         except Exception:
             traceback.print_exc()
             message = "something went wrong; the details are in the calculator's window"
-            self._send_json({"error": message, "field": None}, HTTPStatus.INTERNAL_SERVER_ERROR)
+            answer = {"error": message, "field": None, "template": message}
+            self._send_json(answer, HTTPStatus.INTERNAL_SERVER_ERROR)
 
     def _answer(self) -> None:
         url = urlsplit(self.path)
         if url.path == "/":
-            page = files(__package__).joinpath("page.html").read_text("utf-8")
-            self._send(page, "text/html")
+            self._send(page(), "text/html")
         elif url.path == "/calculate":
             self._send_json(calculate_query(url.query)[1])
         elif url.path == "/schedule.csv":
@@ -112,6 +147,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Security-Policy", CONTENT_SECURITY_POLICY)
+        self.send_header("Referrer-Policy", "no-referrer")
         self.end_headers()
         self.wfile.write(body)
 

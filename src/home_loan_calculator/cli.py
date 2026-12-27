@@ -1,18 +1,24 @@
 """Command-line interface."""
 
 import argparse
+import contextlib
 import csv
 import json
 import sys
 from collections.abc import Callable, Sequence
 from dataclasses import asdict, fields
 from decimal import Decimal
+from functools import wraps
 from importlib.metadata import version
-from typing import TextIO
+from typing import TextIO, TypeVar
 
-from .loan import CENT, MAX_MONTHS, ZERO, Installment, Loan, LoanError, to_cents
+from . import countries
+from .loan import CENT, MAX_MONTHS, ZERO, Installment, Loan, LoanError, RateChange, to_cents
+from .messages import UserError
 from .mortgage import resolve_loan, summarize
 from .parsing import parse_amount, parse_decimal
+
+T = TypeVar("T")
 
 EPILOG = """\
 Give any two of loan amount, term and payment; the third is calculated.
@@ -26,53 +32,73 @@ examples:
 """
 
 
-def _number(text: str, parse: Callable[[str], Decimal] = parse_decimal) -> Decimal:
-    try:
-        value = parse(text)
-    except ValueError as error:
-        raise argparse.ArgumentTypeError(str(error)) from None
+def _option(read: Callable[[str], T]) -> Callable[[str], T]:
+    """Let argparse show the errors of `read`."""
+
+    @wraps(read)
+    def wrapper(text: str) -> T:
+        try:
+            return read(text)
+        except UserError as error:
+            raise argparse.ArgumentTypeError(str(error)) from error
+
+    return wrapper
+
+
+def _read(text: str, parse: Callable[[str], Decimal]) -> Decimal:
+    value = parse(text)
     if value >= 10**12:
-        raise argparse.ArgumentTypeError("is too large")
+        raise UserError("is too large")
     return value
 
 
+@_option
+def _number(text: str) -> Decimal:
+    return _read(text, parse_decimal)
+
+
+@_option
 def _money(text: str) -> Decimal:
-    return to_cents(_number(text, parse_amount))
+    return to_cents(_read(text, parse_amount))
 
 
+@_option
 def _positive_money(text: str) -> Decimal:
-    value = _money(text)
+    value = to_cents(_read(text, parse_amount))
     if value < CENT:
-        raise argparse.ArgumentTypeError("must be at least 0.01")
+        raise UserError("must be at least 0.01")
     return value
 
 
+@_option
 def _months(text: str) -> int:
     try:
         value = int(text)
     except ValueError:
-        raise argparse.ArgumentTypeError(f"{text!r} is not a whole number") from None
+        raise UserError('"{text}" is not a whole number', text=text) from None
     if not 1 <= value <= MAX_MONTHS:
-        raise argparse.ArgumentTypeError(f"must be between 1 and {MAX_MONTHS} months")
+        raise UserError("must be between 1 and 1200 months")
     return value
 
 
+@_option
 def _years(text: str) -> int:
-    months = _number(text) * 12
+    months = _read(text, parse_decimal) * 12
     whole = round(months)
     # 22.67 years is 22 years 8 months.
     if abs(months - whole) > Decimal("0.06"):
-        raise argparse.ArgumentTypeError("must come to whole months, such as 30, 7.5 or 22.67")
+        raise UserError("must come to whole months, such as 30, 7.5 or 22.67")
     if not 1 <= whole <= MAX_MONTHS:
-        raise argparse.ArgumentTypeError(f"must be between 1 month and {MAX_MONTHS // 12} years")
+        raise UserError("must be between 1 month and 100 years")
     return whole
 
 
+@_option
 def _down_payment(text: str) -> tuple[Decimal, bool]:
     """Return the number and whether it is a percentage."""
     if text.rstrip().endswith("%"):
-        return _number(text), True
-    return _money(text), False
+        return _read(text, parse_decimal), True
+    return to_cents(_read(text, parse_amount)), False
 
 
 def build_parser(
@@ -130,18 +156,19 @@ def build_parser(
         help="extra paid towards the principal every month",
     )
 
-    loan.add_argument(
-        "--rate-change-after",
-        type=_years,
-        metavar="YEARS",
-        help="years until the interest rate changes to --later-rate",
-    )
-    loan.add_argument(
-        "--later-rate",
-        type=_number,
-        metavar="PERCENT",
-        help="yearly interest rate after the change",
-    )
+    for suffix, change in ("", "the"), ("-2", "a second"):
+        loan.add_argument(
+            f"--rate-change-after{suffix}",
+            type=_years,
+            metavar="YEARS",
+            help=f"years from the start until the interest rate changes to --later-rate{suffix}",
+        )
+        loan.add_argument(
+            f"--later-rate{suffix}",
+            type=_number,
+            metavar="PERCENT",
+            help=f"yearly interest rate after {change} change",
+        )
 
     costs = parser.add_argument_group("other home costs")
     costs.add_argument(
@@ -181,6 +208,40 @@ def build_parser(
         help="fee for every year the loan has started",
     )
 
+    rules = parser.add_argument_group("rules of a country")
+    rules.add_argument(
+        "--country",
+        type=str.upper,
+        choices=countries.CODES,
+        metavar="CODE",
+        help="check the loan against the rules of an EU country or Ukraine, such as AT or UA",
+    )
+    rules.add_argument(
+        "--income",
+        type=_positive_money,
+        metavar="AMOUNT",
+        help="your income per month: net, or gross in countries that count gross income",
+    )
+    rules.add_argument(
+        "--other-loans",
+        type=_money,
+        default=ZERO,
+        metavar="AMOUNT",
+        help="what you pay per month for other loans",
+    )
+    rules.add_argument(
+        "--first-home",
+        choices=["no", "yes"],
+        default="no",
+        help="yes if you have never owned a home (default: no)",
+    )
+    rules.add_argument(
+        "--purchase-tax",
+        type=_number,
+        metavar="PERCENT",
+        help="tax on buying a home where you live, if it differs from the country's usual rate",
+    )
+
     output = parser.add_argument_group("output")
     output.add_argument("--schedule", action="store_true", help="also print every payment")
     output.add_argument(
@@ -190,6 +251,25 @@ def build_parser(
         help="text (default), json (everything) or csv (the payment schedule)",
     )
     return parser
+
+
+def _rate_changes(args: argparse.Namespace) -> tuple[RateChange, ...]:
+    changes = []
+    for suffix in ("", "_2"):
+        after = getattr(args, f"rate_change_after{suffix}")
+        rate = getattr(args, f"later_rate{suffix}")
+        if after is None and rate is None:
+            continue
+        if suffix and not changes:
+            raise LoanError("enter the first change before the second", "rate_change_after")
+        if rate is None:
+            raise LoanError("also enter the new interest rate", f"later_rate{suffix}")
+        if after is None:
+            raise LoanError(
+                "also enter when the interest rate changes", f"rate_change_after{suffix}"
+            )
+        changes.append((after, rate))
+    return tuple(changes)
 
 
 def calculate(args: argparse.Namespace, *, include_schedule: bool = False) -> tuple[Loan, dict]:
@@ -206,10 +286,9 @@ def calculate(args: argparse.Namespace, *, include_schedule: bool = False) -> tu
         months=args.periods,
         payment=args.payment,
         extra=args.extra,
-        rate_change_after=args.rate_change_after,
-        later_rate=args.later_rate,
+        rate_changes=_rate_changes(args),
     )
-    return loan, summarize(
+    summary = summarize(
         loan,
         home_price=args.home_price,
         property_tax=args.property_tax,
@@ -221,6 +300,18 @@ def calculate(args: argparse.Namespace, *, include_schedule: bool = False) -> tu
         fee_yearly=args.fee_yearly,
         include_schedule=include_schedule,
     )
+    if args.country:
+        summary["country"] = countries.check(
+            loan,
+            args.country,
+            home_price=args.home_price,
+            income=args.income,
+            other_loans=args.other_loans,
+            first_home=args.first_home == "yes",
+            one_off_fees=summary.get("one_off_fees", ZERO),
+            tax_percent=args.purchase_tax,
+        )
+    return loan, summary
 
 
 def _term(months: int) -> str:
@@ -248,13 +339,13 @@ def render_summary(summary: dict) -> str:
         ("Term", _term(summary["term_months"])),
         (f"{first_label} with extra" if extra else first_label, summary["first_payment"]),
     ]
-    if "rate_change_after_months" in summary:
+    for change in summary.get("rate_changes", ()):
         rows += [
-            ("Rate changes after", _term(summary["rate_change_after_months"])),
-            ("New interest rate", f"{summary['later_interest_percent']:f}%"),
+            ("Rate changes after", _term(change["after_months"])),
+            ("New interest rate", f"{change['interest_percent']:f}%"),
         ]
-        if summary["payment_after_rate_change"] is not None:
-            rows.append(("First payment after change", summary["payment_after_rate_change"]))
+        if change["payment"] is not None:
+            rows.append(("First payment after change", change["payment"]))
     rows += [
         ("Last payment", summary["last_payment"]),
         ("Total interest", summary["total_interest"]),
@@ -298,6 +389,22 @@ def render_summary(summary: dict) -> str:
     return "\n".join(f"{label:<30}{value:>{width}}" for label, value in cells)
 
 
+def render_country(result: dict) -> str:
+    lines = [f"Rules in {result['name']}, checked on {result['checked']}. Not legal advice."]
+    for limit in result["limits"]:
+        verdict = {True: "ok", False: "OUTSIDE", None: "info"}[limit["ok"]]
+        lines.append(f"[{verdict}] {limit['summary']['en']}")
+    if "cash" in result:
+        place = f" (tax as in {result['tax_place']['en']})" if "tax_place" in result else ""
+        lines += ["", f"Money you need to buy, about{place}"]
+        lines += [
+            f"{item['id'].replace('_', ' ').capitalize():<30}{item['amount']:>16,.2f}"
+            for item in result["cash"]
+        ]
+        lines.append(f"{'Total':<30}{result['cash_total']:>16,.2f}")
+    return "\n".join(lines)
+
+
 def render_schedule(schedule: Sequence[Installment]) -> str:
     columns = [field.name for field in fields(Installment)]
     lines = [f"{columns[0]:>5}" + "".join(f"{name:>16}" for name in columns[1:])]
@@ -316,6 +423,14 @@ def write_csv(schedule: Sequence[Installment], file: TextIO) -> None:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    about_rules = args.income, args.other_loans, args.purchase_tax, args.first_home == "yes"
+    if not args.country and any(about_rules):
+        parser.error(
+            "--income, --other-loans, --purchase-tax and --first-home need --country, such as AT"
+        )
+    # Redirected output may use an old encoding, without some letters of the rules.
+    with contextlib.suppress(AttributeError):
+        sys.stdout.reconfigure(errors="replace")
     try:
         loan, summary = calculate(args, include_schedule=args.schedule)
     except LoanError as error:
@@ -327,6 +442,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(json.dumps(summary, indent=2, default=float))
     else:
         print(render_summary(summary))
+        if "country" in summary:
+            print()
+            print(render_country(summary["country"]))
         if args.schedule:
             print()
             print(render_schedule(loan.schedule))

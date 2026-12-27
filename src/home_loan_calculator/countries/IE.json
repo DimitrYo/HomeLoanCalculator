@@ -1,0 +1,166 @@
+{
+ "code": "IE",
+ "name": "Ireland",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "regulator",
+  "percent": 10,
+  "first_buyer_percent": 10,
+  "summary": {
+   "en": "At least 10% deposit for first-time and later buyers of a home to live in; lenders may exceed the limits for 15% of lending.",
+   "de": "Mindestens 10 % Eigenkapital für Erst- und Folgekäufer bei Eigennutzung; 15 % des Kreditvolumens dürfen die Grenzen überschreiten.",
+   "uk": "Щонайменше 10 % власних коштів для першої та наступних купівель житла для себе; 15 % обсягу кредитів можуть бути понад ліміти."
+  },
+  "source": "https://www.centralbank.ie/consumer-hub/explainers/what-are-the-mortgage-measures",
+  "source_name": "Central Bank of Ireland",
+  "official": true,
+  "quote": "First-time-buyers and second/subsequent buyers need to have a minimum deposit of 10%"
+ },
+ "max_term": {
+  "status": "practice",
+  "years": 35,
+  "summary": {
+   "en": "No legal limit found; the big banks lend for up to 35 years, usually ending by about age 70. A few lenders go to 40 years.",
+   "de": "Keine gesetzliche Grenze gefunden; Großbanken bieten bis zu 35 Jahre, meist bis zum Alter von etwa 70 Jahren. Einzelne Anbieter gehen bis 40 Jahre.",
+   "uk": "Законодавчої межі не знайдено; великі банки дають кредит на строк до 35 років, зазвичай із погашенням приблизно до 70-річного віку. Окремі кредитори — до 40 років."
+  },
+  "source": "https://personalbanking.bankofireland.com/borrow/mortgages/",
+  "source_name": "Bank of Ireland",
+  "official": false,
+  "quote": "Mortgages of up to 35 years are available to first-time buyers, movers, and switchers."
+ },
+ "max_payment_share": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "No official cap on the payment share; the central bank limits only loan-to-income and loan-to-value. Lenders test affordability.",
+   "de": "Keine amtliche Obergrenze für die Rate; die Zentralbank begrenzt nur den Kredit nach Einkommen und Immobilienwert. Banken prüfen, ob Sie ihn sich leisten können.",
+   "uk": "Офіційної межі частки платежу немає; центробанк обмежує лише кредит щодо доходу й вартості. Банки самі перевіряють платоспроможність."
+  },
+  "source": "https://www.centralbank.ie/consumer-hub/explainers/what-are-the-mortgage-measures",
+  "source_name": "Central Bank of Ireland",
+  "official": true,
+  "quote": "The measures set limits1 on the amount of money that can be borrowed to buy residential property using:"
+ },
+ "max_debt_to_income": {
+  "status": "regulator",
+  "times": 3.5,
+  "first_buyer_times": 4,
+  "of": "gross",
+  "summary": {
+   "en": "Loan up to 4 times gross yearly income for first-time buyers, 3.5 times for others; 15% of lending to each group may exceed the limits.",
+   "de": "Kredit bis zum 4-Fachen des Bruttojahreseinkommens für Erstkäufer, sonst bis zum 3,5-Fachen; je 15 % des Volumens dürfen darüber liegen.",
+   "uk": "Кредит до 4 річних доходів до податків для першої купівлі, 3,5 — для інших; 15 % кредитів кожній групі можуть бути понад ліміт."
+  },
+  "source": "https://www.centralbank.ie/consumer-hub/explainers/what-are-the-mortgage-measures",
+  "source_name": "Central Bank of Ireland",
+  "official": true,
+  "quote": "The LTI limit restricts the amount of money you can borrow to a maximum of 4 times gross income for first-time-buyers and 3.5 times gross income for second/subsequent buyers."
+ },
+ "purchase_tax": {
+  "status": "law",
+  "brackets": [
+   {
+    "up_to": 1000000,
+    "percent": 1
+   },
+   {
+    "up_to": 1500000,
+    "percent": 2
+   },
+   {
+    "up_to": null,
+    "percent": 6
+   }
+  ],
+  "summary": {
+   "en": "Stamp duty: 1% up to €1 million, 2% on the part from €1 to €1.5 million, 6% on the part above that.",
+   "de": "Stempelsteuer: 1 % bis 1 Mio. €, 2 % auf den Teil von 1 bis 1,5 Mio. €, 6 % auf den Teil darüber.",
+   "uk": "Гербовий збір: 1 % до 1 млн €, 2 % на частину від 1 до 1,5 млн €, 6 % на частину понад 1,5 млн €."
+  },
+  "source": "https://www.revenue.ie/en/property/stamp-duty/residential-property/rates.aspx",
+  "source_name": "Revenue (Irish Tax and Customs)",
+  "official": true,
+  "quote": "6% on any consideration over €1.5 million."
+ },
+ "other_purchase_costs": {
+  "status": "practice",
+  "summary": {
+   "en": "No fixed rate: buyers paid €4,524 on average in a 2025 survey for their solicitor, including land registration fees, searches and VAT.",
+   "de": "Kein fester Satz: Käufer zahlten laut Umfrage 2025 im Schnitt 4.524 € für den Anwalt, samt Grundbuchgebühr, Recherchen und MwSt.",
+   "uk": "Фіксованої ставки немає: за опитуванням 2025 р. юристу платили в середньому 4 524 € разом із реєстрацією, перевірками та ПДВ."
+  },
+  "source": "https://www.ccpc.ie/business/wp-content/uploads/sites/3/2025/10/CCPC-Conveyancing-Research-Publication.pdf",
+  "source_name": "Competition and Consumer Protection Commission (CCPC)",
+  "official": true,
+  "quote": "80% were able to report how much they had paid their solicitor and on average paid €4,524."
+ },
+ "loan_tax": {
+  "status": "none",
+  "percent": 0,
+  "summary": {
+   "en": "No stamp duty on mortgages since December 2006. Registering the mortgage costs €175, or nothing if filed online by 31 Dec 2026.",
+   "de": "Seit Dezember 2006 keine Stempelsteuer auf Hypotheken. Eintragung 175 €, bei Online-Antrag bis 31.12.2026 kostenlos.",
+   "uk": "Гербового збору на іпотеку немає з грудня 2006 р. Реєстрація іпотеки — 175 €, а онлайн до 31.12.2026 безкоштовно."
+  },
+  "source": "https://www.irishstatutebook.ie/eli/2007/act/11/section/100/enacted/en/html",
+  "source_name": "Irish Statute Book: Finance Act 2007, section 100",
+  "official": true,
+  "quote": "by deleting “MORTGAGE, BOND, DEBENTURE, COVENANT (except a marketable security) which is a security for the payment or repayment of money which is a charge or incumbrance on property situated in the State",
+  "next": {
+   "from": "2027-01-01",
+   "amount": 175
+  }
+ },
+ "early_repayment": {
+  "status": "law",
+  "summary": {
+   "en": "Variable rate: no charge. Fixed rate: no percentage cap, but the charge may not exceed the lender’s financial loss.",
+   "de": "Variabler Zins: keine Gebühr. Fester Zins: keine Obergrenze in Prozent, aber höchstens der finanzielle Schaden der Bank.",
+   "uk": "Змінна ставка: без комісії. Фіксована: межі у відсотках немає, але не більше за фінансові збитки банку."
+  },
+  "source": "https://www.irishstatutebook.ie/eli/2016/si/142/made/en/print",
+  "source_name": "Irish Statute Book: S.I. No. 142/2016, regulation 26",
+  "official": true,
+  "quote": "any such compensation shall not exceed the financial loss of the creditor."
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "Life cover that repays the loan on death (mortgage protection) is compulsory for a home to live in, with exceptions, e.g. over age 50.",
+    "de": "Eine Risikolebensversicherung zur Kreditablösung ist bei Eigennutzung Pflicht, mit Ausnahmen, z. B. für über 50-Jährige.",
+    "uk": "Для житла для себе обов’язкове страхування життя, що погашає кредит у разі смерті; є винятки, напр. для осіб понад 50 років."
+   },
+   "source": "https://www.irishstatutebook.ie/eli/1995/act/24/section/126/enacted/en/html",
+   "source_name": "Irish Statute Book: Consumer Credit Act 1995, section 126",
+   "official": true,
+   "quote": "a mortgage lender shall arrange, through an insurer or an insurance intermediary, a life assurance policy providing, in the event of the death of a borrower before a housing loan made by the mortgage lender has been repaid"
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "The Help to Buy scheme (up to €35,000 since 7 October 2026) covers only new homes and self-builds, not the purchase of an existing home.",
+    "de": "Die Förderung „Help to Buy“ (seit 7.10.2026 bis 35.000 €) gilt nur für Neubau und Eigenbau, nicht für bestehende Häuser.",
+    "uk": "Програма Help to Buy (з 07.10.2026 — до 35 000 €) діє лише для нового житла та самостійного будівництва, не для вторинного."
+   },
+   "source": "https://www.revenue.ie/en/property/help-to-buy-incentive/how-much-can-you-claim.aspx",
+   "source_name": "revenue.ie",
+   "official": true,
+   "quote": "up to €35,000 further enhanced relief for applications between 7 October 2026 and 31 December 2029."
+  },
+  {
+   "status": "regulator",
+   "summary": {
+    "en": "Bridging loans of up to 18 months, for buying before the old home is sold, are exempt from the loan-to-income limit since April 2026.",
+    "de": "Zwischenkredite bis 18 Monate, für den Kauf vor dem Verkauf des alten Hauses, sind seit April 2026 von der Kreditgrenze nach Einkommen ausgenommen.",
+    "uk": "Проміжні кредити до 18 місяців, щоб купити житло до продажу старого, з квітня 2026 р. не підпадають під ліміт кредиту відносно доходу."
+   },
+   "source": "https://www.centralbank.ie/docs/default-source/financial-system/financial-stability/macroprudential-policy/mortgage-measures/si-141-of-2026.pdf",
+   "source_name": "Central Bank of Ireland: S.I. No. 141/2026",
+   "official": true,
+   "quote": "Paragraph 1(a) shall not apply to a principal home bridging loan."
+  }
+ ]
+}

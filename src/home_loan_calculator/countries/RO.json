@@ -1,0 +1,156 @@
+{
+ "code": "RO",
+ "name": "Romania",
+ "currency": "RON",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "regulator",
+  "percent": 25,
+  "first_buyer_percent": 15,
+  "summary": {
+   "en": "For loans in lei: 15% if you own no home, 25% if you already own one; more for foreign-currency loans.",
+   "de": "Bei Krediten in Lei: 15 %, wenn Sie keine Wohnung besitzen, sonst 25 %; bei Fremdwährungskrediten mehr.",
+   "uk": "Для кредитів у леях: 15 %, якщо ви не маєте власного житла, і 25 %, якщо вже маєте; для валютних кредитів більше."
+  },
+  "source": "https://legislatie.just.ro/Public/DetaliiDocument/143876",
+  "source_name": "National Bank of Romania (BNR), Regulation 17/2012, Romanian law portal",
+  "official": true,
+  "quote": "Valoarea unui credit pentru investiții imobiliare nu poate depăși 85% din valoarea garanției ipotecare în cazul creditelor acordate în lei."
+ },
+ "max_term": {
+  "status": "practice",
+  "years": 30,
+  "summary": {
+   "en": "No legal maximum for home loans was found; banks usually lend for up to 30 years, for example BCR.",
+   "de": "Eine gesetzliche Höchstlaufzeit für Wohnkredite wurde nicht gefunden; Banken wie die BCR bieten bis zu 30 Jahre.",
+   "uk": "Законодавчої межі строку для іпотеки не знайдено; банки, наприклад BCR, кредитують на строк до 30 років."
+  },
+  "source": "https://cdn.erstegroup.com/content/dam/ro/bcr/www_bcr_ro/Persoane-fizice/Credite/casa-mea/CASA-MEA-BCR-RON.pdf",
+  "source_name": "Banca Comercială Română (BCR), Casa Mea loan sheet",
+  "official": false,
+  "quote": "Termen maxim: 30 ani"
+ },
+ "max_payment_share": {
+  "status": "regulator",
+  "percent": 40,
+  "of": "net",
+  "first_buyer_percent": 45,
+  "summary": {
+   "en": "All loan payments: up to 40% of net income, 45% for a first own home; banks may exceed this for up to 15% of new home loans.",
+   "de": "Alle Raten: höchstens 40 % des Nettoeinkommens, 45 % beim ersten Eigenheim; Ausnahmen bei bis zu 15 % der neuen Wohnkredite.",
+   "uk": "Усі платежі за кредитами: до 40 % чистого доходу, 45 % для першого житла; винятки можливі для 15 % нових житлових кредитів."
+  },
+  "source": "https://legislatie.just.ro/Public/DetaliiDocument/143876",
+  "source_name": "National Bank of Romania (BNR), Regulation 17/2012, Romanian law portal",
+  "official": true,
+  "quote": "La acordarea unui credit, nivelul maxim al gradului total de îndatorare stabilit potrivit art. 12 alin. (1) lit. f) nu poate depăși 40%."
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "No limit on total debt relative to income; the central bank limits the payment share and the loan-to-value ratio instead.",
+   "de": "Keine Grenze für die Gesamtschuld im Verhältnis zum Einkommen; die Zentralbank begrenzt Ratenanteil und Beleihung.",
+   "uk": "Обмеження загального боргу відносно доходу немає; центробанк обмежує частку платежів і частку кредиту у вартості житла."
+  },
+  "source": "https://legislatie.just.ro/Public/DetaliiDocument/143876",
+  "source_name": "National Bank of Romania (BNR), Regulation 17/2012, Romanian law portal",
+  "official": true,
+  "quote": "nivelul maxim al gradului total de îndatorare"
+ },
+ "purchase_tax": {
+  "status": "none",
+  "brackets": [
+   {
+    "up_to": null,
+    "percent": 0
+   }
+  ],
+  "summary": {
+   "en": "The buyer of an existing home pays no transfer tax; the seller pays income tax, and 21% VAT applies only to new homes.",
+   "de": "Käufer einer Bestandswohnung zahlen keine Grunderwerbsteuer; der Verkäufer zahlt Einkommensteuer, 21 % MwSt. nur bei Neubau.",
+   "uk": "Покупець вторинного житла не платить податку на купівлю; продавець платить податок на дохід, ПДВ 21 % — лише за нове житло."
+  },
+  "source": "https://www.rsm.global/romania/en/real-estate-tax-guide-acquiring-real-estate",
+  "source_name": "RSM Romania, real estate tax guide",
+  "official": false,
+  "quote": "There are no transfer taxes in Romania."
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "summary": {
+   "en": "Minimum notary fee on a sliding scale plus 0.15% land registration: about 1.9% at 200,000 lei, 1.2% at 1 million lei.",
+   "de": "Notargebühr nach Staffel plus 0,15 % Grundbucheintrag: mindestens etwa 1,9 % bei 200.000 Lei, 1,2 % bei 1 Mio. Lei.",
+   "uk": "Нотаріус за шкалою плюс 0,15 % за реєстрацію: щонайменше близько 1,9 % при 200 000 леїв і 1,2 % при 1 млн леїв."
+  },
+  "source": "https://folositor.ro/ghid/costuri-achizitie-casa-romania",
+  "source_name": "Folositor.ro, home purchase costs guide (updated 16 December 2026)",
+  "official": false,
+  "quote": "0,15% din valoarea din act pentru persoane fizice și 0,5% pentru firme, dar cel puțin 60 de lei pe imobil (Ordinul ANCPI 16/2019)."
+ },
+ "loan_tax": {
+  "status": "law",
+  "percent": 0.1,
+  "amount": 100,
+  "summary": {
+   "en": "Registering the mortgage costs 0.1% of the secured loan plus 100 lei per property; the notary's fee for the mortgage comes on top.",
+   "de": "Die Eintragung der Hypothek kostet 0,1 % der gesicherten Forderung plus 100 Lei je Immobilie; dazu kommt die Notargebühr.",
+   "uk": "Реєстрація іпотеки коштує 0,1 % забезпеченої суми плюс 100 леїв за об’єкт; окремо оплачують послуги нотаріуса."
+  },
+  "source": "https://notari.pro/calculator-taxe-notariale",
+  "source_name": "Notariat Professio, Bucharest notary office",
+  "official": false,
+  "quote": "se percepe și taxa de intabulare-înscriere a ipotecii - 100/imobil + 0,1% din valoarea creanţei garantate."
+ },
+ "early_repayment": {
+  "status": "law",
+  "max_percent": 0,
+  "summary": {
+   "en": "Early repayment is free: the lender may not charge a penalty, compensation or other costs, for fixed and variable rates alike.",
+   "de": "Vorzeitige Rückzahlung ist kostenlos: weder Strafe noch Entschädigung oder sonstige Kosten, bei festem und variablem Zins.",
+   "uk": "Дострокове погашення безкоштовне: штрафи, компенсації чи інші витрати заборонені за фіксованої та змінної ставки."
+  },
+  "source": "https://legislatie.just.ro/Public/DetaliiDocument/181815",
+  "source_name": "Romanian law portal, Emergency Ordinance 52/2016",
+  "official": true,
+  "quote": "Creditorul nu are dreptul să aplice penalizări, să perceapă compensație sau orice alte costuri de la consumator în cazul rambursării anticipate."
+ },
+ "other": [
+  {
+   "status": "regulator",
+   "summary": {
+    "en": "Loans in a currency you do not earn: payments up to 20% of net income (25% first home) and at least 25% down in euros.",
+    "de": "Kredit in einer Währung, in der Sie nicht verdienen: Raten bis 20 % des Nettoeinkommens (erste Wohnung 25 %), bei Euro mindestens 25 % Eigenkapital.",
+    "uk": "Кредит не у валюті доходу: платежі до 20 % чистого доходу (25 % для першого житла), внесок у євро щонайменше 25 %."
+   },
+   "source": "https://legislatie.just.ro/Public/DetaliiDocument/143876",
+   "source_name": "National Bank of Romania (BNR), Regulation 17/2012, Romanian law portal",
+   "official": true,
+   "quote": "valoarea finanțării nu poate depăși 75% din valoarea garanției ipotecare în cazul creditelor denominate în EURO"
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "Variable-rate loans in lei must use the reference index published by the central bank plus a margin fixed for the whole term.",
+    "de": "Variable Kredite in Lei müssen den von der Zentralbank veröffentlichten Index plus eine feste Marge für die ganze Laufzeit nutzen.",
+    "uk": "Змінна ставка в леях складається з індексу, який публікує центробанк, і маржі, незмінної протягом усього строку."
+   },
+   "source": "https://legislatie.just.ro/Public/DetaliiDocument/181815",
+   "source_name": "Romanian law portal, Emergency Ordinance 52/2016",
+   "official": true,
+   "quote": "dobânda va fi compusă dintr-un indice de referință calculat exclusiv pe baza tranzacțiilor interbancare la o anumită perioadă, la care creditorul poate să adauge o anumită marjă fixă pe toată perioada derulării contractului."
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "State scheme Noua Casă: 5% down for homes up to €70,000, or 15% for newer homes up to €140,000, with a partial state guarantee.",
+    "de": "Staatsprogramm Noua Casă: 5 % Eigenanteil bis 70.000 €, 15 % für neuere Wohnungen bis 140.000 €, mit teilweiser Staatsgarantie.",
+    "uk": "Держпрограма Noua Casă: внесок 5 % для житла до 70 000 € або 15 % для новішого до 140 000 €, з частковою держгарантією."
+   },
+   "source": "https://folositor.ro/ghid/prima-casa-plafoane-conditii",
+   "source_name": "Folositor.ro, Noua Casă guide (updated 16 December 2026)",
+   "official": false,
+   "quote": "finanțare de cel mult 70.000 EUR cu avans 5% sau, pentru locuințe noi, 70.001-140.000 EUR cu avans 15%"
+  }
+ ]
+}

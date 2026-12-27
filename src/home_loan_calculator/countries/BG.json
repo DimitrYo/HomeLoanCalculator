@@ -1,0 +1,154 @@
+{
+ "code": "BG",
+ "name": "Bulgaria",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "regulator",
+  "percent": 15,
+  "next": {
+   "from": "2027-02-01",
+   "percent": 20
+  },
+  "summary": {
+   "en": "At least 15% of the home's value; 20% from 1 February 2027. Banks may exceed the limits for 5% of new loans.",
+   "de": "Mindestens 15 % des Immobilienwerts, ab 1. Februar 2027 20 %. Bei 5 % der neuen Kredite dürfen Banken abweichen.",
+   "uk": "Щонайменше 15 % вартості житла, з 1 лютого 2027 року — 20 %. Для 5 % нових кредитів банки можуть відступити від меж."
+  },
+  "source": "https://www.bnb.bg/BankSupervision/BSRequirementsOnLendingStandards/index.htm",
+  "source_name": "Bulgarian National Bank (BNB)",
+  "official": true,
+  "quote": "Съотношението между размера на кредита и стойността на обезпечението при отпускане (LTV-O) следва да е в размер не по-висок от 85%."
+ },
+ "max_term": {
+  "status": "regulator",
+  "years": 30,
+  "summary": {
+   "en": "A home loan may run for at most 30 years; banks may exceed the limits for 5% of new loans.",
+   "de": "Ein Wohnkredit darf höchstens 30 Jahre laufen; bei 5 % der neuen Kredite dürfen Banken abweichen.",
+   "uk": "Строк іпотечного кредиту — не більше 30 років; для 5 % нових кредитів банки можуть відступити від меж."
+  },
+  "source": "https://www.bnb.bg/BankSupervision/BSRequirementsOnLendingStandards/index.htm",
+  "source_name": "Bulgarian National Bank (BNB)",
+  "official": true,
+  "quote": "Максималният срок по договора за кредит (матуритет) следва да не е по-дълъг от 30 години."
+ },
+ "max_payment_share": {
+  "status": "regulator",
+  "percent": 50,
+  "of": "net",
+  "next": {
+   "from": "2027-02-01",
+   "percent": 45
+  },
+  "summary": {
+   "en": "All loan payments: at most 50% of net income, 45% from 1 February 2027; banks may exceed the limits for 5% of new loans.",
+   "de": "Alle Kreditraten: höchstens 50 % des Nettoeinkommens, ab 1. Februar 2027 45 %; Ausnahmen bei 5 % der neuen Kredite.",
+   "uk": "Усі платежі за кредитами: до 50 % чистого доходу, з 1 лютого 2027 року — 45 %; винятки для 5 % нових кредитів."
+  },
+  "source": "https://www.bnb.bg/BankSupervision/BSRequirementsOnLendingStandards/index.htm",
+  "source_name": "Bulgarian National Bank (BNB)",
+  "official": true,
+  "quote": "(DSTI-O) следва да е в размер не по-висок от 50%."
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "No limit on total debt relative to income; the central bank limits loan-to-value, payment share and term.",
+   "de": "Keine Grenze für die Gesamtschuld im Verhältnis zum Einkommen; begrenzt sind Beleihung, Ratenanteil und Laufzeit.",
+   "uk": "Обмеження загального боргу відносно доходу немає; центробанк обмежує частку кредиту у вартості, платежі та строк."
+  },
+  "source": "https://www.bnb.bg/BankSupervision/BSRequirementsOnLendingStandards/index.htm",
+  "source_name": "Bulgarian National Bank (BNB)",
+  "official": true,
+  "quote": "(DSTI-O) следва да е в размер не по-висок от 50%."
+ },
+ "purchase_tax": {
+  "status": "law",
+  "place": {
+   "en": "Sofia",
+   "de": "Sofia",
+   "uk": "Софія"
+  },
+  "brackets": [
+   {
+    "up_to": null,
+    "percent": 3
+   }
+  ],
+  "summary": {
+   "en": "In Sofia the buyer pays 3% on the price or the official tax valuation, whichever is higher; other towns set between 0.1% and 3%.",
+   "de": "In Sofia zahlt der Käufer 3 % auf den Kaufpreis oder den amtlichen Steuerwert, je nachdem, was höher ist; andere Gemeinden verlangen 0,1 bis 3 %.",
+   "uk": "У Софії покупець платить 3 % від ціни або від податкової оцінки, якщо вона вища; інші громади встановлюють від 0,1 до 3 %."
+  },
+  "source": "https://www.ciela.net/svobodna-zona-normativi/view/2135585788",
+  "source_name": "Sofia Municipal Council, local taxes ordinance (Ciela law portal)",
+  "official": true,
+  "quote": "При възмездно придобиване на имущество данъкът е в размер 3 на сто върху оценката на прехвърляното имущество"
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "summary": {
+   "en": "Notary fee on a sliding scale plus 0.1% registration: about €1,005 for a €200,000 home; more if the notary drafts the deed.",
+   "de": "Notargebühr nach Staffel plus 0,1 % Eintragung: rund 1.005 € bei 200.000 €; mehr, wenn der Notar die Urkunde entwirft.",
+   "uk": "Нотаріус за шкалою плюс 0,1 % за реєстрацію: близько 1005 € при ціні 200 000 €; більше, якщо акт складає нотаріус."
+  },
+  "source": "https://www.innovires.com/blog/notarialni-taksi-imoti.html",
+  "source_name": "Innovires Legal, notary fee guide (updated 11 December 2026)",
+  "official": false,
+  "quote": "EUR 374 + 0,2 % за горницата над EUR 51 130"
+ },
+ "loan_tax": {
+  "status": "law",
+  "percent": 0.1,
+  "summary": {
+   "en": "Registering the mortgage costs 0.1% of the secured amount; the notary's fee, on a sliding scale, comes on top.",
+   "de": "Die Eintragung der Hypothek kostet 0,1 % des gesicherten Betrags; dazu kommt die gestaffelte Notargebühr.",
+   "uk": "Реєстрація іпотеки коштує 0,1 % забезпеченої суми; окремо оплачують послуги нотаріуса за прогресивною шкалою."
+  },
+  "source": "https://www.registryagency.bg/media/filer_public/2026/01/07/tarifa_za_drzhavnite_taksi_sbirani_ot_agentsiiata_po_vpisvaniiata.pdf",
+  "source_name": "Bulgarian Registry Agency, tariff of state fees",
+  "official": true,
+  "quote": "За вписване на подлежащи на вписване актове и документи се събира такса върху цената, по която е таксуван актът или документът, или върху цената на иска в размер 0,1 на сто"
+ },
+ "early_repayment": {
+  "status": "law",
+  "max_percent": 1.0,
+  "summary": {
+   "en": "Until 12 monthly payments are made: 1% of the amount repaid early, more only if the bank proves a bigger loss; after that, free.",
+   "de": "Bis zur 12. Monatsrate höchstens 1 % des vorzeitig getilgten Betrags, mehr nur bei nachgewiesenem höherem Schaden; danach kostenlos.",
+   "uk": "До сплати 12 внесків – до 1 % достроково погашеної суми, більше лише за доведених більших збитків банку; далі безкоштовно."
+  },
+  "source": "https://kik-info.com/normativna-baza/zakoni/0X2136890030/",
+  "source_name": "kik-info.com",
+  "official": false,
+  "quote": "Кредиторът може по изключение да търси и по-голямо обезщетение, ако докаже, че е претърпял загуба от предсрочното погасяване на кредита, превишаваща сумата по ал. 3."
+ },
+ "other": [
+  {
+   "status": "regulator",
+   "summary": {
+    "en": "Stricter limits start on 1 February 2027: at least 20% down payment and at most 45% of net income; the term stays at 30 years.",
+    "de": "Ab 1. Februar 2027 strenger: mindestens 20 % Eigenanteil, Raten höchstens 45 % des Nettoeinkommens; weiter maximal 30 Jahre.",
+    "uk": "З 1 лютого 2027 року межі суворіші: внесок від 20 %, платежі до 45 % чистого доходу; строк лишається до 30 років."
+   },
+   "source": "https://bnb.bg/AboutUs/PressOffice/POPressReleases/POPRDate/PR_20261207_BG",
+   "source_name": "Bulgarian National Bank (BNB), press release of 7 December 2026",
+   "official": true,
+   "quote": "Мярката влиза в сила от 1 февруари 2027 г."
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "From 2027, married parents under 30 pay 23% less purchase tax on their only home if its taxable value is up to €300,000.",
+    "de": "Ab 2027 zahlen verheiratete Eltern unter 30 für ihre einzige Wohnung 23 % weniger Grunderwerbsteuer, wenn der Steuerwert höchstens 300.000 € beträgt.",
+    "uk": "З 2027 року одружені батьки до 30 років платять на 23 % менше податку за єдине житло з оподатковуваною вартістю до 300 000 €."
+   },
+   "source": "https://kik-info.com/normativna-baza/zakoni/zmdt/",
+   "source_name": "Bulgarian Local Taxes and Fees Act, art. 47a (KiK Info)",
+   "official": true,
+   "quote": "За имот, който е единствено жилище, данъкът при възмездно придобиване на имущество се дължи с 23 на сто намаление"
+  }
+ ]
+}

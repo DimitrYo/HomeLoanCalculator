@@ -1,0 +1,159 @@
+{
+ "code": "LT",
+ "name": "Lithuania",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "regulator",
+  "percent": 15,
+  "first_buyer_percent": 10,
+  "summary": {
+   "en": "At least 15%; 10% for a first home if you owned no property in the past five years.",
+   "de": "Mindestens 15 %; 10 % für die erste Wohnung, wenn Sie in den letzten fünf Jahren keine Immobilie besaßen.",
+   "uk": "Щонайменше 15 %; 10 % на перше житло, якщо ви не мали нерухомості протягом останніх п'яти років."
+  },
+  "source": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification251024_BBMs_LT~1ed213ffce.en.pdf",
+  "source_name": "Bank of Lithuania notification published by the ESRB",
+  "official": true,
+  "quote": "any real estate property under their ownership, a higher – up to 90% – LTV may be applied."
+ },
+ "max_term": {
+  "status": "regulator",
+  "years": 30,
+  "summary": {
+   "en": "At most 30 years.",
+   "de": "Höchstens 30 Jahre.",
+   "uk": "Не більше 30 років."
+  },
+  "source": "https://www.esrb.europa.eu/national_policy/shared/pdf/esrb.measures_overview_macroprudential_measures.xlsx",
+  "source_name": "European Systemic Risk Board (ESRB), overview of national measures",
+  "official": true,
+  "quote": "Maturity of new housing loans should not be more than 30 years."
+ },
+ "max_payment_share": {
+  "status": "regulator",
+  "percent": 50,
+  "of": "net",
+  "test": {
+   "min_rate": 6,
+   "not_fixed": true
+  },
+  "summary": {
+   "en": "All loan payments up to 50% of net income, tested at 6% or more unless the rate is fixed for the whole term; a few exceptions up to 60%.",
+   "de": "Alle Raten höchstens 50 % des Nettoeinkommens, geprüft mit mindestens 6 % Zins, außer bei Festzins bis zum Ende; selten bis 60 %.",
+   "uk": "Усі платежі – до 50 % чистого доходу; їх рахують за ставкою від 6 %, якщо ставка не фіксована на весь строк; зрідка дозволяють до 60 %."
+  },
+  "source": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification251024_BBMs_LT~1ed213ffce.en.pdf",
+  "source_name": "Bank of Lithuania notification published by the ESRB",
+  "official": true,
+  "quote": "introduces a single DSTI requirement of 50%, calculated using an interest rate of no less than 6%."
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "Lithuania has no limit on total debt relative to income; the ESRB overview lists only down payment, payment and term limits.",
+   "de": "Litauen hat keine Grenze für die Gesamtschuld im Verhältnis zum Einkommen; es gelten nur Grenzen für Beleihung, Rate und Laufzeit.",
+   "uk": "У Литві немає ліміту загального боргу щодо доходу; діють лише ліміти на внесок, платіж і строк."
+  },
+  "source": "https://www.esrb.europa.eu/national_policy/shared/pdf/esrb.measures_overview_macroprudential_measures.xlsx",
+  "source_name": "European Systemic Risk Board (ESRB), overview of national measures",
+  "official": true,
+  "quote": "The 40% DSTI is removed; Stressed DSTI is updated to 50% with an interest rate floor of 6%."
+ },
+ "purchase_tax": {
+  "status": "none",
+  "brackets": [
+   {
+    "up_to": null,
+    "percent": 0
+   }
+  ],
+  "summary": {
+   "en": "Lithuania has no tax on buying a home; buyers pay notary and registration fees.",
+   "de": "Litauen erhebt keine Steuer auf den Wohnungskauf; es fallen Notar- und Registergebühren an.",
+   "uk": "У Литві немає податку на купівлю житла; покупці оплачують послуги нотаріуса та реєстрацію."
+  },
+  "source": "https://taxsummaries.pwc.com/lithuania/corporate/other-taxes",
+  "source_name": "PwC Tax Summaries",
+  "official": false,
+  "quote": "There are no stamp duties applied in Lithuania"
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "percent": 0.45,
+  "summary": {
+   "en": "Notary fee of 0.37% of the price plus 21% VAT (about 0.45%), at most €6,050; registering ownership costs about €17 more.",
+   "de": "Notargebühr 0,37 % des Preises plus 21 % MwSt. (rund 0,45 %), höchstens 6.050 €; der Registereintrag kostet etwa 17 € extra.",
+   "uk": "Нотаріус – 0,37 % ціни плюс ПДВ 21 % (близько 0,45 %), не більше 6050 €; реєстрація права власності – ще близько 17 €."
+  },
+  "source": "https://brokerisvilniuje.lt/lt/notaro-ikainiai",
+  "source_name": "brokerisvilniuje.lt",
+  "official": false,
+  "quote": "0,37 % nuo sutartyje nurodytos kainos, ne mažiau 76 € ir ne daugiau 5 000 € [...] Prie visų dydžių pridedamas 21 % PVM",
+  "maximum": 6050
+ },
+ "loan_tax": {
+  "status": "law",
+  "summary": {
+   "en": "Notary fee for the mortgage: 0.25% of the home's value, at most €230 with VAT, or €436 if the home is worth over €220,000.",
+   "de": "Notargebühr für die Hypothek: 0,25 % des Immobilienwerts, mit MwSt. höchstens 230 €, bei über 220.000 € Wert höchstens 436 €.",
+   "uk": "Нотаріус за іпотеку: 0,25 % вартості житла, з ПДВ не більше 230 €, а якщо житло дорожче за 220 000 € – не більше 436 €."
+  },
+  "source": "https://brokerisvilniuje.lt/lt/notaro-ikainiai",
+  "source_name": "brokerisvilniuje.lt",
+  "official": false,
+  "quote": "Hipoteka 0,25 % nuo įkeičiamo daikto vertės min 54 €; max 190 € (turtas iki 220 000 €) arba 360 € (nuo 220 001 €)"
+ },
+ "early_repayment": {
+  "status": "law",
+  "max_percent": 3.0,
+  "summary": {
+   "en": "At most 3% of the amount repaid early; free on the day the variable or fixed-period rate is reset.",
+   "de": "Höchstens 3 % des vorzeitig gezahlten Betrags; kostenlos am Tag der Zinsanpassung oder am Ende der Zinsbindung.",
+   "uk": "Не більше 3 % достроково сплаченої суми; безкоштовно в день перегляду змінної ставки чи завершення періоду фіксації."
+  },
+  "source": "https://www.infolex.lt/ta/388794:str20",
+  "source_name": "Law on Real Estate Related Credit, Article 20 (text at INFOLEX)",
+  "official": true,
+  "quote": "Kompensacija negali viršyti 3 procentų nepasibaigus kredito sutarties galiojimo laikotarpiui grąžinamo kredito ar jo dalies sumos."
+ },
+ "other": [
+  {
+   "status": "regulator",
+   "summary": {
+    "en": "Second or further home loan: 30% down payment; 15% only if more than half of each earlier home loan has been repaid.",
+    "de": "Zweiter oder weiterer Wohnkredit: 30 % Eigenmittel; 15 % nur, wenn jeder frühere Kredit zu mehr als der Hälfte getilgt ist.",
+    "uk": "Другий чи наступний житловий кредит: внесок 30 %; 15 % лише якщо кожен попередній кредит погашено більш ніж наполовину."
+   },
+   "source": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification251024_BBMs_LT~1ed213ffce.en.pdf",
+   "source_name": "Bank of Lithuania notification published by the ESRB",
+   "official": true,
+   "quote": "are acquiring the second or subsequent housing loan when more than 50 percent of the principal amount of each of her/his previous mortgage loans has been repaid."
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "The lender must offer at least two loans: one with a variable rate and one with a rate fixed for at least five years.",
+    "de": "Die Bank muss mindestens zwei Angebote machen: eines mit variablem und eines mit mindestens fünf Jahre festem Zins.",
+    "uk": "Банк має запропонувати щонайменше два варіанти: зі змінною ставкою та з фіксованою щонайменше на п'ять років."
+   },
+   "source": "https://www.infolex.lt/ta/388794:str7",
+   "source_name": "Law on Real Estate Related Credit, Article 7 (text at INFOLEX)",
+   "official": true,
+   "quote": "standartinę informaciją apie kreditą, kurio palūkanų norma yra fiksuota bent penkerių metų laikotarpiui"
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "The lender may require insurance of the mortgaged home, but you may choose any insurer with equivalent cover.",
+    "de": "Die Bank darf eine Versicherung der Immobilie verlangen, den Versicherer mit gleichwertigem Schutz wählen Sie selbst.",
+    "uk": "Банк може вимагати страхування житла, але ви можете обрати будь-якого страховика з рівноцінним покриттям."
+   },
+   "source": "https://www.infolex.lt/ta/388794:str5",
+   "source_name": "Law on Real Estate Related Credit, Article 5 (text at INFOLEX)",
+   "official": true,
+   "quote": "Kredito davėjas turi teisę reikalauti, kad kredito gavėjas, sudarydamas kredito sutartį, sudarytų nekilnojamojo turto, kurio hipoteka užtikrinamas įsipareigojimų pagal kredito sutartį įvykdymas, draudimo sutartį."
+  }
+ ]
+}

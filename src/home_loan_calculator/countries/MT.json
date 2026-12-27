@@ -1,0 +1,159 @@
+{
+ "code": "MT",
+ "name": "Malta",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "regulator",
+  "percent": 10,
+  "summary": {
+   "en": "Only home loan: up to 90% of the value (10% of lending may exceed it), no limit for homes under €175,000; further loans up to 75%.",
+   "de": "Einziger Wohnkredit: bis 90 % des Werts (10 % Ausnahmen), unter 175.000 € Hauswert keine Grenze; weitere Kredite bis 75 %.",
+   "uk": "Єдиний житловий кредит: до 90 % вартості (10 % винятків), для житла до 175 000 € без обмеження; наступні кредити — до 75 %."
+  },
+  "source": "https://www.esrb.europa.eu/pub/pdf/other/esrb.notification20190517_other_mt~4b2d102bce.en.pdf",
+  "source_name": "ESRB: notification of Central Bank of Malta Directive No. 16",
+  "official": true,
+  "quote": "90% LTV-O with a ‘speed limit’ of 10% on the volume of loans;",
+  "exempt_below": 175000
+ },
+ "max_term": {
+  "status": "regulator",
+  "years": 40,
+  "summary": {
+   "en": "At most 40 years and normally not past retirement age, unless you prove stable income after it; 25 years for further home loans.",
+   "de": "Höchstens 40 Jahre und in der Regel nur bis zum Rentenalter, außer Sie weisen für danach ein stabiles Einkommen nach; weitere Wohnkredite: 25 Jahre.",
+   "uk": "До 40 років і зазвичай не довше пенсійного віку, хіба що ви доведете стабільний дохід після нього; для наступних кредитів — 25 років."
+  },
+  "source": "https://www.esrb.europa.eu/pub/pdf/other/esrb.notification20190517_other_mt~4b2d102bce.en.pdf",
+  "source_name": "ESRB: notification of Central Bank of Malta Directive No. 16",
+  "official": true,
+  "quote": "40 years maturity cap or the official retirement age – whichever occurs first."
+ },
+ "max_payment_share": {
+  "status": "regulator",
+  "percent": 40,
+  "of": "gross",
+  "test": {
+   "add": 1.5
+  },
+  "summary": {
+   "en": "Debt payments, tested at a rate 1.5 points higher, may take at most 40% of gross income; homes under €175,000 are exempt.",
+   "de": "Die Raten dürfen, mit 1,5 Prozentpunkten höherem Zins gerechnet, höchstens 40 % des Bruttoeinkommens betragen; Häuser unter 175.000 € sind ausgenommen.",
+   "uk": "Платежі, розраховані за ставкою на 1,5 пункту вищою, — до 40 % доходу до оподаткування; житло до 175 000 € звільнене."
+  },
+  "source": "https://www.esrb.europa.eu/pub/pdf/other/esrb.notification20190517_other_mt~4b2d102bce.en.pdf",
+  "source_name": "ESRB: notification of Central Bank of Malta Directive No. 16",
+  "official": true,
+  "quote": "40% Stressed DSTI-O with a shock to interest rates of 150 bps;",
+  "exempt_below": 175000
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "gross",
+  "summary": {
+   "en": "No limit on total debt relative to income; the rules limit loan-to-value, payment share and term.",
+   "de": "Keine Grenze für die Gesamtschuld im Verhältnis zum Einkommen; begrenzt sind Beleihung, Ratenanteil und Laufzeit.",
+   "uk": "Обмеження загального боргу відносно доходу немає; обмежено частку кредиту у вартості, частку платежів і строк."
+  },
+  "source": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification260326_Othermacroprudentialmeasures_MT~84e74e4657.en.pdf",
+  "source_name": "ESRB: 2026 notification by the Central Bank of Malta",
+  "official": true,
+  "quote": "LTV-O, sDSTI-O to natural persons, and loan maturity."
+ },
+ "purchase_tax": {
+  "status": "law",
+  "brackets": [
+   {
+    "up_to": 200000,
+    "percent": 3.5
+   },
+   {
+    "up_to": null,
+    "percent": 5
+   }
+  ],
+  "first_buyer_brackets": [
+   {
+    "up_to": 200000,
+    "percent": 0
+   },
+   {
+    "up_to": null,
+    "percent": 5
+   }
+  ],
+  "summary": {
+   "en": "Own only home: 3.5% on the first €200,000 and 5% above; first-time buyers pay nothing on the first €200,000.",
+   "de": "Einziges Eigenheim: 3,5 % auf die ersten 200.000 €, darüber 5 %; Erstkäufer zahlen auf die ersten 200.000 € nichts.",
+   "uk": "Єдине власне житло: 3,5 % з перших 200 000 € і 5 % понад це; покупці першого житла з перших 200 000 € не платять."
+  },
+  "source": "https://legislation.mt/eli/sl/364.12/eng/pdf",
+  "source_name": "Duty on Documents and Transfers Act (Cap. 364), Laws of Malta",
+  "official": true,
+  "quote": "shall be charged at the rate of three euro and fifty cents (€3.50) per one hundred euro (€100) or part thereof"
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "summary": {
+   "en": "Notary fee on a scale: 1% up to €11,694, then 0.5% up to a further €584,700, then 0.25%; registration, searches and VAT are extra.",
+   "de": "Notargebühr nach Staffel: 1 % bis 11.694 €, 0,5 % auf weitere 584.700 €, dann 0,25 %; dazu Eintragung, Recherchen und MwSt.",
+   "uk": "Нотаріус за шкалою: 1 % до 11 694 €, 0,5 % на наступні 584 700 €, далі 0,25 %; окремо реєстрація, перевірки та ПДВ."
+  },
+  "source": "https://legislation.mt/eli/cap/55/eng/pdf",
+  "source_name": "Notarial Profession and Notarial Archives Act (Cap. 55), Laws of Malta",
+  "official": true,
+  "quote": "For the first sum not exceeding €11,694: 1.0% For any additional sum not exceeding €584,700: 0.50% For any additional sum over €584,700: 0.25%"
+ },
+ "loan_tax": {
+  "status": "law",
+  "percent": 0.1,
+  "summary": {
+   "en": "No stamp duty on the loan was found; registering the mortgage costs about 0.1% of the debt (€25.65 plus €2.60 per €2,329 over €46,587).",
+   "de": "Keine Stempelsteuer auf den Kredit gefunden; die Hypothekeneintragung kostet rund 0,1 % (25,65 € plus 2,60 € je 2.329 € über 46.587 €).",
+   "uk": "Гербового збору з кредиту не знайдено; реєстрація іпотеки — близько 0,1 % боргу (25,65 € і 2,60 € за кожні 2 329 € понад 46 587 €)."
+  },
+  "source": "https://legislation.mt/eli/cap/56/eng/pdf",
+  "source_name": "Public Registry Act (Cap. 56), Laws of Malta",
+  "official": true,
+  "quote": "(c) exceeds €46,587.47 ........................................ 25.65 and in addition two euro and sixty cents (€2.60) in respect of each €2,329.37 or part of €2,329.37 over and above the initial €46,587.47"
+ },
+ "early_repayment": {
+  "status": "unknown",
+  "summary": {
+   "en": "Could not confirm the rule for banks; other lenders may charge only their actual loss, and only in a fixed-rate period.",
+   "de": "Regel für Banken nicht bestätigt; andere Kreditgeber dürfen nur ihren tatsächlichen Schaden verlangen, und nur in der Zinsbindung.",
+   "uk": "Правило для банків не підтверджено; інші кредитори можуть стягнути лише фактичний збиток і лише в період фіксованої ставки."
+  },
+  "source": "https://legislation.mt/eli/ln/2026/261/eng/pdf",
+  "source_name": "Legal Notice 261 of 2026 (non-bank lenders), Laws of Malta",
+  "official": true,
+  "quote": "Provided that compensation shall not exceed the financial loss of the creditor and no sanction shall be imposed on the consumer for such early repayment:"
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "Until 31 December 2027 no duty is due on the first €750,000 for homes in conservation areas or certain old, long-vacant homes.",
+    "de": "Bis 31. Dezember 2027 keine Steuer auf die ersten 750.000 € bei Häusern in Schutzzonen oder bestimmten alten, seit Langem leer stehenden Häusern.",
+    "uk": "До 31 грудня 2027 р. перші 750 000 € не оподатковуються для житла в охоронних зонах і певного старого, давно порожнього житла."
+   },
+   "source": "https://legislation.mt/eli/sl/364.19/eng/pdf",
+   "source_name": "Relief from Duty Rules (S.L. 364.19), Laws of Malta",
+   "official": true,
+   "quote": "no income tax and no duty on documents and transfers shall be payable on the first seven hundred and fifty thousand euro (€750,000) of the transfer value of any transfer to which rule 4 or rule 5 applies that is made on or after 12th October 2021 but not later than 31st December 2027"
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "If you replace your only home within 12 months, the duty on the first €86,000 is refunded, under conditions, until 31 December 2027.",
+    "de": "Wer sein einziges Eigenheim binnen 12 Monaten ersetzt, erhält unter Bedingungen bis Ende 2027 die Steuer auf die ersten 86.000 € zurück.",
+    "uk": "Якщо замінити єдине житло протягом 12 місяців, податок із перших 86 000 € повертають за певних умов до 31 грудня 2027 р."
+   },
+   "source": "https://legislation.mt/eli/sl/364.17/eng/pdf",
+   "source_name": "Second Property as Sole Residence Order (S.L. 364.17), Laws of Malta",
+   "official": true,
+   "quote": "the duty paid on the first eighty-six thousand euro (€86,000) of the value of the replacement property shall be refunded"
+  }
+ ]
+}

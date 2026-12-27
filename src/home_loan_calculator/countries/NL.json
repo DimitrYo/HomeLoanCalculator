@@ -1,0 +1,139 @@
+{
+ "code": "NL",
+ "name": "the Netherlands",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "law",
+  "percent": 0,
+  "summary": {
+   "en": "The loan may be up to 100% of the home’s value (106% with energy-saving work); purchase costs must come from your own money.",
+   "de": "Kredit bis 100 % des Hauswerts möglich (106 % mit Energiesparmaßnahmen); die Kaufnebenkosten müssen aus Eigenmitteln kommen.",
+   "uk": "Кредит може сягати 100 % вартості житла (106 % з енергоощадними роботами); витрати на купівлю сплачують із власних коштів."
+  },
+  "source": "https://wetten.overheid.nl/BWBR0032503/2026-01-01",
+  "source_name": "Dutch law portal: Tijdelijke regeling hypothecair krediet",
+  "official": true,
+  "quote": "De maximale hoogte van het hypothecair krediet ten opzichte van de waarde van de woning bedraagt honderd procent."
+ },
+ "max_term": {
+  "status": "practice",
+  "years": 30,
+  "summary": {
+   "en": "No ban on longer loans, but interest is only tax-deductible if the loan is repaid within 30 years, so 30 years is the norm.",
+   "de": "Längere Kredite sind nicht verboten, aber Zinsen sind nur bei Tilgung in 30 Jahren steuerlich absetzbar; 30 Jahre sind daher üblich.",
+   "uk": "Довший строк не заборонено, але відсотки зменшують податок, лише якщо кредит погашають за 30 років, тому 30 років — норма."
+  },
+  "source": "https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hypotheekrente-aftrekken",
+  "source_name": "Dutch Tax Administration (Belastingdienst)",
+  "official": true,
+  "quote": "U moet de hypotheek of lening minimaal lineair of annuïtair aflossen in 30 jaar."
+ },
+ "max_payment_share": {
+  "status": "law",
+  "of": "gross",
+  "summary": {
+   "en": "Set by yearly tables: 15.5–32.2% of gross income below pension age (16.8–32.6% from 1 Jan 2027), depending on income and interest rate.",
+   "de": "Jährliche Tabellen: 15,5–32,2 % des Bruttoeinkommens vor dem Rentenalter (ab 1.1.2027: 16,8–32,6 %), je nach Einkommen und Zins.",
+   "uk": "Щорічні таблиці: 15,5–32,2 % доходу до податків до пенсійного віку (з 01.01.2027 — 16,8–32,6 %) залежно від доходу й ставки."
+  },
+  "source": "https://wetten.overheid.nl/BWBR0032503/2026-01-01",
+  "source_name": "Dutch law portal: Tijdelijke regeling hypothecair krediet",
+  "official": true,
+  "quote": "De toegestane financieringslast wordt door de aanbieder van hypothecair krediet vastgesteld aan de hand van het toetsinkomen van de consument en het ingevolge bijlage 1 toepasselijke financieringslastpercentage."
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "gross",
+  "summary": {
+   "en": "No fixed multiple of income; the largest loan follows from the yearly payment-to-income tables.",
+   "de": "Kein festes Vielfaches des Einkommens; der Höchstkredit ergibt sich aus den jährlichen Belastungstabellen.",
+   "uk": "Фіксованого множника доходу немає; найбільший кредит випливає зі щорічних таблиць частки платежу."
+  },
+  "source": "https://wetten.overheid.nl/BWBR0032503/2026-01-01",
+  "source_name": "Dutch law portal: Tijdelijke regeling hypothecair krediet",
+  "official": true,
+  "quote": "De toegestane financieringslast wordt door de aanbieder van hypothecair krediet vastgesteld aan de hand van het toetsinkomen van de consument en het ingevolge bijlage 1 toepasselijke financieringslastpercentage."
+ },
+ "purchase_tax": {
+  "status": "law",
+  "brackets": [
+   {
+    "up_to": null,
+    "percent": 2
+   }
+  ],
+  "summary": {
+   "en": "Transfer tax 2% if you live in the home yourself; buyers aged 18–34 pay nothing once, for homes up to €555,000 (€615,000 from 2027).",
+   "de": "Grunderwerbsteuer 2 % bei Eigennutzung; Käufer von 18 bis 34 zahlen einmalig nichts bei Häusern bis 555.000 € (ab 2027: 615.000 €).",
+   "uk": "Податок 2 %, якщо живете в житлі самі; покупці 18–34 років один раз не платять за житло до 555 000 € (з 2027 р. — 615 000 €)."
+  },
+  "source": "https://www.rijksoverheid.nl/onderwerpen/huis-kopen/vraag-en-antwoord/vrijstelling-overdrachtsbelasting",
+  "source_name": "Government of the Netherlands (Rijksoverheid)",
+  "official": true,
+  "quote": "Als een koper wel zelf de woning gaat bewonen, maar niet voldoet aan de andere criteria voor de startersvrijstelling, betaalt de koper 2% overdrachtsbelasting."
+ },
+ "other_purchase_costs": {
+  "status": "practice",
+  "summary": {
+   "en": "Notary, land register, valuation and advice. An adviser puts all buyer costs, including 2% tax, at 4–6% of the price; no official figure.",
+   "de": "Notar, Grundbuch, Wertgutachten, Beratung. Ein Vermittler nennt 4–6 % des Preises samt 2 % Steuer; keine amtliche Zahl.",
+   "uk": "Нотаріус, реєстр, оцінка, консультація. За даними іпотечного консультанта, усі витрати з податком 2 % — 4–6 % ціни; офіційної цифри немає."
+  },
+  "source": "https://www.hypotheker.nl/begrippenlijst/huis-kopen/kosten-koper/",
+  "source_name": "De Hypotheker (mortgage adviser)",
+  "official": false,
+  "quote": "Gemiddeld ben je ongeveer 4 à 6 procent van de woningwaarde kwijt aan de kosten koper (k.k.)."
+ },
+ "loan_tax": {
+  "status": "none",
+  "percent": 0,
+  "summary": {
+   "en": "The government’s list of loan costs shows no tax on the mortgage, only advice, arrangement and the notary’s mortgage deed.",
+   "de": "Die amtliche Kostenliste nennt keine Steuer auf die Hypothek, nur Beratung, Vermittlung und die Hypothekenurkunde beim Notar.",
+   "uk": "В урядовому переліку витрат немає податку на іпотеку — лише консультація, оформлення та нотаріальний іпотечний акт."
+  },
+  "source": "https://www.rijksoverheid.nl/onderwerpen/huis-kopen/vraag-en-antwoord/met-welke-kosten-krijg-ik-te-maken-als-ik-een-huis-koop",
+  "source_name": "Government of the Netherlands (Rijksoverheid)",
+  "official": true,
+  "quote": "betaalt u de notaris voor het opmaken van de hypotheekakte."
+ },
+ "early_repayment": {
+  "status": "law",
+  "summary": {
+   "en": "No percentage cap: the lender may charge at most its actual financial loss, and no penalty on top.",
+   "de": "Keine Obergrenze in Prozent: Die Bank darf höchstens ihren tatsächlichen Schaden berechnen, keine Strafe darüber hinaus.",
+   "uk": "Межі у відсотках немає: банк може взяти не більше за свої фактичні збитки, без додаткового штрафу."
+  },
+  "source": "https://wetten.overheid.nl/BWBR0005290/2026-12-09",
+  "source_name": "Dutch law portal: Civil Code Book 7, article 127",
+  "official": true,
+  "quote": "De vergoeding mag het door de kredietgever geleden financiële nadeel niet overschrijden. Aan de consument mag geen boete worden opgelegd."
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "If the rate is fixed for under 10 years, affordability is tested at 5% or more, unless the loan is repaid by the end of that period.",
+    "de": "Bei Zinsbindung unter 10 Jahren wird die Rate mit mindestens 5 % Zins geprüft, außer der Kredit ist bis dahin getilgt.",
+    "uk": "Якщо ставку зафіксовано менш ніж на 10 років, платоспроможність перевіряють за ставкою від 5 %, хіба що кредит буде погашено за цей час."
+   },
+   "source": "https://wetten.overheid.nl/BWBR0032503/2026-01-01",
+   "source_name": "Dutch law portal: Tijdelijke regeling hypothecair krediet",
+   "official": true,
+   "quote": "De gemiddelde debetrentevoet bedraagt ten minste vijf procent."
+  },
+  {
+   "status": "practice",
+   "summary": {
+    "en": "Optional National Mortgage Guarantee (NHG): one-off fee of 0.4% of the loan, for homes up to €470,000 (€500,000 from 2027).",
+    "de": "Freiwillige Nationale Hypothekengarantie (NHG): einmalig 0,4 % des Kredits, für Häuser bis 470.000 € (ab 2027: 500.000 €).",
+    "uk": "Добровільна Національна іпотечна гарантія (NHG): разовий внесок 0,4 % кредиту, для житла до 470 000 € (з 2027 р. — 500 000 €)."
+   },
+   "source": "https://www.rijksoverheid.nl/actueel/nieuws/2025/10/08/nhg-grens-stijgt-naar--euro--470.000-euro-afsluitpremie-blijft-04",
+   "source_name": "Government of the Netherlands (Rijksoverheid)",
+   "official": true,
+   "quote": "De eenmalige premie voor het afsluiten van een hypotheek met NHG blijft 0,4%."
+  }
+ ]
+}

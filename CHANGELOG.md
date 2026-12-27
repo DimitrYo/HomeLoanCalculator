@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.0.0 (2026-12-27)
+
+- New: rules of the 27 EU countries and Ukraine, each with its source. The calculator checks the down
+  payment, term and payment, and adds up the money needed to buy. On the page, or with `--country`,
+  `--income`, `--other-loans`, `--first-home` and `--purchase-tax`.
+- New: all groups of the Ukrainian programme єОселя.
+- New: the page and the README in German and Ukrainian.
+- New: a second rate change.
+- **Changed:** in JSON, `rate_changes` is now a list. It replaces `rate_change_after_months`,
+  `later_interest_percent` and `payment_after_rate_change`. In Python, `Loan` has `rate_changes`
+  instead of `rate_change_after` and `later_rate`.
+
 ## 2.3.0 (2026-12-27)
 
 - New: one-off, monthly and yearly fees, on the page and with `--fee`, `--fee-percent`,

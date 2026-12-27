@@ -1,0 +1,158 @@
+{
+ "code": "CZ",
+ "name": "Czechia",
+ "currency": "CZK",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "regulator",
+  "percent": 20,
+  "summary": {
+   "en": "Loans may cover 80% of the home's value, or 90% if you are under 36 and will live there; 5% of new loans may exceed this.",
+   "de": "Finanziert werden bis 80 % des Werts, 90 % für Käufer unter 36, die selbst einziehen; 5 % der neuen Kredite dürfen darüber liegen.",
+   "uk": "Кредит покриває до 80 % вартості житла або 90 %, якщо вам менше 36 років і ви там житимете; 5 % нових кредитів можуть перевищити межу."
+  },
+  "source": "https://www.cnb.cz/cs/financni-stabilita/makroobezretnostni-politika/stanoveni-horni-hranice-uverovych-ukazatelu/",
+  "source_name": "Czech National Bank (CNB)",
+  "official": true,
+  "quote": "Maximální výše LTV: 80 %, resp. 90 % pro žadatele mladší 36 let s úvěrem určeným k financování pořízení obytné nemovitosti k vlastnímu bydlení"
+ },
+ "max_term": {
+  "status": "recommendation",
+  "years": 30,
+  "summary": {
+   "en": "The central bank recommends a term of normally no more than 30 years, and not beyond the borrower's working life.",
+   "de": "Die Zentralbank empfiehlt in der Regel höchstens 30 Jahre Laufzeit, nicht über das Erwerbsleben hinaus.",
+   "uk": "Центральний банк радить строк зазвичай не більше 30 років і не довше, ніж позичальник працюватиме."
+  },
+  "source": "https://www.cnb.cz/export/sites/cnb/cs/legislativa/.galleries/Vestnik-CNB/2025/vestnik_2025_17_22225180.pdf",
+  "source_name": "Czech National Bank (CNB), official communication of 27 November 2025",
+  "official": true,
+  "quote": "Zpravidla by neměla přesahovat 30 let"
+ },
+ "max_payment_share": {
+  "status": "recommendation",
+  "percent": 40,
+  "of": "net",
+  "summary": {
+   "en": "There is no binding limit at present; banks are told to be very careful when payments on all loans exceed 40% of net income.",
+   "de": "Derzeit keine verbindliche Grenze; Banken sollen sehr vorsichtig sein, wenn alle Raten 40 % des Nettoeinkommens übersteigen.",
+   "uk": "Обов'язкової межі зараз немає; банки мають бути дуже обережними, якщо всі платежі перевищують 40 % чистого доходу."
+  },
+  "source": "https://www.cnb.cz/export/sites/cnb/cs/legislativa/.galleries/Vestnik-CNB/2025/vestnik_2025_17_22225180.pdf",
+  "source_name": "Czech National Bank (CNB), official communication of 27 November 2025",
+  "official": true,
+  "quote": "u nichž by úvěrový ukazatel DSTI přesáhl úroveň 40 %",
+  "test": {
+   "add": 2
+  }
+ },
+ "max_debt_to_income": {
+  "status": "recommendation",
+  "times": 8,
+  "of": "net",
+  "summary": {
+   "en": "The binding limit was lifted in 2024; banks are told to be very careful when total debt exceeds 8 years' net income.",
+   "de": "Die verbindliche Grenze entfiel 2024; Banken sollen sehr vorsichtig sein, wenn die Schulden 8 Netto-Jahreseinkommen übersteigen.",
+   "uk": "Обов'язкову межу скасовано у 2024 році; банки мають бути дуже обережними, якщо борг перевищує 8 річних чистих доходів."
+  },
+  "source": "https://www.cnb.cz/export/sites/cnb/cs/legislativa/.galleries/Vestnik-CNB/2025/vestnik_2025_17_22225180.pdf",
+  "source_name": "Czech National Bank (CNB), official communication of 27 November 2025",
+  "official": true,
+  "quote": "u nichž by úvěrový ukazatel DTI přesáhl hodnotu 8"
+ },
+ "purchase_tax": {
+  "status": "none",
+  "brackets": [
+   {
+    "up_to": null,
+    "percent": 0
+   }
+  ],
+  "summary": {
+   "en": "There is no tax on buying a home; the property acquisition tax was abolished in 2020.",
+   "de": "Beim Kauf einer Immobilie fällt keine Steuer an; die Grunderwerbsteuer wurde 2020 abgeschafft.",
+   "uk": "Податку на купівлю житла немає; податок на набуття нерухомості скасовано у 2020 році."
+  },
+  "source": "https://portal.gov.cz/informace/danova-povinnost-pri-koupi-prodeji-a-vlastnictvi-nemoviteho-majetku-INF-301",
+  "source_name": "Czech Public Administration Portal (gov.cz)",
+  "official": true,
+  "quote": "při úplatném nabytí vlastnického práva k nemovité věci se daň z nabytí nemovitých věcí neplatí"
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "amount": 2000,
+  "summary": {
+   "en": "The land registry charges a flat CZK 2,000 per application to register the new owner; legal and escrow fees are not included.",
+   "de": "Das Grundbuch verlangt pauschal 2.000 CZK je Antrag auf Eintragung des neuen Eigentümers; Anwalt und Treuhand kommen hinzu.",
+   "uk": "Кадастр бере фіксовано 2000 CZK за заяву про реєстрацію власника; послуги юриста й ескроу сюди не входять."
+  },
+  "source": "https://www.cuzk.gov.cz/Katastr-nemovitosti/Poplatky/Sazby-spravnich-poplatku.aspx",
+  "source_name": "Czech Office for Surveying, Mapping and Cadastre (ČÚZK)",
+  "official": true,
+  "quote": "Přijetí návrhu na zahájení řízení o povolení vkladu do katastru nemovitostí\n2 000 Kč"
+ },
+ "loan_tax": {
+  "status": "law",
+  "amount": 2000,
+  "summary": {
+   "en": "The law sets a flat fee, not a percentage: CZK 2,000 per land registry application, which also applies to registering the mortgage.",
+   "de": "Es gilt eine feste Gebühr, kein Prozentsatz: 2.000 CZK je Grundbuchantrag, auch für die Eintragung der Hypothek.",
+   "uk": "Діє фіксований збір, а не відсоток: 2000 CZK за кожну заяву до кадастру, зокрема за реєстрацію іпотеки."
+  },
+  "source": "https://www.cuzk.gov.cz/Katastr-nemovitosti/Poplatky/Sazby-spravnich-poplatku.aspx",
+  "source_name": "Czech Office for Surveying, Mapping and Cadastre (ČÚZK)",
+  "official": true,
+  "quote": "Přijetí návrhu na zahájení řízení o povolení vkladu do katastru nemovitostí\n2 000 Kč"
+ },
+ "early_repayment": {
+  "status": "law",
+  "max_percent": 1.0,
+  "summary": {
+   "en": "At most 0.25% of the repaid amount for each year left of the fixed rate, 1% in total; free when the rate is not fixed.",
+   "de": "Höchstens 0,25 % des getilgten Betrags je Restjahr der Zinsbindung, insgesamt 1 %; ohne Zinsbindung kostenlos.",
+   "uk": "Щонайбільше 0,25 % погашеної суми за кожен рік до кінця фіксації, разом до 1 %; без фіксованої ставки безкоштовно."
+  },
+  "source": "https://mf.gov.cz/cs/financni-trh/spotrebitelske-uvery/spotrebitelsky-uver/produktova-regulace",
+  "source_name": "Czech Ministry of Finance",
+  "official": true,
+  "quote": "V případě spotřebitelského úvěru na bydlení je stanoven strop ve výši 0,25 % za každý rok zbývající do konce fixace úrokové sazby, nejvýše však 1 %."
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "Once a year, in the month before the contract anniversary, you may repay up to 25% of the loan free of charge.",
+    "de": "Einmal im Jahr, im Monat vor dem Jahrestag des Vertrags, dürfen Sie bis zu 25 % des Kredits kostenlos tilgen.",
+    "uk": "Раз на рік, протягом місяця до річниці договору, можна безкоштовно погасити до 25 % кредиту."
+   },
+   "source": "https://mf.gov.cz/cs/financni-trh/spotrebitelske-uvery/spotrebitelsky-uver/produktova-regulace",
+   "source_name": "Czech Ministry of Finance",
+   "official": true,
+   "quote": "každý rok předčasně splatit 25 % úvěru"
+  },
+  {
+   "status": "recommendation",
+   "summary": {
+    "en": "For a home to rent out, or a third or further home, banks should lend at most 70% of the value and 7 years' net income.",
+    "de": "Für vermietete oder dritte und weitere Wohnungen sollen Banken höchstens 70 % des Werts und 7 Netto-Jahreseinkommen als Kredit vergeben.",
+    "uk": "На житло для оренди або третє й наступне банки мають давати до 70 % вартості та до 7 річних чистих доходів."
+   },
+   "source": "https://www.cnb.cz/cs/financni-stabilita/makroobezretnostni-politika/stanoveni-horni-hranice-uverovych-ukazatelu/",
+   "source_name": "Czech National Bank (CNB)",
+   "official": true,
+   "quote": "Horní hranice pro investiční hypoteční úvěry: LTV nad 70 % a DTI nad 7násobek"
+  },
+  {
+   "status": "recommendation",
+   "summary": {
+    "en": "Banks should also check whether you could still pay if the interest rate were at least 2 percentage points higher.",
+    "de": "Banken sollen auch prüfen, ob Sie die Rate bei einem um mindestens 2 Prozentpunkte höheren Zins noch zahlen könnten.",
+    "uk": "Банки мають перевіряти, чи зможете ви платити, якщо ставка буде вищою щонайменше на 2 процентні пункти."
+   },
+   "source": "https://www.cnb.cz/export/sites/cnb/cs/legislativa/.galleries/Vestnik-CNB/2025/vestnik_2025_17_22225180.pdf",
+   "source_name": "Czech National Bank (CNB), official communication of 27 November 2025",
+   "official": true,
+   "quote": "smluvní úrokovou sazbu zvýšenou nejméně o 2 procentní body"
+  }
+ ]
+}

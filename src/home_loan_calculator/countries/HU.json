@@ -1,0 +1,162 @@
+{
+ "code": "HU",
+ "name": "Hungary",
+ "currency": "HUF",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "regulator",
+  "percent": 20,
+  "first_buyer_percent": 10,
+  "summary": {
+   "en": "Forint loans may cover 80% of the home's value, or 90% for first-time buyers and energy-efficient homes; there is no age limit.",
+   "de": "Forintkredite decken bis 80 % des Werts, 90 % für Erstkäufer und energieeffiziente Wohnungen; eine Altersgrenze gibt es nicht.",
+   "uk": "Кредит у форинтах покриває до 80 % вартості, до 90 % для першого житла та енергоощадних осель; обмеження за віком немає."
+  },
+  "source": "https://njt.jog.gov.hu/jogszabaly/2014-32-20-2C",
+  "source_name": "Hungarian National Law Portal, MNB Decree 32/2014",
+  "official": true,
+  "quote": "nem haladhatja meg az ingatlan forgalmi értékének 80%-át"
+ },
+ "max_term": {
+  "status": "none",
+  "summary": {
+   "en": "The central bank's lending rules limit the payment and the loan-to-value ratio, not the term; each bank sets its own maximum.",
+   "de": "Die Kreditregeln der Zentralbank begrenzen Rate und Beleihung, nicht die Laufzeit; das Maximum legt jede Bank selbst fest.",
+   "uk": "Правила центробанку обмежують платіж і частку кредиту у вартості, але не строк; максимум визначає кожен банк."
+  },
+  "source": "https://njt.jog.gov.hu/jogszabaly/2014-32-20-2C",
+  "source_name": "Hungarian National Law Portal, MNB Decree 32/2014",
+  "official": true,
+  "quote": "a jövedelemarányos törlesztőrészlet és a hitelfedezeti arányok szabályozásáról"
+ },
+ "max_payment_share": {
+  "status": "regulator",
+  "percent": 50,
+  "of": "net",
+  "higher_income": {
+   "from": 800000,
+   "percent": 60
+  },
+  "summary": {
+   "en": "Rate fixed for 10+ years: 50% of net income, 60% from HUF 800,000 a month. Fixed 5 to 10 years: 35% or 40%. Shorter: 25% or 30%.",
+   "de": "Zins ab 10 Jahre fest: 50 % des Nettoeinkommens, ab 800.000 HUF im Monat 60 %. 5 bis 10 Jahre: 35 oder 40 %. Kürzer: 25 oder 30 %.",
+   "uk": "Ставка фіксована від 10 років: 50 % чистого доходу, від 800 000 HUF на місяць 60 %. 5–10 років: 35 або 40 %. Менше: 25 або 30 %."
+  },
+  "source": "https://njt.jog.gov.hu/jogszabaly/2014-32-20-2C",
+  "source_name": "Hungarian National Law Portal, MNB Decree 32/2014",
+  "official": true,
+  "quote": "legalább 10 éves kamatperiódusban rögzített hitelkamat vagy a futamidő végéig rögzített hitelkamat esetén az 50%-ot"
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "There is no limit on total debt compared with income; the rules limit the monthly payment instead.",
+   "de": "Es gibt keine Grenze für die Schulden im Verhältnis zum Einkommen; begrenzt wird stattdessen die Monatsrate.",
+   "uk": "Межі загального боргу відносно доходу немає; натомість правила обмежують щомісячний платіж."
+  },
+  "source": "https://njt.jog.gov.hu/jogszabaly/2014-32-20-2C",
+  "source_name": "Hungarian National Law Portal, MNB Decree 32/2014",
+  "official": true,
+  "quote": "a jövedelemarányos törlesztőrészlet és a hitelfedezeti arányok szabályozásáról"
+ },
+ "purchase_tax": {
+  "status": "law",
+  "brackets": [
+   {
+    "up_to": 1000000000,
+    "percent": 4
+   },
+   {
+    "up_to": null,
+    "percent": 2
+   }
+  ],
+  "summary": {
+   "en": "The buyer pays 4% duty on the market value up to HUF 1 billion and 2% above that, at most HUF 200 million per property.",
+   "de": "Käufer zahlen 4 % Abgabe auf den Marktwert bis 1 Mrd. HUF, darüber 2 %, höchstens 200 Mio. HUF je Immobilie.",
+   "uk": "Покупець сплачує збір: 4 % ринкової вартості до 1 млрд HUF і 2 % із суми понад це, щонайбільше 200 млн HUF за об'єкт."
+  },
+  "source": "https://njt.jog.gov.hu/jogszabaly/1990-93-00-00",
+  "source_name": "Hungarian National Law Portal, Act XCIII of 1990 on duties",
+  "official": true,
+  "quote": "ingatlanonként 1 milliárd forintig 4%, a forgalmi érték ezt meghaladó része után 2%, de ingatlanonként legfeljebb 200 millió forint"
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "amount": 10600,
+  "summary": {
+   "en": "The land registry charges a flat HUF 10,600 per property to register the new owner; legal fees are not included.",
+   "de": "Das Grundbuch verlangt pauschal 10.600 HUF je Immobilie für die Eintragung des Eigentümers; Anwaltskosten kommen hinzu.",
+   "uk": "Земельний реєстр бере фіксовано 10 600 HUF за об'єкт за реєстрацію власника; послуги юриста сюди не входять."
+  },
+  "source": "https://njt.jog.gov.hu/jogszabaly/2024-1-20-9D",
+  "source_name": "Hungarian National Law Portal, KTM Decree 1/2024 on land registry fees",
+  "official": true,
+  "quote": "a változás bejegyzésére irányuló eljárás díja a változással érintett ingatlanonként 10 600 forint"
+ },
+ "loan_tax": {
+  "status": "law",
+  "amount": 20000,
+  "summary": {
+   "en": "The law sets a flat fee, not a percentage: registering the mortgage costs HUF 20,000 per property.",
+   "de": "Es gilt eine feste Gebühr, kein Prozentsatz: Die Eintragung der Hypothek kostet 20.000 HUF je Immobilie.",
+   "uk": "Діє фіксований збір, а не відсоток: реєстрація іпотеки коштує 20 000 HUF за об'єкт."
+  },
+  "source": "https://njt.jog.gov.hu/jogszabaly/2024-1-20-9D",
+  "source_name": "Hungarian National Law Portal, KTM Decree 1/2024 on land registry fees",
+  "official": true,
+  "quote": "a bejegyzés módosítása iránti eljárás díja a változással érintett ingatlanonként 20 000 forint"
+ },
+ "early_repayment": {
+  "status": "law",
+  "max_percent": 2.0,
+  "summary": {
+   "en": "At most 1.5% of the amount repaid, or 2% if the bank funded the loan with mortgage bonds and you repay within a fixed-rate period.",
+   "de": "Höchstens 1,5 % des getilgten Betrags; 2 % bei Finanzierung über Pfandbriefe und Tilgung während der Zinsbindung.",
+   "uk": "Щонайбільше 1,5 % погашеної суми; 2 %, якщо банк фінансує кредит іпотечними облігаціями і ви платите в період фіксації."
+  },
+  "source": "https://njt.jog.gov.hu/jogszabaly/2009-162-00-00",
+  "source_name": "Hungarian National Law Portal, Act CLXII of 2009 on consumer credit",
+  "official": true,
+  "quote": "Az érvényesített költségek mértéke ebben az esetben nem haladhatja meg az előtörlesztett összeg 2 százalékát."
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "Wekerle Plusz: first home, age 18–45, up to HUF 50m for 25 years at up to 5% (new 3%), 10% down; flat up to HUF 100m and 1.5m per m².",
+    "de": "Wekerle Plusz: erste Wohnung, 18–45 Jahre, bis 50 Mio. HUF, 25 Jahre, bis 5 % (Neubau 3 %), 10 % Eigenkapital; Preis bis 100 Mio., 1,5 Mio. je m².",
+    "uk": "Wekerle Plusz: перше житло, вік 18–45, до 50 млн HUF на 25 років під щонайбільше 5 % (нове житло — 3 %), внесок 10 %; квартира до 100 млн і 1,5 млн за м²."
+   },
+   "source": "https://njt.jog.gov.hu/jogszabaly/2026-298-20-22",
+   "source_name": "njt.jog.gov.hu",
+   "official": true,
+   "quote": "legfeljebb bruttó 100 millió forint ... egy négyzetméterére számított ár ... nem haladhatja meg a bruttó 1,5 millió forintot"
+  },
+  {
+   "status": "regulator",
+   "summary": {
+    "en": "For energy-efficient homes with a rate fixed for at least 10 years, payments may take 60% of net income whatever you earn.",
+    "de": "Bei energieeffizienten Wohnungen mit mindestens 10 Jahren Zinsbindung dürfen die Raten 60 % des Nettoeinkommens ausmachen, egal wie viel Sie verdienen.",
+    "uk": "Для енергоощадного житла зі ставкою, фіксованою від 10 років, платежі можуть становити 60 % чистого доходу за будь-якого доходу."
+   },
+   "source": "https://njt.jog.gov.hu/jogszabaly/2014-32-20-2C",
+   "source_name": "Hungarian National Law Portal, MNB Decree 32/2014",
+   "official": true,
+   "quote": "amennyiben a hitelcél energetikailag hatékony lakás vásárlása, építése vagy lakás energiamegtakarítási célú felújítása, a JTM hitelkérelem elbíráláskori értéke nem haladhatja meg a 60%-ot"
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "First-time buyers can pay the duty in up to 12 monthly instalments; under 35, up to half is waived for homes up to HUF 15 million.",
+    "de": "Erstkäufer können die Abgabe in bis zu 12 Monatsraten zahlen; unter 35 entfällt bis zur Hälfte bei Wohnungen bis 15 Mio. HUF.",
+    "uk": "Покупці першого житла можуть сплачувати збір частинами до 12 місяців; особам до 35 років знімають до половини, якщо житло коштує до 15 млн HUF."
+   },
+   "source": "https://njt.jog.gov.hu/jogszabaly/1990-93-00-00",
+   "source_name": "Hungarian National Law Portal, Act XCIII of 1990 on duties",
+   "official": true,
+   "quote": "legfeljebb az esedékességtől számított 12 hónapra – havonként egyenlő részletekben teljesítendő pótlékmentes részletfizetést engedélyez"
+  }
+ ]
+}

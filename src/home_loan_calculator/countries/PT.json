@@ -1,0 +1,223 @@
+{
+ "code": "PT",
+ "name": "Portugal",
+ "currency": "EUR",
+ "checked": "2026-12-27",
+ "min_down_payment": {
+  "status": "recommendation",
+  "percent": 10,
+  "summary": {
+   "en": "Loan up to 90% of the lower of price and appraisal for your main home, so 10% down. Banks must justify exceptions.",
+   "de": "Hauptwohnung: Kredit bis 90 % von Preis oder Schätzwert (der niedrigere zählt), also 10 % Eigenkapital. Banken müssen Ausnahmen begründen.",
+   "uk": "Кредит до 90 % меншої з двох сум — ціни чи оцінки — для основного житла, тобто 10 % внеску. Винятки банк має обґрунтувати."
+  },
+  "source": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification260702_Othermacroprudentialmeasures_PT~155a9efa59.en.pdf",
+  "source_name": "European Systemic Risk Board (notification by Banco de Portugal, July 2026)",
+  "official": true,
+  "quote": "Maintenance of 90% for credit for own and permanent residence;"
+ },
+ "max_term": {
+  "status": "recommendation",
+  "years": 40,
+  "years_at_any_age": 35,
+  "summary": {
+   "en": "Up to 40 years for borrowers aged up to 35, and up to 35 years for older borrowers. Banks must justify exceptions.",
+   "de": "Bis 40 Jahre für Kreditnehmer bis 35 Jahre, bis 35 Jahre für ältere. Ausnahmen müssen Banken begründen.",
+   "uk": "До 40 років для позичальників віком до 35 років включно, до 35 років — для старших. Винятки банк має обґрунтувати."
+  },
+  "source": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification260702_Othermacroprudentialmeasures_PT~155a9efa59.en.pdf",
+  "source_name": "European Systemic Risk Board (notification by Banco de Portugal, July 2026)",
+  "official": true,
+  "quote": "Increase in the maximum maturity limit from 37 to 40 years for borrowers aged between 30 and 35 years;"
+ },
+ "max_payment_share": {
+  "status": "recommendation",
+  "percent": 45,
+  "of": "net",
+  "summary": {
+   "en": "All loan payments: at most 45% of net income since August 2026; variable and mixed rates over 10 years are tested 1.5 points higher.",
+   "de": "Alle Kreditraten: seit August 2026 höchstens 45 % des Nettoeinkommens; variabler/gemischter Zins über 10 Jahre wird mit 1,5 Prozentpunkten mehr geprüft.",
+   "uk": "Усі платежі: із серпня 2026 — до 45 % чистого доходу; змінну й змішану ставку на понад 10 років перевіряють з +1,5 пункту."
+  },
+  "source": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification260702_Othermacroprudentialmeasures_PT~155a9efa59.en.pdf",
+  "source_name": "European Systemic Risk Board (notification by Banco de Portugal, July 2026)",
+  "official": true,
+  "quote": "Reduction from 50% to 45% to the ratio between the monthly instalment amount calculated with all the borrower's loans and his/her net income",
+  "test": {
+   "add": 1.5,
+   "over_years": 10,
+   "not_fixed": true
+  }
+ },
+ "max_debt_to_income": {
+  "status": "none",
+  "of": "net",
+  "summary": {
+   "en": "No limit on total debt compared with income; the limits cover loan value, payment share and term.",
+   "de": "Keine Grenze für die Gesamtschuld im Verhältnis zum Einkommen; begrenzt sind Beleihung, Ratenanteil und Laufzeit.",
+   "uk": "Обмеження загального боргу відносно доходу немає; обмежено частку кредиту у вартості, частку платежу та строк."
+  },
+  "source": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification260702_Othermacroprudentialmeasures_PT~155a9efa59.en.pdf",
+  "source_name": "European Systemic Risk Board (notification by Banco de Portugal, July 2026)",
+  "official": true,
+  "quote": "☐ Debt-to-income (DTI)"
+ },
+ "purchase_tax": {
+  "status": "law",
+  "brackets": [
+   {
+    "up_to": 106346,
+    "percent": 0
+   },
+   {
+    "up_to": 145470,
+    "percent": 2
+   },
+   {
+    "up_to": 198347,
+    "percent": 5
+   },
+   {
+    "up_to": 330539,
+    "percent": 7
+   },
+   {
+    "up_to": 660982,
+    "percent": 8
+   },
+   {
+    "up_to": 1150853,
+    "percent": 6,
+    "whole_price": true
+   },
+   {
+    "up_to": null,
+    "percent": 7.5,
+    "whole_price": true
+   }
+  ],
+  "next": {
+   "from": "2027-01-01",
+   "brackets": [
+    {
+     "up_to": 108792,
+     "percent": 0
+    },
+    {
+     "up_to": 148816,
+     "percent": 2
+    },
+    {
+     "up_to": 202909,
+     "percent": 5
+    },
+    {
+     "up_to": 338141,
+     "percent": 7
+    },
+    {
+     "up_to": 676185,
+     "percent": 8
+    },
+    {
+     "up_to": 1177323,
+     "percent": 6,
+     "whole_price": true
+    },
+    {
+     "up_to": null,
+     "percent": 7.5,
+     "whole_price": true
+    }
+   ]
+  },
+  "summary": {
+   "en": "IMT, mainland main home: 0–8% in steps; above €660,982 (2027: €676,185) 6 or 7.5% of all. Up to 35, first home free to €330,539 (€338,141).",
+   "de": "IMT, Festland, Hauptwohnung: 0–8 % in Stufen, ab 660.982 € (2027: 676.185 €) 6/7,5 % auf alles. Bis 35 Jahre: erste Wohnung bis 330.539 € (338.141 €) frei.",
+   "uk": "IMT, материк, основне житло: 0–8 %; понад 660 982 € (2027: 676 185 €) — 6/7,5 % усієї ціни. Покупцям до 35 років перше житло — 0 % до 330 539 € (338 141 €)."
+  },
+  "source": "https://at.madeira.gov.pt/ficheiros/Oficio_circulado_40129_2026.pdf",
+  "source_name": "Portuguese Tax Authority, circular 40129/2026 (IMT tables)",
+  "official": true,
+  "quote": "De mais de 660 982 e até 1 150 853 Taxa única de 6%"
+ },
+ "other_purchase_costs": {
+  "status": "law",
+  "percent": 0.8,
+  "summary": {
+   "en": "Stamp duty 0.8% of the price (up to 35: first home exempt to €330,539). Casa Pronta registration: €700 with a bank loan, €375 without.",
+   "de": "Stempelsteuer 0,8 % des Preises (bis 35 Jahre: erste Wohnung bis 330.539 € frei). Eintragung bei Casa Pronta: 700 € mit Kredit, 375 € ohne.",
+   "uk": "Гербовий збір 0,8 % ціни (до 35 років перше житло до 330 539 € — без збору). Реєстрація Casa Pronta: 700 € з кредитом, 375 € без."
+  },
+  "source": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/selo/Pages/ccod-selo-tabgiselo.aspx",
+  "source_name": "Portuguese Tax Authority, stamp duty table, item 1.1",
+  "official": true,
+  "quote": "Aquisição onerosa ou por doação do direito de propriedade ou de figuras parcelares desse direito sobre imóveis, bem como a resolução, invalidade ou extinção, por mútuo consenso, dos respectivos contratos - sobre o valor 0,8%"
+ },
+ "loan_tax": {
+  "status": "law",
+  "percent": 0.6,
+  "summary": {
+   "en": "Stamp duty on the loan amount: 0.6% for terms of five years or more, 0.5% for one to five years.",
+   "de": "Stempelsteuer auf den Kreditbetrag: 0,6 % ab fünf Jahren Laufzeit, 0,5 % bei einem bis fünf Jahren.",
+   "uk": "Гербовий збір із суми кредиту: 0,6 % за строку від п’яти років, 0,5 % — від одного до п’яти років."
+  },
+  "source": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/selo/Pages/ccod-selo-tabgiselo.aspx",
+  "source_name": "Portuguese Tax Authority, stamp duty table, item 17.1.3",
+  "official": true,
+  "quote": "Crédito de prazo igual ou superior a cinco anos 0,60%",
+  "short_years": 5,
+  "short_percent": 0.5
+ },
+ "early_repayment": {
+  "status": "law",
+  "max_percent": 2.0,
+  "summary": {
+   "en": "Up to 2% of the amount repaid while the rate is fixed. While variable: up to 0.5% in 2026, no charge from 1 January 2027.",
+   "de": "Bis 2 % des getilgten Betrags in einer Festzinsphase. In variabler Phase: 2026 bis 0,5 %, ab 1. Januar 2027 kein Entgelt.",
+   "uk": "До 2 % погашеної суми, поки ставка фіксована. Поки змінна: у 2026 — до 0,5 %, з 1 січня 2027 — без плати."
+  },
+  "source": "https://www.lawinsider.com/pt/contracts/sK4Ntw7Exn",
+  "source_name": "Decree-Law 74-A/2017, art. 23, consolidated text (copy on Law Insider)",
+  "official": false,
+  "quote": "b) 2 % a aplicar sobre o capital que é reembolsado, no caso de o reembolso ocorrer num período em que é aplicável o regime de taxa fixa."
+ },
+ "other": [
+  {
+   "status": "law",
+   "summary": {
+    "en": "From 1 January 2027 no charge for early repayment while the rate is variable. The budget law is signed; check that it was published.",
+    "de": "Ab 1. Januar 2027 kein Entgelt für vorzeitige Rückzahlung bei variablem Zins. Das Haushaltsgesetz ist unterzeichnet; prüfen Sie, ob es veröffentlicht wurde.",
+    "uk": "З 1 січня 2027 дострокове погашення за змінної ставки безплатне. Закон про бюджет підписано; перевірте, чи його опубліковано."
+   },
+   "source": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=c445e5b2-5910-4d64-9897-25d116509b2f&amp=&fich=63024757-51ad-4792-a3d2-dc85ccfa198b.docx&amp=&Inline=true",
+   "source_name": "Portuguese Parliament, Decree 124/XVII (2027 budget), art. 368",
+   "official": true,
+   "quote": "Às instituições de crédito é vedado cobrar quaisquer comissões ou encargos aos consumidores pelas operações de reembolso antecipado parcial ou total do contrato de crédito, no caso de o reembolso ocorrer num período em que é aplicável o regime de taxa variável"
+  },
+  {
+   "status": "recommendation",
+   "summary": {
+    "en": "For variable and mixed rates over more than 10 years, banks test the 45% limit with a rate 1.5 percentage points higher.",
+    "de": "Bei variablem oder gemischtem Zins über mehr als 10 Jahre prüfen Banken die 45-%-Grenze mit einem um 1,5 Prozentpunkte höheren Zins.",
+    "uk": "За змінної чи змішаної ставки на понад 10 років банки перевіряють межу 45 % зі ставкою, вищою на 1,5 процентного пункту."
+   },
+   "source": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification260702_Othermacroprudentialmeasures_PT~155a9efa59.en.pdf",
+   "source_name": "European Systemic Risk Board (notification by Banco de Portugal, July 2026)",
+   "official": true,
+   "quote": "the DSTI calculation also incorporates, in its numerator, an increase in the interest rate, which varies depending on the original maturity of the contracts and the interest rate regime"
+  },
+  {
+   "status": "law",
+   "summary": {
+    "en": "State guarantee for first-home buyers aged 18 to 35: up to 100% financing up to €450,000, for contracts signed by 31 December 2027.",
+    "de": "Staatsgarantie für Erstkäufer von 18 bis 35 Jahren: bis 100 % Finanzierung bis 450.000 € Kaufpreis, für Verträge bis 31. Dezember 2027.",
+    "uk": "Держгарантія для покупців першого житла віком 18–35 років: до 100 % фінансування житла до 450 000 €, для договорів до 31 грудня 2027 року."
+   },
+   "source": "https://www.jornaldenegocios.pt/empresas/banca---financas/detalhe/formalizada-extensao-da-garantia-publica-no-credito-jovem-ate-31-de-dezembro-de-2027",
+   "source_name": "jornaldenegocios.pt",
+   "official": false,
+   "quote": "a presente portaria procede à prorrogação, até 31 de dezembro de 2027, do prazo para a formalização dos contratos de crédito à habitação que podem beneficiar da garantia pessoal do Estado"
+  }
+ ]
+}

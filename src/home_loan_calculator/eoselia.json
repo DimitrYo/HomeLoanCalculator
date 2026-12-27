@@ -1,0 +1,560 @@
+{
+ "checked": "2026-12-27",
+ "max_years": 20,
+ "fee_percent": 1,
+ "down_payment": 20,
+ "young": {
+  "max_age": 25,
+  "down_payment": 10
+ },
+ "groups": [
+  {
+   "id": "military",
+   "who": {
+    "uk": "Військові, поліцейські, рятувальники, прокурори, інші працівники сектору безпеки та їхні сім'ї",
+    "en": "Military, police, rescue, prosecutors, other security staff and families",
+    "de": "Militär, Polizei, Rettungsdienst, Staatsanwälte, weitere Sicherheitskräfte und ihre Familien"
+   },
+   "conditions": {
+    "en": "Status is checked every quarter; if you leave the job or service, you pay 7%, and 10% from year 11.",
+    "de": "Der Status wird vierteljährlich geprüft; wer den Beruf oder Dienst aufgibt, zahlt 7 %, ab dem 11. Jahr 10 %.",
+    "uk": "Статус перевіряють щокварталу; хто залишив роботу чи службу, платить 7%, а з 11-го року — 10%."
+   },
+   "rates": [
+    {
+     "after_years": 0,
+     "percent": 3
+    },
+    {
+     "after_years": 10,
+     "percent": 6
+    }
+   ],
+   "source": "https://ukrfinzhytlo.in.ua/wp-content/uploads/2026/07/VND94_23-PRAVYLA-ieOselia-zi-zminamy-stanom-na-31.07.2026.docx",
+   "quote": "військовослужбовці, які були призвані на військову службу за призовом під час мобілізації на особливий період, за призовом осіб із числа резервістів в особливий період"
+  },
+  {
+   "id": "medics",
+   "who": {
+    "uk": "Медики державних і комунальних закладів охорони здоров'я",
+    "en": "Medical staff of state and municipal health institutions",
+    "de": "Medizinisches Personal staatlicher und kommunaler Gesundheitseinrichtungen"
+   },
+   "conditions": {
+    "en": "Status is checked every quarter; if you leave the job or service, you pay 7%, and 10% from year 11.",
+    "de": "Der Status wird vierteljährlich geprüft; wer den Beruf oder Dienst aufgibt, zahlt 7 %, ab dem 11. Jahr 10 %.",
+    "uk": "Статус перевіряють щокварталу; хто залишив роботу чи службу, платить 7%, а з 11-го року — 10%."
+   },
+   "rates": [
+    {
+     "after_years": 0,
+     "percent": 3
+    },
+    {
+     "after_years": 10,
+     "percent": 6
+    }
+   ],
+   "source": "https://ukrfinzhytlo.in.ua/wp-content/uploads/2026/07/VND94_23-PRAVYLA-ieOselia-zi-zminamy-stanom-na-31.07.2026.docx",
+   "quote": "медичні працівники (фахівці та професіонали) закладів охорони здоров’я державної або комунальної форми власності"
+  },
+  {
+   "id": "teachers",
+   "who": {
+    "uk": "Педагоги державних і комунальних закладів освіти",
+    "en": "Teachers at state and municipal schools and other education institutions",
+    "de": "Lehrkräfte staatlicher und kommunaler Bildungseinrichtungen"
+   },
+   "conditions": {
+    "en": "Status is checked every quarter; if you leave the job or service, you pay 7%, and 10% from year 11.",
+    "de": "Der Status wird vierteljährlich geprüft; wer den Beruf oder Dienst aufgibt, zahlt 7 %, ab dem 11. Jahr 10 %.",
+    "uk": "Статус перевіряють щокварталу; хто залишив роботу чи службу, платить 7%, а з 11-го року — 10%."
+   },
+   "rates": [
+    {
+     "after_years": 0,
+     "percent": 3
+    },
+    {
+     "after_years": 10,
+     "percent": 6
+    }
+   ],
+   "source": "https://ukrfinzhytlo.in.ua/wp-content/uploads/2026/07/VND94_23-PRAVYLA-ieOselia-zi-zminamy-stanom-na-31.07.2026.docx",
+   "quote": "педагогічні працівники закладів освіти державної або комунальної форми власності"
+  },
+  {
+   "id": "scientists",
+   "who": {
+    "uk": "Науковці державних і комунальних закладів освіти та наукових установ",
+    "en": "Researchers and academics at state and municipal institutions",
+    "de": "Forschende und Lehrende an staatlichen und kommunalen Einrichtungen"
+   },
+   "conditions": {
+    "en": "Status is checked every quarter; if you leave the job or service, you pay 7%, and 10% from year 11.",
+    "de": "Der Status wird vierteljährlich geprüft; wer den Beruf oder Dienst aufgibt, zahlt 7 %, ab dem 11. Jahr 10 %.",
+    "uk": "Статус перевіряють щокварталу; хто залишив роботу чи службу, платить 7%, а з 11-го року — 10%."
+   },
+   "rates": [
+    {
+     "after_years": 0,
+     "percent": 3
+    },
+    {
+     "after_years": 10,
+     "percent": 6
+    }
+   ],
+   "source": "https://ukrfinzhytlo.in.ua/wp-content/uploads/2026/07/VND94_23-PRAVYLA-ieOselia-zi-zminamy-stanom-na-31.07.2026.docx",
+   "quote": "наукові (науково-педагогічні) працівники закладів освіти та наукових установ державної або комунальної форми власності"
+  },
+  {
+   "id": "veterans",
+   "who": {
+    "uk": "Ветерани війни та сім'ї загиблих ветеранів, Захисників і Захисниць",
+    "en": "War veterans and families of fallen veterans and defenders",
+    "de": "Kriegsveteranen und Familien gefallener Veteranen und Verteidiger"
+   },
+   "conditions": {
+    "uk": "Ставка 3% діє для кредитів, наданих після зміни правил у липні 2026 року; за раніше виданими кредитами ставку не компенсують.",
+    "en": "The 3% rate covers loans granted after the July 2026 rule change; older loans get no rate subsidy.",
+    "de": "Die 3 % gelten für Kredite nach der Regeländerung vom Juli 2026; ältere Kredite erhalten keinen Zinszuschuss."
+   },
+   "rates": [
+    {
+     "after_years": 0,
+     "percent": 3
+    },
+    {
+     "after_years": 10,
+     "percent": 6
+    }
+   ],
+   "source": "https://ukrfinzhytlo.in.ua/wp-content/uploads/2026/07/VND94_23-PRAVYLA-ieOselia-zi-zminamy-stanom-na-31.07.2026.docx",
+   "quote": "ветерани війни: учасники бойових дій, особи з інвалідністю внаслідок війни, учасники війни, сім’ї загиблих (померлих) ветеранів війни"
+  },
+  {
+   "id": "displaced",
+   "who": {
+    "uk": "Внутрішньо переміщені особи",
+    "en": "Internally displaced people",
+    "de": "Binnenvertriebene"
+   },
+   "conditions": {
+    "uk": "Вік житла — до 20 років у будь-якій області, де працює програма.",
+    "en": "The home may be up to 20 years old in any region where the programme works.",
+    "de": "Die Wohnung darf in jeder Region des Programms bis zu 20 Jahre alt sein."
+   },
+   "rates": [
+    {
+     "after_years": 0,
+     "percent": 7
+    },
+    {
+     "after_years": 10,
+     "percent": 10
+    }
+   ],
+   "source": "https://ukrfinzhytlo.in.ua/wp-content/uploads/2026/07/VND94_23-PRAVYLA-ieOselia-zi-zminamy-stanom-na-31.07.2026.docx",
+   "quote": "6) внутрішньо переміщені особи;"
+  },
+  {
+   "id": "displaced-relatives",
+   "who": {
+    "uk": "Батьки або діти переселенця, які беруть кредит на житло для нього",
+    "en": "Parents or children of a displaced person who borrow to buy that person a home",
+    "de": "Eltern oder Kinder einer vertriebenen Person, die für diese mit dem Kredit eine Wohnung kaufen"
+   },
+   "conditions": {
+    "uk": "Житло купують на користь переселенця, і він передає його в іпотеку та стає поручителем.",
+    "en": "The home is bought for the displaced person, who mortgages it and acts as guarantor.",
+    "de": "Die Wohnung wird für die vertriebene Person gekauft; sie belastet die Wohnung mit der Hypothek und bürgt für den Kredit."
+   },
+   "rates": [
+    {
+     "after_years": 0,
+     "percent": 7
+    },
+    {
+     "after_years": 10,
+     "percent": 10
+    }
+   ],
+   "source": "https://ukrfinzhytlo.in.ua/wp-content/uploads/2026/07/VND94_23-PRAVYLA-ieOselia-zi-zminamy-stanom-na-31.07.2026.docx",
+   "quote": "член сім’ї внутрішньо переміщеної особи першого ступеня споріднення, а саме: батьки або діти (в тому числі усиновлені) такої внутрішньо переміщеної особи"
+  },
+  {
+   "id": "other-citizens",
+   "who": {
+    "uk": "Інші громадяни України без власного житла або з житлом, меншим за норму",
+    "en": "Other Ukrainian citizens with no home or one smaller than the norm",
+    "de": "Andere ukrainische Staatsbürger ohne Wohnung oder mit zu wenig Wohnfläche"
+   },
+   "conditions": {
+    "en": "Open to every citizen who meets the limit on homes already owned.",
+    "de": "Offen für alle Staatsbürger, die die Grenze für vorhandenen Wohnraum einhalten.",
+    "uk": "Доступно всім громадянам, які відповідають обмеженню щодо наявного житла."
+   },
+   "rates": [
+    {
+     "after_years": 0,
+     "percent": 7
+    },
+    {
+     "after_years": 10,
+     "percent": 10
+    }
+   ],
+   "source": "https://ukrfinzhytlo.in.ua/wp-content/uploads/2026/07/VND94_23-PRAVYLA-ieOselia-zi-zminamy-stanom-na-31.07.2026.docx",
+   "quote": "інші громадяни України, які не мають у власності на території України житлової нерухомості або у власності яких є менше ніж 52,5 кв. метра"
+  },
+  {
+   "id": "youth-model",
+   "from": "2027-01-20",
+   "who": {
+    "en": "“Youth model”, from 20 January 2027",
+    "de": "„Jugendmodell“, ab 20. Januar 2027",
+    "uk": "«Молодіжна модель», з 20 січня 2027 року"
+   },
+   "conditions": {
+    "en": "The rate falls by 2 percentage points for each child born or adopted after the loan is granted; this is not calculated here.",
+    "de": "Der Zins sinkt um 2 Prozentpunkte je Kind, das nach der Kreditvergabe geboren oder adoptiert wird; das wird hier nicht berechnet.",
+    "uk": "Ставка знижується на 2 відсоткові пункти за кожну дитину, народжену або всиновлену після отримання кредиту; тут це не враховано."
+   },
+   "rates": [
+    {
+     "after_years": 0,
+     "percent": 7
+    },
+    {
+     "after_years": 3,
+     "percent": 10
+    },
+    {
+     "after_years": 10,
+     "percent": 12
+    }
+   ],
+   "source": "https://ukrfinzhytlo.in.ua/wp-content/uploads/2026/11/VND_294_Pravyla-ieOselia-v-noviy-redaktsii.pdf",
+   "quote": "Умовами кредитного договору передбачається зменшення процентної ставки (базової процентної ставки), передбаченої цим підпунктом на 2 процентних пункти"
+  }
+ ],
+ "facts": [
+  {
+   "summary": {
+    "en": "These are the programme's minimum terms; a bank may ask for a larger down payment.",
+    "de": "Das sind die Mindestbedingungen des Programms; eine Bank kann mehr Eigenkapital verlangen.",
+    "uk": "Це мінімальні умови програми; банк може вимагати більший перший внесок."
+   },
+   "source": "https://privatbank.ua/kredyty/eoselya"
+  },
+  {
+   "summary": {
+    "en": "All groups: you may own less than 52.5 m² for one person or 73.5 m² for 2-3 people, plus 21 m² for each further person.",
+    "de": "Für alle: eigene Wohnfläche unter 52,5 m² für eine Person oder 73,5 m² für 2-3 Personen, plus 21 m² je weitere Person.",
+    "uk": "Усі категорії: у власності може бути менше ніж 52,5 м² житла на одну особу або 73,5 м² на 2-3 особи, плюс 21 м² на кожну наступну."
+   },
+   "source": "https://ukrfinzhytlo.in.ua/wp-content/uploads/2026/07/VND94_23-PRAVYLA-ieOselia-zi-zminamy-stanom-na-31.07.2026.docx"
+  },
+  {
+   "summary": {
+    "uk": "Квартира до 52,5 м² на одну особу або 73,5 м² на 2-3 особи; ціна 1 м² до подвійної середньої вартості будівництва в області.",
+    "en": "Flat up to 52.5 m² for one person or 73.5 m² for 2-3 people; price per m² up to twice the region's official building cost.",
+    "de": "Wohnung bis 52,5 m² für eine Person oder 73,5 m² für 2-3 Personen; Quadratmeterpreis bis zum Doppelten der amtlichen Baukosten der Region."
+   },
+   "source": "https://ukrfinzhytlo.in.ua/wp-content/uploads/2026/07/VND94_23-PRAVYLA-ieOselia-zi-zminamy-stanom-na-31.07.2026.docx"
+  },
+  {
+   "summary": {
+    "en": "The home may be at most 3 years old; 20 years for displaced people, and for the 3% groups in five front-line regions (from 20 January 2027 also Mykolaiv).",
+    "de": "Die Wohnung darf höchstens 3 Jahre alt sein; 20 Jahre für Vertriebene und für die 3-%-Gruppen in fünf frontnahen Regionen (ab 20.1.2027 auch Mykolajiw).",
+    "uk": "Житлу має бути не більше 3 років; для ВПО, а також для груп під 3 % у п'яти прифронтових областях (з 20.01.2027 і в Миколаївській) — до 20 років."
+   },
+   "source": "https://ukrfinzhytlo.in.ua/wp-content/uploads/2026/07/VND94_23-PRAVYLA-ieOselia-zi-zminamy-stanom-na-31.07.2026.docx"
+  },
+  {
+   "summary": {
+    "en": "The bank may charge a one-off fee of at most 1% of the loan. Insurance costs up to 0.25% of the price a year, with war risks up to 1.25%.",
+    "de": "Die Bank darf einmalig höchstens 1 % des Kredits verlangen. Versicherung: bis 0,25 % des Preises im Jahr, mit Kriegsrisiken bis 1,25 %.",
+    "uk": "Банк може взяти одноразову комісію — не більше 1 % кредиту. Страхування — до 0,25 % вартості на рік, з воєнними ризиками — до 1,25 %."
+   },
+   "source": "https://ukrfinzhytlo.in.ua/wp-content/uploads/2026/07/VND94_23-PRAVYLA-ieOselia-zi-zminamy-stanom-na-31.07.2026.docx"
+  },
+  {
+   "summary": {
+    "en": "Payments may be equal or falling, as you agree with the bank.",
+    "de": "Gleichbleibende oder fallende Raten sind möglich, je nach Vereinbarung mit der Bank.",
+    "uk": "Платежі можуть бути рівними або спадними — як домовитеся з банком."
+   },
+   "source": "https://ukrfinzhytlo.in.ua/wp-content/uploads/2026/07/VND94_23-PRAVYLA-ieOselia-zi-zminamy-stanom-na-31.07.2026.docx"
+  }
+ ],
+ "top_ups": [
+  {
+   "region": null,
+   "who": {
+    "uk": "Переселенці та мешканці територій бойових дій без житла на підконтрольній території",
+    "en": "Displaced people and residents of combat areas with no home in government-held territory",
+    "de": "Vertriebene und Bewohner von Kampfgebieten ohne Wohnung im von der Regierung kontrollierten Gebiet"
+   },
+   "amount": {
+    "uk": "70% першого внеску, 70% платежів першого року (до 150 тис. грн) і до 40 тис. грн витрат",
+    "en": "70% of the down payment, 70% of first-year payments (up to UAH 150,000) and up to UAH 40,000 of costs",
+    "de": "70 % des Eigenkapitals, 70 % der Raten im ersten Jahr (bis 150.000 UAH) und bis zu 40.000 UAH Nebenkosten"
+   },
+   "source": "https://www.kmu.gov.ua/news/ponad-tysiachu-zaiavnykiv-otrymaly-derzhavnu-pidtrymku-na-ipoteku-dlia-vpo-ta-meshkantsiv-pryfrontovykh-hromad-840-rodyn-uzhe-prydbaly-zhytlo"
+  },
+  {
+   "region": {
+    "uk": "Закарпатська область",
+    "en": "Zakarpattia region",
+    "de": "Region Transkarpatien"
+   },
+   "who": {
+    "uk": "військові за контрактом та інші; перелік — за посиланням",
+    "en": "contract soldiers and others, list on the page",
+    "de": "Vertragssoldaten und weitere Gruppen, Liste auf der verlinkten Seite"
+   },
+   "amount": {
+    "en": "The region pays 3 points of your interest while its programme and budget last; it is not guaranteed for the whole loan.",
+    "de": "Die Region zahlt 3 Prozentpunkte der Zinsen, solange Programm und Budget reichen; für die ganze Laufzeit ist das nicht garantiert.",
+    "uk": "Місцевий бюджет компенсує 3% річних, доки діє програма і є кошти; на весь строк кредиту це не гарантовано"
+   },
+   "source": "https://ukrfinzhytlo.in.ua/e-oselia/"
+  },
+  {
+   "region": {
+    "uk": "Львівська область",
+    "en": "Lviv region",
+    "de": "Region Lwiw"
+   },
+   "who": {
+    "uk": "військові за контрактом та інші; перелік — за посиланням",
+    "en": "contract soldiers and others, list on the page",
+    "de": "Vertragssoldaten und weitere Gruppen, Liste auf der verlinkten Seite"
+   },
+   "amount": {
+    "en": "The region pays 3 points of your interest while its programme and budget last; it is not guaranteed for the whole loan.",
+    "de": "Die Region zahlt 3 Prozentpunkte der Zinsen, solange Programm und Budget reichen; für die ganze Laufzeit ist das nicht garantiert.",
+    "uk": "Місцевий бюджет компенсує 3% річних, доки діє програма і є кошти; на весь строк кредиту це не гарантовано"
+   },
+   "source": "https://ukrfinzhytlo.in.ua/e-oselia/"
+  },
+  {
+   "region": {
+    "uk": "Одеська область",
+    "en": "Odesa region",
+    "de": "Region Odessa"
+   },
+   "who": {
+    "uk": "військові за контрактом та інші; перелік — за посиланням",
+    "en": "contract soldiers and others, list on the page",
+    "de": "Vertragssoldaten und weitere Gruppen, Liste auf der verlinkten Seite"
+   },
+   "amount": {
+    "en": "The region pays 3 points of your interest while its programme and budget last; it is not guaranteed for the whole loan.",
+    "de": "Die Region zahlt 3 Prozentpunkte der Zinsen, solange Programm und Budget reichen; für die ganze Laufzeit ist das nicht garantiert.",
+    "uk": "Місцевий бюджет компенсує 3% річних, доки діє програма і є кошти; на весь строк кредиту це не гарантовано"
+   },
+   "source": "https://ukrfinzhytlo.in.ua/e-oselia/"
+  },
+  {
+   "region": {
+    "uk": "Полтавська область",
+    "en": "Poltava region",
+    "de": "Region Poltawa"
+   },
+   "who": {
+    "uk": "військові за контрактом та інші; перелік — за посиланням",
+    "en": "contract soldiers and others, list on the page",
+    "de": "Vertragssoldaten und weitere Gruppen, Liste auf der verlinkten Seite"
+   },
+   "amount": {
+    "en": "The region pays 3 points of your interest while its programme and budget last; it is not guaranteed for the whole loan.",
+    "de": "Die Region zahlt 3 Prozentpunkte der Zinsen, solange Programm und Budget reichen; für die ganze Laufzeit ist das nicht garantiert.",
+    "uk": "Місцевий бюджет компенсує 3% річних, доки діє програма і є кошти; на весь строк кредиту це не гарантовано"
+   },
+   "source": "https://ukrfinzhytlo.in.ua/e-oselia/"
+  },
+  {
+   "region": {
+    "uk": "Чернівецька область",
+    "en": "Chernivtsi region",
+    "de": "Region Czernowitz"
+   },
+   "who": {
+    "uk": "військові за контрактом та інші; перелік — за посиланням",
+    "en": "contract soldiers and others, list on the page",
+    "de": "Vertragssoldaten und weitere Gruppen, Liste auf der verlinkten Seite"
+   },
+   "amount": {
+    "en": "Covers 3 percentage points of the rate for at most 12 months, while the regional budget has money.",
+    "de": "Übernimmt 3 Prozentpunkte des Zinses für höchstens 12 Monate, solange der Regionalhaushalt Geld hat.",
+    "uk": "Компенсує 3% річних щонайбільше 12 місяців, поки є кошти в обласному бюджеті."
+   },
+   "source": "https://ukrfinzhytlo.in.ua/e-oselia/"
+  },
+  {
+   "region": {
+    "uk": "Івано-Франківська область",
+    "en": "Ivano-Frankivsk region",
+    "de": "Region Iwano-Frankiwsk"
+   },
+   "who": {
+    "uk": "військові за контрактом та інші; перелік — за посиланням",
+    "en": "contract soldiers and others, list on the page",
+    "de": "Vertragssoldaten und weitere Gruppen, Liste auf der verlinkten Seite"
+   },
+   "amount": {
+    "en": "Covers 3 percentage points of the rate; the programme runs to the end of 2026, 2027 is announced but not confirmed.",
+    "de": "Übernimmt 3 Prozentpunkte des Zinses; das Programm läuft bis Ende 2026, 2027 ist angekündigt, aber nicht bestätigt.",
+    "uk": "Компенсує 3% річних; програма діє до кінця 2026 року, продовження на 2027 рік оголошено, але не підтверджено"
+   },
+   "source": "https://ukrfinzhytlo.in.ua/e-oselia/"
+  },
+  {
+   "region": {
+    "uk": "м. Кривий Ріг",
+    "en": "Kryvyi Rih city",
+    "de": "Stadt Krywyj Rih"
+   },
+   "who": {
+    "uk": "військові за контрактом та інші; перелік — за посиланням",
+    "en": "contract soldiers and others, list on the page",
+    "de": "Vertragssoldaten und weitere Gruppen, Liste auf der verlinkten Seite"
+   },
+   "amount": {
+    "en": "The city pays 3 points of your interest while its programme and budget last; it is not guaranteed for the whole loan.",
+    "de": "Die Stadt zahlt 3 Prozentpunkte der Zinsen, solange Programm und Budget reichen; für die ganze Laufzeit ist das nicht garantiert.",
+    "uk": "Місцевий бюджет компенсує 3% річних, доки діє програма і є кошти; на весь строк кредиту це не гарантовано"
+   },
+   "source": "https://ukrfinzhytlo.in.ua/e-oselia/"
+  },
+  {
+   "region": {
+    "uk": "Харківська область",
+    "en": "Kharkiv region",
+    "de": "Region Charkiw"
+   },
+   "who": {
+    "en": "Contract soldiers with combatant or war-disability status, or from a fallen defender's family, registered in the region.",
+    "de": "Vertragssoldaten mit Status als Kampfteilnehmer oder Kriegsversehrte oder aus Familien Gefallener, in der Region gemeldet.",
+    "uk": "Контрактники ЗСУ зі статусом УБД, з інвалідністю внаслідок війни або з сімей загиблих, зареєстровані в області"
+   },
+   "amount": {
+    "en": "The region pays 3 points of your interest while its programme and budget last; it is not guaranteed for the whole loan.",
+    "de": "Die Region zahlt 3 Prozentpunkte der Zinsen, solange Programm und Budget reichen; für die ganze Laufzeit ist das nicht garantiert.",
+    "uk": "Місцевий бюджет компенсує 3% річних, доки діє програма і є кошти; на весь строк кредиту це не гарантовано"
+   },
+   "source": "https://ukrfinzhytlo.in.ua/e-oselia/"
+  },
+  {
+   "region": {
+    "uk": "Харківська область",
+    "en": "Kharkiv region",
+    "de": "Region Charkiw"
+   },
+   "who": {
+    "uk": "ветерани",
+    "en": "veterans",
+    "de": "Veteranen"
+   },
+   "amount": {
+    "en": "Covers 6 points, set when veterans paid 7%. New veteran loans cost 3%, so ask the region what it pays now.",
+    "de": "Übernimmt 6 Prozentpunkte, festgelegt, als Veteranen noch 7 % zahlten. Neue Veteranenkredite kosten 3 %; fragen Sie die Region, was sie jetzt zahlt.",
+    "uk": "Компенсує 6% річних: так вирішили, коли ветерани платили 7%. Нові кредити для ветеранів — під 3%, тож уточніть в області, скільки вона платить тепер"
+   },
+   "source": "https://ukrfinzhytlo.in.ua/e-oselia/"
+  },
+  {
+   "region": {
+    "uk": "Сумська область",
+    "en": "Sumy region",
+    "de": "Region Sumy"
+   },
+   "who": {
+    "uk": "ветерани",
+    "en": "veterans",
+    "de": "Veteranen"
+   },
+   "amount": {
+    "en": "The region pays 3 points of your interest while its programme and budget last; it is not guaranteed for the whole loan.",
+    "de": "Die Region zahlt 3 Prozentpunkte der Zinsen, solange Programm und Budget reichen; für die ganze Laufzeit ist das nicht garantiert.",
+    "uk": "Місцевий бюджет компенсує 3% річних, доки діє програма і є кошти; на весь строк кредиту це не гарантовано"
+   },
+   "source": "https://ukrfinzhytlo.in.ua/e-oselia/"
+  },
+  {
+   "region": {
+    "uk": "м. Ужгород",
+    "en": "Uzhhorod city",
+    "de": "Stadt Uschhorod"
+   },
+   "who": {
+    "uk": "особи з інвалідністю внаслідок війни, зареєстровані в громаді",
+    "en": "people disabled by the war, registered in the community",
+    "de": "Kriegsversehrte, in der Gemeinde gemeldet"
+   },
+   "amount": {
+    "en": "3 points of the rate and 20% of the down payment, at most UAH 200,000.",
+    "de": "3 Prozentpunkte des Zinses und 20 % des Eigenkapitals, höchstens 200.000 UAH.",
+    "uk": "3% річних і 20% першого внеску, але не більше ніж 200 тис. грн."
+   },
+   "source": "https://ukrfinzhytlo.in.ua/e-oselia/"
+  },
+  {
+   "region": {
+    "uk": "м. Миколаїв",
+    "en": "Mykolaiv city",
+    "de": "Stadt Mykolajiw"
+   },
+   "who": {
+    "uk": "військові, правоохоронці, педагоги, медики, науковці громади та їхні сім'ї",
+    "en": "soldiers, police, teachers, medics, scientists of the community and families",
+    "de": "Militär, Polizei, Lehrkräfte, medizinisches Personal und Forschende der Gemeinde sowie Familien"
+   },
+   "amount": {
+    "uk": "часткове відшкодування першого внеску",
+    "en": "refunds part of the down payment",
+    "de": "erstattet einen Teil des Eigenkapitals"
+   },
+   "source": "https://ukrfinzhytlo.in.ua/e-oselia/"
+  },
+  {
+   "region": {
+    "uk": "м. Тернопіль",
+    "en": "Ternopil city",
+    "de": "Stadt Ternopil"
+   },
+   "who": {
+    "uk": "військові та працівники сектору безпеки",
+    "en": "soldiers and security staff",
+    "de": "Militär und Sicherheitskräfte"
+   },
+   "amount": {
+    "uk": "часткове відшкодування першого внеску",
+    "en": "refunds part of the down payment",
+    "de": "erstattet einen Teil des Eigenkapitals"
+   },
+   "source": "https://ukrfinzhytlo.in.ua/e-oselia/"
+  },
+  {
+   "region": {
+    "uk": "Громади Луганської області",
+    "en": "Communities of Luhansk region",
+    "de": "Gemeinden der Region Luhansk"
+   },
+   "who": {
+    "uk": "переселенці з цих громад",
+    "en": "displaced residents of these communities",
+    "de": "vertriebene Bewohner dieser Gemeinden"
+   },
+   "amount": {
+    "uk": "часткове відшкодування першого внеску",
+    "en": "refunds part of the down payment",
+    "de": "erstattet einen Teil des Eigenkapitals"
+   },
+   "source": "https://ukrfinzhytlo.in.ua/e-oselia/"
+  }
+ ]
+}
